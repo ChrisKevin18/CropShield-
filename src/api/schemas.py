@@ -1,6 +1,7 @@
+from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class Payload(BaseModel):
@@ -78,3 +79,29 @@ class CaptureInput(Payload):
     leaf_side: Literal["upper", "lower"] | None = None
     lighting: Literal["indirect_daylight", "direct_sun", "artificial"] | None = None
     distance_cm: float | None = Field(default=None, gt=0, le=10000)
+
+
+class WeeklyCheckInput(Payload):
+    week_start: date
+    captures: list[CaptureInput] = Field(min_length=2, max_length=4)
+
+    @field_validator("week_start")
+    @classmethod
+    def monday_not_in_future(cls, value):
+        if value.weekday() != 0:
+            raise ValueError("The weekly check date must be a Monday.")
+        if value > datetime.now(timezone.utc).date() + timedelta(days=1):
+            raise ValueError("The weekly check date cannot be in the future.")
+        return value
+
+    @model_validator(mode="after")
+    def comparable_photos_are_tagged(self):
+        required = ("leaf_tag", "view", "leaf_side", "lighting", "distance_cm")
+        tags = []
+        for capture in self.captures:
+            if any(getattr(capture, field) is None for field in required):
+                raise ValueError("Each photo needs a leaf tag, angle, side, lighting, and distance.")
+            tags.append(capture.leaf_tag.casefold())
+        if len(tags) != len(set(tags)):
+            raise ValueError("Each photo needs a different leaf tag.")
+        return self

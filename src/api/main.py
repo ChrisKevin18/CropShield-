@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from hashlib import sha256
 import os
 from pathlib import Path
 from typing import Annotated
@@ -8,17 +9,17 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from src.api.speech import Speech, synthesize
 from pydantic import ValidationError
 from sqlalchemy import or_, select, text, update, func
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.datastructures import Headers
 
 from config.config import MAX_UPLOAD, RUNTIME
 from database.database import initialize, session_factory
 from database.models import (AdditionalCaseImage, Crop, DailyMonitoring, DiseasePrediction, ModelVersion,
-                             SeverityRecord, TrainingLabel, UnknownDiseaseCase, UploadedImage)
+                             SeverityRecord, TrainingLabel, UnknownDiseaseCase, UploadedImage, WeeklyCheck, utc_now)
 from src.api.auth import authenticate, bearer, require_role
 from src.api.weather import Place, current_weather
 from src.recommendations.recommendation_engine import explain
-from src.api.schemas import CaptureInput, CaseInput, CaseUpdate, CropInput, ReviewInput
+from src.api.schemas import CaptureInput, CaseInput, CaseUpdate, CropInput, ReviewInput, WeeklyCheckInput
 from src.api.storage import MIMES, original_path, upload_content, write_transaction
 from src.monitoring.crop_monitor import compare_observations
 from src.prediction.predict import Predictor
@@ -28,8 +29,10 @@ from src.unknown_disease.unknown_case_handler import apply_details, case_details
 
 from src.monitoring.growth import stage_of
 from src.recommendations.advice import AdviceRequest, prioritize
+from src.monitoring.weekly_check import summarize_week
 
 LIMIT = MAX_UPLOAD + 256 * 1024
+WEEKLY_LIMIT = 4 * MAX_UPLOAD + 1024 * 1024
 PRIVATE = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
 
 
@@ -41,11 +44,12 @@ class LimitRequestBody:
         if scope["type"] != "http" or scope["method"] not in {"POST", "PATCH", "PUT"}:
             await self.app(scope, receive, send)
             return
+        limit = WEEKLY_LIMIT if scope["path"] == "/crop-monitoring/weekly" else LIMIT
         length = Headers(scope=scope).get("content-length")
         if length is not None and (not length.isascii() or not length.isdecimal() or len(length) > 16):
             await JSONResponse({"detail": "Invalid Content-Length."}, 400)(scope, receive, send)
             return
-        if length is not None and int(length) > LIMIT:
+        if length is not None and int(length) > limit:
             await JSONResponse({"detail": "Request exceeds upload limit."}, 413)(scope, receive, send)
             return
         received = 0
@@ -54,7 +58,7 @@ class LimitRequestBody:
             nonlocal received
             message = await receive()
             received += len(message.get("body", b""))
-            if received > LIMIT:
+            if received > limit:
                 raise HTTPException(413, "Request exceeds upload limit.")
             return message
 
@@ -236,11 +240,14 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         return [{"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type,
                  "field_id": (capture or {}).get("field_id")} for crop,capture,_ in rows]
 
-    def observations_query(crop_id):
-        return (select(DailyMonitoring, DiseasePrediction.outcome, SeverityRecord.outcome)
+    def observations_query(crop_id, include_weekly=False):
+        query = (select(DailyMonitoring, DiseasePrediction.outcome, SeverityRecord.outcome)
                 .join(DiseasePrediction, DiseasePrediction.image_id == DailyMonitoring.image_id)
                 .join(SeverityRecord, SeverityRecord.image_id == DailyMonitoring.image_id)
                 .where(DailyMonitoring.crop_id == crop_id))
+        if not include_weekly:
+            query = query.where(DailyMonitoring.capture["weekly_check_id"].as_string().is_(None))
+        return query
 
     def observation(row):
         day, prediction, severity_info = row
@@ -273,6 +280,112 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                 case_id = record_case(session, saved, crop.crop_type, details).id
         return {**observation((day, outcome, severity_info)), "case_id": case_id}
 
+    @app.post("/crop-monitoring/weekly", status_code=201)
+    def weekly_upload(crop_id: str = Form(max_length=32), files: list[UploadFile] = File(),
+                      metadata: str = Form("{}"), owner=Depends(farmer), session=Depends(db_session)):
+        crop = farmer_crop(session, crop_id, owner)
+        request = form_json(WeeklyCheckInput, metadata)
+        if not 2 <= len(files) <= 4 or len(files) != len(request.captures):
+            raise HTTPException(422, "Submit two to four photos with matching leaf details.")
+        if session.scalar(select(WeeklyCheck.id).where(
+                WeeklyCheck.crop_id == crop.id, WeeklyCheck.week_start == request.week_start.isoformat())):
+            raise HTTPException(409, "A weekly check already exists for this crop and week.")
+
+        prepared, hashes = [], set()
+        for upload, capture in zip(files, request.captures):
+            data, image, fmt = upload_content(upload)
+            digest = sha256(data).hexdigest()
+            if digest in hashes:
+                raise HTTPException(422, "Each weekly photo must be different.")
+            hashes.add(digest)
+            outcome, candidates = predictor.predict(image, crop.crop_type)
+            details = capture.model_dump(exclude_none=True)
+            outcome["analysis"] = explain(outcome, details)
+            severity_info = analyze_severity(image)
+            prepared.append({
+                "data": data,
+                "format": fmt,
+                "sha256": digest,
+                "capture": details,
+                "prediction": outcome,
+                "candidates": candidates,
+                "severity": severity_info,
+            })
+
+        previous_check = session.scalar(select(WeeklyCheck).where(
+            WeeklyCheck.crop_id == crop.id,
+            WeeklyCheck.week_start < request.week_start.isoformat()
+        ).order_by(WeeklyCheck.week_start.desc()).limit(1))
+        previous_photos = []
+        if previous_check:
+            rows = session.execute(
+                observations_query(crop.id, include_weekly=True)
+                .where(DailyMonitoring.capture["weekly_check_id"].as_string() == previous_check.id)
+            ).all()
+            previous_hashes = dict(zip(previous_check.photo_ids, previous_check.photo_hashes))
+            previous_photos = [
+                {**observation(row), "sha256": previous_hashes.get(row[0].image_id)}
+                for row in rows
+            ]
+
+        now = utc_now()
+        current_photos = [
+            {
+                "id": f"weekly-{index}",
+                "captured_at": now,
+                "capture": {**photo["capture"], "field_id": photo["capture"].get("field_id")},
+                "prediction": photo["prediction"],
+                "severity": photo["severity"],
+                "sha256": photo["sha256"],
+            }
+            for index, photo in enumerate(prepared)
+        ]
+        report = summarize_week(current_photos, previous_photos)
+        weekly = WeeklyCheck(crop_id=crop.id, week_start=request.week_start.isoformat(),
+                             report=report, photo_ids=[], photo_hashes=[])
+        try:
+            with write_transaction(session, upload_dir) as store:
+                session.add(weekly)
+                session.flush()
+                photo_ids = []
+                for photo in prepared:
+                    saved = store.save(owner.id, photo["data"], photo["format"])
+                    photo_ids.append(saved.id)
+                    store_analysis(session, saved, photo["prediction"], photo["candidates"], photo["severity"])
+                    session.add(DailyMonitoring(
+                        crop_id=crop.id,
+                        image_id=saved.id,
+                        captured_at=saved.uploaded_at,
+                        capture={**photo["capture"], "growth_crop": crop.crop_type,
+                                 "weekly_check_id": weekly.id},
+                    ))
+                    if photo["prediction"]["status"] == "unknown":
+                        details = photo["capture"]
+                        case_details = {
+                            key: details[key] for key in CaseInput.model_fields
+                            if key in details
+                        }
+                        record_case(session, saved, crop.crop_type, case_details)
+                weekly.photo_ids = photo_ids
+                weekly.photo_hashes = [photo["sha256"] for photo in prepared]
+        except IntegrityError as exc:
+            raise HTTPException(409, "A weekly check already exists for this crop and week.") from exc
+
+        return {"id": weekly.id, "crop_id": crop.id, "week_start": weekly.week_start,
+                "created_at": weekly.created_at, "photo_count": len(weekly.photo_ids), "report": report}
+
+    @app.get("/crop-monitoring/weekly/{crop_id}")
+    def weekly_history(crop_id: str, limit: int = Query(52, ge=1, le=200),
+                       owner=Depends(farmer), session=Depends(db_session)):
+        farmer_crop(session, crop_id, owner)
+        reports = session.scalars(select(WeeklyCheck).where(WeeklyCheck.crop_id == crop_id)
+                                  .order_by(WeeklyCheck.week_start.desc()).limit(limit))
+        return {"crop_id": crop_id, "reports": [
+            {"id": row.id, "week_start": row.week_start, "created_at": row.created_at,
+             "photo_ids": row.photo_ids, "report": row.report}
+            for row in reports
+        ]}
+
     @app.post("/crop-monitoring/{crop_id}/advice/{scan_id}")
     def advice(crop_id:str, scan_id:str, payload:AdviceRequest, owner=Depends(farmer), session=Depends(db_session)):
         farmer_crop(session,crop_id,owner)
@@ -290,7 +403,9 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         crop = farmer_crop(session, crop_id, owner)
         query = observations_query(crop_id)
         first = session.execute(query.where(DailyMonitoring.image_id == crop.baseline_image_id)).first()
-        total = session.scalar(select(func.count()).select_from(DailyMonitoring).where(DailyMonitoring.crop_id==crop.id))
+        total = session.scalar(select(func.count()).select_from(DailyMonitoring).where(
+            DailyMonitoring.crop_id == crop.id,
+            DailyMonitoring.capture["weekly_check_id"].as_string().is_(None)))
         order = [DailyMonitoring.captured_at, DailyMonitoring.id]
         query = query.order_by(*([field.desc() for field in order] if newest else order))
         page = session.execute(query.offset(offset).limit(limit)).all()

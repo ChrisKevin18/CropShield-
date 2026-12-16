@@ -67,6 +67,18 @@ class DailyMonitoring(Base):
     capture: Mapped[dict] = mapped_column(JSON)
 
 
+class WeeklyCheck(Base):
+    __tablename__ = "weekly_checks"
+    __table_args__ = (UniqueConstraint("crop_id", "week_start"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    crop_id: Mapped[str] = mapped_column(ForeignKey("crops.id"), index=True)
+    week_start: Mapped[str] = mapped_column(String(10), index=True)
+    created_at: Mapped[str] = mapped_column(String(40), default=utc_now)
+    report: Mapped[dict] = mapped_column(JSON)
+    photo_ids: Mapped[list[str]] = mapped_column(JSON)
+    photo_hashes: Mapped[list[str]] = mapped_column(JSON)
+
+
 class TrainingLabel(Base):
     __tablename__ = "training_labels"
     id: Mapped[str] = mapped_column(String(164), primary_key=True)

@@ -2,14 +2,45 @@ from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.metrics import accuracy_score, balanced_accuracy_score, classification_report, confusion_matrix, f1_score
 
 from config.config import REPORTS, VERSIONS, configure_tensorflow
 from config.io import read_json, safe_id, write_json
-from src.prediction.confidence_handler import assess, image_batch, inspect_ood, validate_ood_separation
+from src.prediction.confidence_handler import assess, image_batch, inspect_ood, probabilities, validate_ood_separation
 from src.training.data import dataset, records_for
 from src.training.model_builder import inference_model
 from src.training.train import predict_batches
+
+
+def calibration_metrics(logits, truth, temperature, bins=10):
+    if bins < 1 or not np.isfinite(temperature) or temperature <= 0:
+        raise ValueError("Calibration metric bins and temperature must be positive.")
+    logits = np.asarray(logits, dtype=np.float64)
+    truth = np.asarray(truth, dtype=int)
+    if logits.ndim != 2 or len(logits) != len(truth) or not len(truth):
+        raise ValueError("Calibration metrics require matching, non-empty logits and labels.")
+    scores = probabilities(logits, temperature)
+    if np.any(truth < 0) or np.any(truth >= scores.shape[1]):
+        raise ValueError("Calibration labels fall outside the logit classes.")
+    confidence = scores.max(axis=1)
+    correct = scores.argmax(axis=1) == truth
+    assignments = np.minimum((confidence * bins).astype(int), bins - 1)
+    ece = 0.0
+    for index in range(bins):
+        selected = assignments == index
+        if selected.any():
+            ece += float(selected.mean()) * abs(float(correct[selected].mean() - confidence[selected].mean()))
+    targets = np.eye(scores.shape[1])[truth]
+    brier = float(np.mean(np.square(scores - targets).sum(axis=1)))
+    nll = float(-np.log(np.maximum(scores[np.arange(len(truth)), truth], 1e-12)).mean())
+    return {
+        "temperature": float(temperature),
+        "expected_calibration_error": float(ece),
+        "brier_score": brier,
+        "negative_log_likelihood": nll,
+        "bins": bins,
+        "samples": len(truth),
+    }
 
 
 def evaluate_model(manifest_path, version, batch=16, ood_test=None):
@@ -58,6 +89,10 @@ def evaluate_model(manifest_path, version, batch=16, ood_test=None):
                "manifest_sha256": metadata["manifest_sha256"], "observations": len(records),
                "model_sha256": sha256((output / "classifier.keras").read_bytes()).hexdigest(),
                "accuracy": float(accuracy_score(truth, predicted)), "classification_report": report,
+               "macro_f1": float(f1_score(truth, predicted, average="macro", zero_division=0)),
+               "balanced_accuracy": float(balanced_accuracy_score(truth, predicted)),
+               "confidence_calibration": calibration_metrics(
+                   logits, truth, metadata["calibration"]["temperature"]),
                "confusion_matrix": matrix.tolist(), "accepted": int(accepted.sum()),
                "accepted_coverage": float(accepted.mean()),
                "accepted_accuracy": float((truth[accepted] == predicted[accepted]).mean()) if accepted.any() else None,

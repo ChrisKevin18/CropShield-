@@ -1,5 +1,7 @@
 const el=id=>document.getElementById(id), crop=el('crop'), plant=el('plant'), file=el('file'), result=el('result'), btn=el('submit');
 let token=localStorage.getItem('csFarmer'), plants=[], preview, revision=0;
+const weeklyForm=el('weeklyForm'), weeklyFiles=el('weeklyFiles'), weeklyPhotoFields=el('weeklyPhotoFields');
+let weeklyURLs=[];
 function line(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n}
 async function api(path,options={}){
  const headers={'X-CropShield':'dashboard',...options.headers};
@@ -200,8 +202,9 @@ async function historyView(offset=0){
  historyURLs.forEach(url=>URL.revokeObjectURL(url));historyURLs=[]
  el('comparison').replaceChildren()
  h.replaceChildren();note.textContent=''
+ el('weeklyHistory').replaceChildren()
  el('newer').hidden=el('older').hidden=true
- if(!p){h.textContent=t('empty');return}
+ if(!p){h.textContent=t('empty');el('weeklyHistory').textContent=t('weeklyNoHistory');return}
  const base='/crop-monitoring/'
  const part=await api(base+'history/'+p.crop_id+'?newest=true&limit=10&offset='+offset),records=part.records
  const prog=await api(base+'progress/'+p.crop_id)
@@ -256,17 +259,162 @@ async function historyView(offset=0){
  }catch{fail()}
  }
  }
+ await weeklyHistoryView(p.crop_id,id)
+}
+async function weeklyHistoryView(cropId,id=revision){
+ const result=await api('/crop-monitoring/weekly/'+cropId),container=el('weeklyHistory')
+ if(id!==revision)return
+ container.replaceChildren()
+ if(!result.reports.length){container.textContent=t('weeklyNoHistory');return}
+ const values={
+  'Looking healthy':'weeklyLookingHealthy',
+  'Needs attention':'weeklyNeedsAttention',
+  'Unable to assess':'weeklyUnable',
+  'No visible symptoms':'weeklyNoSymptoms',
+  'Possible disease detected':'weeklyPossibleDisease',
+  Improving:'weeklyImproving',
+  Stable:'weeklyStable',
+  'Insufficient data':'weeklyInsufficient'
+ }
+ for(const item of result.reports){
+  const card=line(container,'div','');card.className='weekly-report'
+  line(card,'h3',new Date(item.week_start+'T00:00:00').toLocaleDateString(locales[lang]))
+  const report=item.report
+  for(const [field,key] of [
+   ['crop_condition','weeklyCropCondition'],['disease','weeklyDisease'],['growth','weeklyGrowth']
+  ]){
+   line(card,'b',t(key));line(card,'p',t(values[report[field]]||'weeklyUnable'))
+  }
+  line(card,'b',t('weeklyNext'))
+  const next=report.crop_condition==='Looking healthy'?'weeklyNextHealthy':
+   report.crop_condition==='Needs attention'?'weeklyNextAttention':'weeklyNextAssess'
+  line(card,'p',t(next))
+  const thumbs=line(card,'div','');thumbs.className='weekly-thumbnails'
+  for(const imageId of item.photo_ids)weeklyHistoryImage(imageId,thumbs,id).catch(()=>{})
+ }
+}
+async function weeklyHistoryImage(imageId,parent,id){
+ const response=await fetch('/images/'+imageId,{headers:{Authorization:'Bearer '+token}})
+ if(!response.ok||id!==revision)return
+ const image=await response.blob()
+ if(id!==revision)return
+ const img=document.createElement('img');img.alt=t('weeklyPhotos');img.src=URL.createObjectURL(image)
+ historyURLs.push(img.src);parent.append(img)
+}
+function populateWeeklyCrops(){
+ const select=el('weeklyCrop'),selected=select.value
+ select.replaceChildren()
+ for(const item of plants){
+  const option=new Option(t(item.crop_type.toLowerCase())+' · '+item.name,item.crop_id)
+  select.add(option)
+ }
+ select.value=plants.some(item=>item.crop_id===selected)?selected:plants[0]?.crop_id||''
+ el('weeklyOpen').disabled=!plants.length
+}
+function weeklyField(parent,key,options,value){
+ const label=line(parent,'label',''),caption=line(label,'span',t(key));caption.dataset.t=key
+ let input
+ if(options){
+  input=document.createElement('select')
+  for(const optionKey of options.split(' ')){
+   const option=new Option(t(optionKey),optionKey);option.dataset.t=optionKey;input.add(option)
+  }
+ }else{
+  input=document.createElement('input')
+  input.type=key==='distance_cm'?'number':'text'
+  if(key==='distance_cm'){input.min='1';input.max='10000';input.step='any'}
+  else input.maxLength=key==='leaf_tag'?100:4000
+ }
+ input.name=key;input.required=key!=='symptoms';input.value=value
+ label.append(input)
+ return input
+}
+function renderWeeklyFields(){
+ weeklyURLs.forEach(url=>URL.revokeObjectURL(url));weeklyURLs=[]
+ weeklyPhotoFields.replaceChildren()
+ const files=[...weeklyFiles.files]
+ const valid=files.length>=2&&files.length<=4&&files.every(file=>file.size<=12582912)
+ el('weeklySubmit').disabled=!valid
+ el('weeklyError').textContent=files.length&&!valid?t('weeklyCountError'):''
+ if(!valid)return
+ files.forEach((file,index)=>{
+  const card=line(weeklyPhotoFields,'fieldset','');card.className='weekly-photo'
+  const legend=line(card,'legend',t('weeklyPhoto')+' '+(index+1))
+  legend.dataset.t='weeklyPhoto';legend.dataset.number=index+1
+  const preview=document.createElement('img');preview.alt=file.name
+  preview.src=URL.createObjectURL(file);weeklyURLs.push(preview.src);card.append(preview)
+  weeklyField(card,'leaf_tag',null,'leaf-'+(index+1))
+  const row=line(card,'div','');row.className='row'
+  weeklyField(row,'view','face_on oblique','face_on')
+  weeklyField(row,'leaf_side','upper lower','upper')
+  weeklyField(card,'lighting','indirect_daylight direct_sun artificial','indirect_daylight')
+  weeklyField(card,'distance_cm',null,'30')
+  weeklyField(card,'symptoms',null,'')
+ })
+}
+function thisWeekMonday(){
+ const monday=new Date();monday.setHours(0,0,0,0)
+ monday.setDate(monday.getDate()-((monday.getDay()+6)%7))
+ return monday.toLocaleDateString('sv-SE')
+}
+el('weeklyOpen').onclick=()=>{
+ populateWeeklyCrops()
+ const selected=current()
+ if(selected)el('weeklyCrop').value=selected.crop_id
+ el('weekStart').value=thisWeekMonday()
+ el('weeklyError').textContent=''
+ weeklyForm.hidden=false
+ weeklyForm.scrollIntoView({behavior:'smooth',block:'start'})
+}
+el('weeklyClose').onclick=()=>{
+ weeklyForm.hidden=true;weeklyFiles.value='';renderWeeklyFields()
+}
+weeklyFiles.onchange=renderWeeklyFields
+weeklyForm.onsubmit=async event=>{
+ event.preventDefault()
+ const files=[...weeklyFiles.files],cards=[...weeklyPhotoFields.querySelectorAll('.weekly-photo')]
+ if(files.length<2||files.length>4||files.length!==cards.length)return renderWeeklyFields()
+ if(!weeklyForm.reportValidity())return
+ const captures=cards.map(card=>{
+  const capture=Object.fromEntries([...card.querySelectorAll('[name]')].map(input=>[input.name,input.value.trim()]))
+  capture.distance_cm=Number(capture.distance_cm)
+  return capture
+ })
+ if(new Set(captures.map(capture=>capture.leaf_tag.toLowerCase())).size!==captures.length){
+  el('weeklyError').textContent=t('weeklyUniqueTags');return
+ }
+ const payload=new FormData()
+ payload.set('crop_id',el('weeklyCrop').value)
+ payload.set('metadata',JSON.stringify({week_start:el('weekStart').value,captures}))
+ files.forEach(file=>payload.append('files',file,file.name))
+ el('weeklySubmit').disabled=true;el('weeklyError').textContent=t('weeklyWorking')
+ try{
+  await api('/crop-monitoring/weekly',{method:'POST',body:payload})
+  const selected=plants.find(item=>item.crop_id===el('weeklyCrop').value)
+  if(selected){
+   crop.value=selected.crop_type.toLowerCase();plant.value=selected.name
+   form.elements.field_id.value=selected.field_id||''
+  }
+  weeklyFiles.value='';renderWeeklyFields();weeklyForm.hidden=true
+  if(page!=='past')go('past')
+  else await historyView()
+ }catch(error){
+  el('weeklyError').textContent=error.message||t('error')
+ }finally{
+  el('weeklySubmit').disabled=false
+ }
 }
 function translate(){
  el('fallback').hidden=lang!==6
  el('fallback').textContent='ತುಳು · Limited Tulu text. English fallback. Tulu audio unavailable.'
  language.selectedIndex=lang;document.documentElement.lang=locales[lang]
- document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t))
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t)+(n.dataset.number?' '+n.dataset.number:''))
  el('city').placeholder=t('city');el('risk').textContent=t('risk')+' · '+['rice','maize','wheat'].map((k,i)=>t(k)+' '+(refit?[70.6,73.5,97.9]:[65.3,65.3,97.2])[i]+'%').join(' · ')
  crop.setAttribute('aria-label',t('crop'))
  el('status').textContent='● '+[...crop.options].filter(o=>o.value!=='auto').map(o=>o.text).join(' · ')
  el('notice').textContent=el('error').textContent=''
  el('search').placeholder=t('search');el('search').oninput()
+ populateWeeklyCrops()
  chartText();render();showReview();showWeather();historyView().catch(()=>fail())
 }
 language.onchange=()=>{recognition?.abort();stopAudio();lang=language.selectedIndex;localStorage.csLang=lang;translate()}
@@ -497,6 +645,7 @@ translate()
   localStorage.setItem('csFarmer',token)
  }
  plants=await api('/crops')
+ populateWeeklyCrops()
  for(const p of plants)el('plants').append(new Option(p.name,p.name))
  start.disabled=file.disabled=false;translate()
 })().catch(()=>fail())
