@@ -22,7 +22,7 @@ GUIDANCE = {
     "rice::leaf scald": "edges wet verify balance",
     "rice::rice leaffolder": "holes feed watch balance",
     "rice::rice tungro": "yellow virus watch resist",
-    "wheat::leaf rust": "rust wind watch resist",
+    "wheat::leaf rust": "rust fungus watch resist",
     "wheat::nitrogen deficiency": "yellow nitrogen test balance",
 }
 

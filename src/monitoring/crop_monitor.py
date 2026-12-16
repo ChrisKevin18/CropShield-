@@ -10,6 +10,9 @@ def compare_observations(reference, current):
               "interpretation": "Comparison describes visible change in matched photographs."}
     checks = result["reasons"]
     old_capture, new_capture = reference["capture"], current["capture"]
+    for field in ("field_id","planting_date","variety"):
+        if old_capture.get(field) != new_capture.get(field):
+            checks.append(f"capture_{field}_mismatch")
     for field in ("leaf_tag", "view", "leaf_side", "lighting"):
         if not old_capture.get(field) or old_capture.get(field) != new_capture.get(field):
             checks.append(f"capture_{field}_mismatch")

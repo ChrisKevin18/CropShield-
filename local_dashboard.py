@@ -36,6 +36,9 @@ def prepare(refit=False):
     if available and read_json(router / "model.json")["manifest_sha256"] not in manifests:
         raise ValueError("Mismatched router dataset")
     write_json(path, {"architecture": "crop_specific", "models": versions,
+                      "healthy_review": {} if refit else {
+                          crop: crop+"-refit-002" for crop in versions
+                          if (VERSIONS/(crop+"-refit-002")/"evaluation.json").is_file()},
                       "selector": router.name if available else None,
                       "crops": list(versions), "local_preview": True})
     return path

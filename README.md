@@ -110,6 +110,16 @@ Open [API documentation](http://127.0.0.1:8000/docs). Enter the appropriate toke
 
 SQLite and private uploads use `var/` by default. Set `CROPSHIELD_RUNTIME` to a protected absolute path to choose another root. `CROPSHIELD_DATABASE_URL` selects a SQLAlchemy URL and requires the driver for the chosen database. SQLite is the local tested backend. The SQLAlchemy schema can target PostgreSQL with an installed driver and a separately managed migration and backup process. Protect the runtime and derived training directories with filesystem access controls.
 
+### Install and deploy on a phone
+
+The dashboard is an installable Progressive Web App (PWA). The `render.yaml` blueprint enables the dashboard on Render, serves it and the API from the same HTTPS origin, and stores the SQLite database and uploaded images on a persistent disk. Create a Render Blueprint from this repository and deploy the `cropshield-ai` web service. The blueprint uses a paid Standard instance and a 2 GB persistent disk; do not switch to a free ephemeral instance for real farmer data. Set up backups and access controls before inviting users.
+
+On the first visit to the deployed HTTPS address, open the browser menu and choose **Install app** or **Add to Home Screen**. In the deployed dashboard, enter a farmer token created by an administrator in the Render Shell with `python main.py account farmer <handle>`. Keep the token private; the PWA stores it in that browser profile. The localhost preview continues to provision a local token automatically. Expert accounts should be provisioned separately and never used in the farmer app.
+
+Model files are intentionally excluded from Git. A deployment without a verified active model bundle reports `model_configured: false` and cannot provide crop classifications. Before public launch, transfer the approved `models/versions` bundles and matching `models/active.json` to `/var/data/models`, run the existing release checks, and confirm `/health` reports the expected model versions. No model weights, training data, or private farmer images are uploaded by the Render blueprint. The persistent disk must have enough space for model bundles, database backups, and private uploads. Review the current model evaluation and limitations before relying on predictions.
+
+The service worker caches only the public app shell and static assets; it does not cache API responses or private images. Scanning, weather, history, and model inference require an online connection. Camera and location access require HTTPS and explicit browser permission. Do not put farmer tokens, `OPENAI_API_KEY`, or private data in the repository or a public issue.
+
 ### Mobile request flow
 
 | Request | Usage |

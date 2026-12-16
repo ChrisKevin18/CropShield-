@@ -43,6 +43,20 @@ class ReviewInput(Payload):
 
 
 class CaptureInput(Payload):
+    field_id: str | None = Field(None,max_length=100)
+    variety: str | None = Field(None,max_length=100)
+    age_days: int | None = Field(None,ge=0,le=36500)
+    planting_date: str | None = Field(None,max_length=10)
+    growth_sign: Literal["shoots","swollen","headOut","pollen","tassel","silk","softGrain"] | None = None
+
+    @field_validator("planting_date")
+    @classmethod
+    def valid_date(cls,value):
+        from datetime import date
+        if value and date.fromisoformat(value)>date.today():
+            raise ValueError("Future planting date")
+        return value
+
     weather_celsius: float | None = Field(None,ge=-100,le=70)
     weather_time: str | None = Field(None,max_length=50)
     stage: str | None = Field(None,max_length=120)

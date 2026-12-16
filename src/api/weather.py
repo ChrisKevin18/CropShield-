@@ -45,7 +45,7 @@ class Place(BaseModel):
     latitude: float | None = Field(None, ge=-90, le=90)
     longitude: float | None = Field(None, ge=-180, le=180)
     city: str | None = Field(None, max_length=100)
-    language: str = Field("en", pattern="^(en|hi|kn|te|ml)$")
+    language: str = Field("en", pattern="^(en|hi|kn|te|ml|ta)$")
 
 
 def fetch(url, **params):

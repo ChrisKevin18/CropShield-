@@ -81,7 +81,8 @@ def save_curves(history, path):
 
 
 def train_models(manifest_path, version, scope="unified", batch=16, head_epochs=12, fine_epochs=15,
-                 ood_folder=None, min_precision=0.9, min_calibration_samples=8, min_confidence=0.55):
+                 ood_folder=None, min_precision=0.9, min_calibration_samples=8, min_confidence=0.55,
+                 group_sampling=False):
     if min(batch, head_epochs, fine_epochs) < 1:
         raise ValueError("Batch size and epoch counts must be positive.")
     version = safe_id(version)
@@ -93,6 +94,10 @@ def train_models(manifest_path, version, scope="unified", batch=16, head_epochs=
     from src.unknown_disease.dataset_expansion import require_current_training_consent
 
     require_current_training_consent(training)
+    # One seeded representative per capture group avoids weighting bursts as independent plants.
+    if group_sampling:
+        shuffled = np.random.default_rng(SEED).permutation(len(training))
+        training = list({training[i]["group"]: training[i] for i in shuffled}.values())
     ood_paths = inspect_ood(ood_folder)
     if ood_folder and not ood_paths:
         raise ValueError("The OOD calibration directory has no quality-passing images.")
@@ -101,6 +106,7 @@ def train_models(manifest_path, version, scope="unified", batch=16, head_epochs=
     fingerprint = sha256(manifest_path.read_bytes()).hexdigest()
     run = MODELS / "checkpoints" / version
     settings = {"manifest_sha256": fingerprint, "scope": scope, "batch": batch,
+                "training_count":len(training),"augmentation_version":3, "group_sampling":group_sampling,
                 "head_epochs": head_epochs, "fine_epochs": fine_epochs, "seed": SEED,
                 "min_precision": min_precision, "min_calibration_samples": min_calibration_samples,
                 "min_confidence": min_confidence,

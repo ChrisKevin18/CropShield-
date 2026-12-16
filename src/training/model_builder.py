@@ -14,7 +14,9 @@ def build_model(tf, backbone, classes, weights="imagenet"):
     inputs = keras.Input((*IMAGE_SIZE, 3), name="rgb")
     augmentation = keras.Sequential([
         layers.RandomFlip("horizontal"),
-        layers.RandomRotation(0.07, fill_mode="reflect"),
+        layers.RandomRotation(0.035, fill_mode="reflect"),
+        layers.RandomTranslation(.025,.025,fill_mode="reflect"),
+        layers.RandomBrightness(.035,value_range=(0,255)),
         layers.RandomZoom(0.08, fill_mode="reflect"),
         layers.RandomContrast(0.12),
     ], name="augmentation")

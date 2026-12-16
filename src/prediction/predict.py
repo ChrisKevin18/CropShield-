@@ -10,6 +10,8 @@ from config.io import read_json, safe_id
 from src.prediction.confidence_handler import FOLLOW_UP, PHOTO_SUGGESTIONS, UNKNOWN_MESSAGE, assess
 from src.recommendations.recommendation_engine import RecommendationEngine
 from src.severity.severity_estimator import analyze_severity
+from src.prediction.leaf_check import narrow_blade
+from src.prediction.confirmation import confirmed
 
 
 LOGGER = logging.getLogger(__name__)
@@ -68,7 +70,8 @@ class Predictor:
         if crop and not automatic and crop not in supported:
             return unknown(quality, ["unsupported_crop"]), diagnostics
         leaf = analyze_severity(image)
-        if leaf["status"] != "estimated" and leaf.get("reason") == "leaf_region_unreliable":
+        thin = leaf.get("reason") == "leaf_region_unreliable"
+        if thin and not (registry.get("local_preview") and registry.get("healthy_review") and narrow_blade(image)):
             return unknown(quality, ["leaf_presence_uncertain"]), diagnostics
         values = np.asarray(image.resize(IMAGE_SIZE), dtype=np.float32)[None, ...]
 
@@ -77,6 +80,14 @@ class Predictor:
             metadata, model = self.load_model(version)
             logits, embedding = model(values, training=False)
             top, score, band, reasons, candidates = assess(logits.numpy()[0], embedding.numpy()[0], metadata["calibration"])
+            reviewer = registry.get("healthy_review", {}).get(scope) if registry.get("local_preview") else None
+            label = metadata["labels"][top]
+            if thin and scope != "router" and not reviewer:
+                reasons.append("leaf_presence_uncertain")
+            if reviewer and not reasons and (thin or label.endswith("::healthy")):
+                versions["healthy_review"] = reviewer
+                if not confirmed(self.versions, safe_id(reviewer), metadata, embedding.numpy()[0], label):
+                    reasons.append("healthy_unconfirmed" if label.endswith("::healthy") else "leaf_presence_uncertain")
             diagnostics[scope] = [{"label": metadata["labels"][entry["index"]], "confidence": entry["confidence"]}
                                   for entry in candidates]
             versions[scope] = version
@@ -102,7 +113,7 @@ class Predictor:
             scope = "unified" if architecture == "unified" else crop
             metadata, label, score, band, reasons = predict_scope(scope)
             entry = metadata["classes"][label]
-        except (OSError, ValueError, ModuleNotFoundError, RuntimeError, KeyError):
+        except (OSError, ValueError, ImportError, RuntimeError, KeyError):
             LOGGER.exception("A configured inference bundle could not be used.")
             return unknown(quality, ["model_not_available"], versions=versions), diagnostics
         if crop and entry["crop"].casefold() != crop:

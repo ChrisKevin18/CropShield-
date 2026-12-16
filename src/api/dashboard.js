@@ -9,19 +9,6 @@ async function api(path,options={}){
  return data
 }
 
-Object.assign(messages,{
- stage:['Growth stage','विकास अवस्था','ಬೆಳವಣಿಗೆ ಹಂತ','వృద్ధి దశ','വളർച്ചാ ഘട്ടം'],
- irrigation:['Irrigation history','सिंचाई इतिहास','ನೀರಾವರಿ ವಿವರ','నీటి చరిత్ర','ജലസേചന വിവരം'],
- fertilizer:['Fertilizer used','दी गई खाद','ಬಳಸಿದ ಗೊಬ್ಬರ','వేసిన ఎరువు','ഉപയോഗിച്ച വളം'],
- soil_notes:['Soil information','मिट्टी का विवरण','ಮಣ್ಣಿನ ಮಾಹಿತಿ','నేల వివరాలు','മണ്ണിന്റെ വിവരം'],
- recent_weather:['Recent weather','हाल का मौसम','ಇತ್ತೀಚಿನ ಹವಾಮಾನ','ఇటీవలి వాతావరణం','സമീപകാല കാലാവസ്ഥ'],
- excess_nitrogen:['Excess nitrogen','अधिक नाइट्रोजन','ಹೆಚ್ಚು ಸಾರಜನಕ','అధిక నత్రజని','അധിക നൈട്രജൻ'],
- checkCrop:['Use suggested crop','सुझाई फसल चुनें','ಸೂಚಿಸಿದ ಬೆಳೆ ಬಳಸಿ','సూచించిన పంట ఎంచుకోండి','നിർദ്ദേശിച്ച വിള തിരഞ്ഞെടുക്കുക'],
- waterlogged:['Standing water','जलभराव','ನೀರು ನಿಂತಿದೆ','నీరు నిలిచింది','വെള്ളക്കെട്ട്'],
- wet_leaves:['Leaves stay wet','पत्ते गीले रहते हैं','ಎಲೆ ಒದ್ದೆಯಾಗಿರುತ್ತದೆ','ఆకులు తడిగా ఉంటాయి','ഇല നനഞ്ഞിരിക്കുന്നു'],
- evidence:['Reported risk','बताया गया जोखिम','ತಿಳಿಸಿದ ಅಪಾಯ','తెలిపిన ప్రమాదం','അറിയിച്ച സാധ്യത'],
- listening:['Listening…','सुन रहे हैं…','ಆಲಿಸುತ್ತಿದೆ…','వింటోంది…','കേൾക്കുന്നു…']
-})
 const form=el('scan'), language=el('language'), video=el('video'), start=el('start')
 let lang=Number(localStorage.csLang)||0, latest, photo, stream, timer, generation=0, lastKey, state, weather, place, recognition, review, refit=false
 const t=k=>messages[k]?.[lang]||messages[k]?.[0]||messages.na[lang]
@@ -39,7 +26,7 @@ function field(parent,name,options){
  }else n.maxLength=name==='leaf_tag'?100:4000
 }
 for(const key of ['observations','duration_days','previous_treatment'])field('context',key)
-for(const key of ['stage','irrigation','fertilizer','soil_notes','recent_weather']){
+for(const key of ['irrigation','fertilizer','soil_notes','recent_weather']){
  field('context',key);form.elements[key].maxLength=key==='stage'?120:400
 }
 for(const key of ['spreading','other_leaves_affected','waterlogged','wet_leaves','excess_nitrogen'])field('context',key,'yes no')
@@ -48,49 +35,158 @@ field('match','view','face_on oblique');field('match','leaf_side','upper lower')
 function capture(){
  const data=Object.fromEntries([...new FormData(form)].filter(([k,v])=>v.trim()))
  for(const k of ['spreading','other_leaves_affected','waterlogged','wet_leaves','excess_nitrogen'])if(data[k])data[k]=data[k]==='yes'
- for(const k of ['distance_cm','duration_days'])if(data[k])data[k]=Number(data[k])
+ for(const k of ['distance_cm','duration_days','age_days'])if(data[k])data[k]=Number(data[k])
  return data
 }
 function label(p){return t(p.classification?.label.split('::')[1]||'unknown')}
 function area(s){return s.status==='estimated'?s.affected_area_percent+'% '+(s.category==='Healthy'?'':t(s.category)):t('na')}
 function render(){
  result.replaceChildren()
+ stages()
+ el('priority').textContent='';el('share').checked=false
+ el('cloudAdvice').hidden=state!=='saved'||!latest?.prediction.recommendation
+ el('analyse').hidden=!photo
+ el('growth').hidden=state==='saved'
+ el('plant').readOnly=state==='saved'
+ el('cropChoice').hidden=state==='saved'
+ el('retake').hidden=el('photo').hidden
+ el('plantInfo').hidden=!photo&&state!=='saved'
  if(!latest)return
  const {prediction:p,severity:s}=latest,a=p.analysis,rec=p.recommendation
+ result.dataset.state=p.status
  const add=(k,v)=>line(result,'p',t(k)+' · '+v)
  line(result,'small',t(state))
  const detected=p.detected_crop||p.classification?.crop.toLowerCase()||crop.value
  if(detected!=='auto')add('crop',t(detected)+(p.crop_confidence!=null?' '+(p.crop_confidence>.999?' >99':(p.crop_confidence*100).toFixed(1))+'%':''))
- line(result,'h3',t('ai')+' · '+label(p))
- if(p.confidence!=null)add('confidence',(100*p.confidence).toFixed(1)+'%')
+ line(result,'h3',p.classification?t('ai')+' · '+label(p):t('unknown'))
+ if(p.classification&&p.confidence!=null)add('confidence',(100*p.confidence).toFixed(1)+'%')
  if(!p.classification){
  const reason=p.reasons?.[0]
  line(result,'p',t(messages[reason]?reason:reason==='crop_uncertain'?'choose':'tip'))
  }
- add('area',area(s))
+ if(s.status==='estimated')add('area',area(s))
+ add('stage',stageText(latest.growth))
+ if(latest.growth?.stage){
+  const stage=latest.growth.stage
+  const hint=['seedling','emergence','germination','tillering','vegetative'].includes(stage)?'youngCheck':
+   ['heading','tasseling','silking','flowering','booting'].includes(stage)?'flowerCheck':
+   ['filling','maturity'].includes(stage)?'grainCheck':'stageCheck'
+  add('action',t(hint))
+ }
+ if(p.classification)add('detailsMore',t('uncertainty'))
  if(rec){
  const fields=['symptoms','possible_causes','management','prevention']
  ;['check','cause','action','prevent'].forEach((key,i)=>add(key,lang===0?rec[fields[i]].join(' '):t(a?.summary?.[i])))
+ const refs=line(result,'details','');line(refs,'summary',t('sources'))
  for(const url of rec.sources)if(url.startsWith('https://')){
- const link=line(result,'a',new URL(url).hostname+' ↗ ');link.href=url;link.target='_blank';link.rel='noreferrer'
+ const link=line(refs,'a',new URL(url).hostname+' ↗ ');link.href=url;link.target='_blank';link.rel='noreferrer'
  }
  }else if(p.classification)line(result,'p',t('watch'))
  for(const hint of a?.context_checks||[])add('evidence',t(hint))
  const reading=state==='preview'?weather:p.reported_weather
  if(reading)line(result,'p',reading.celsius+' °C · '+t('temperature'))
- if(!p.classification||rec)line(result,'p',t('verify'))
+ if(rec)line(result,'p',t('verify'))
+ if(latest.capture?.symptoms)add('symptoms',latest.capture.symptoms)
+ if(latest.capture){
+  const context=['planting_date','age_days','variety','field_id','duration_days','irrigation','fertilizer','soil_notes','recent_weather','previous_treatment','observations']
+    .filter(k=>latest.capture[k]!=null&&latest.capture[k]!=='')
+  if(context.length){
+   const info=line(result,'details','');line(info,'summary',t('detailsMore'))
+   for(const key of context)line(info,'p',t(key)+' · '+latest.capture[key])
+  }
+ }
  if(photo&&crop.value==='auto'){
   line(result,'b',t('choose'))
   if(p.detected_crop){
-   const use=line(result,'button',t('checkCrop')+' · '+t(p.detected_crop))
+  const use=line(result,'button',t('checkCrop')+' · '+t(p.detected_crop))
    use.type='button';use.onclick=()=>{crop.value=p.detected_crop;crop.onchange()}
+  }else{
+   const options=line(result,'div','');options.className='row'
+   for(const option of [...crop.options].filter(o=>o.value!=='auto')){
+    const pick=line(options,'button',option.text);pick.type='button';pick.className='secondary'
+    pick.onclick=()=>{crop.value=option.value;crop.onchange()}
+   }
   }
  }
  btn.disabled=crop.value==='auto'||!photo
 }
-function current(){return plants.find(p=>p.crop_type.toLowerCase()===crop.value&&p.name===plant.value.trim())}
+const routes={home:'scanner',pastNav:'past',skyNav:'sky',chartNav:'chart',helpNav:'help'}
+let page='scanner',historyURLs=[]
+const growthSets={rice:'seedling tillering elongation booting heading flowering filling maturity',maize:'emergence vegetative tasseling silking filling maturity',wheat:'germination tillering elongation booting heading flowering filling maturity'}
+const signals={maize:'tassel silk softGrain',rice:'shoots swollen headOut pollen softGrain',wheat:'shoots swollen headOut pollen softGrain'}
+for(const key of ['growth_sign','stage'])field('growthFields',key,'na')
+for(const key of ['field_id','variety','planting_date','age_days']){
+ field('growthFields',key)
+ const input=form.elements[key];input.maxLength=100
+ if(key==='planting_date'){input.type='date';input.max=new Date().toLocaleDateString('sv-SE')}
+ if(key==='age_days'){input.type='number';input.min=0;input.max=36500}
+}
+let suggestedCrop
+function stages(){
+ const scope=crop.value==='auto'?latest?.prediction.detected_crop||suggestedCrop:crop.value
+ for(const [key,list] of [['stage',growthSets],['growth_sign',signals]]){
+  const input=form.elements[key],old=input.value
+  input.replaceChildren(new Option('—',''))
+  for(const v of (list[scope]||'').split(' ').filter(Boolean))input.add(new Option(t(v),v))
+  input.value=[...input.options].some(o=>o.value===old)?old:''
+  input.disabled=!list[scope]||state==='saved'
+ }
+}
+function stageText(g){
+ if(!g?.stage)return t('needStage')
+ return t(g.origin)+' · '+(messages[g.stage]?t(g.stage):g.stage)
+}
+function go(view,openRecord=false){
+ if(btn.dataset.saving)return
+ stopAudio();recognition?.abort()
+ if(stream||page!==view&&(page==='chart'||view==='chart')||page===view&&view==='scanner'&&!openRecord)reset()
+ if(view==='scanner'&&!openRecord&&state==='saved')reset()
+ page=view
+ for(const [id,key] of Object.entries(routes)){
+  el(key).hidden=key!==view
+  el(id).setAttribute('aria-current',key===view?'page':'false')
+ }
+ el(view==='chart'?'chartCapture':'scanner').append(form)
+ crop.querySelector('[value=auto]')?.toggleAttribute('disabled',view==='chart')
+ if(view==='chart'&&crop.value==='auto')crop.value='rice'
+ if(view==='past'){
+  if(photo)reset()
+  if(!current()&&plants.length){
+   const p=plants.at(-1);crop.value=p.crop_type.toLowerCase();plant.value=p.name;form.elements.field_id.value=p.field_id||''
+  }
+  el('search').oninput();historyView().catch(()=>fail())
+ }
+ if(view==='scanner'&&!photo&&!latest&&!openRecord){
+  crop.value='auto';suggestedCrop=null
+  for(const input of form.querySelectorAll('[name]'))input.value=''
+ }
+ chartText();stages();window.scrollTo(0,0)
+}
+el('analyse').onclick=()=>{if(photo)select(photo)}
+el('advise').onclick=async()=>{
+ const row=latest,owner=current(),locale=lang
+ if(!row?.id||!owner)return
+ const box=el('priority');box.textContent=t('wait')
+ try{
+  const data=await api('/crop-monitoring/'+owner.crop_id+'/advice/'+row.id,json({share:el('share').checked,language:locales[lang].split('-')[0]}))
+  if(row===latest&&locale===lang)box.textContent=[data.source==='local'?t('local'):'OpenAI',...data.steps.map(k=>t(k))].join(' · ')
+ }catch{if(row===latest)box.textContent=t('verify')}
+}
+async function historyImage(row,parent,id){
+ const res=await fetch('/images/'+row.image_id,{headers:{Authorization:'Bearer '+token}})
+ if(!res.ok||id!==revision)return
+ const blob=await res.blob()
+ if(id!==revision)return
+ const img=document.createElement('img');img.alt=label(row.prediction)
+ img.src=URL.createObjectURL(blob);historyURLs.push(img.src);parent.prepend(img)
+}
+function current(){
+ return plants.find(p=>p.crop_type.toLowerCase()===crop.value&&p.name===plant.value.trim()
+  &&(p.field_id||'')===form.elements.field_id.value.trim())
+}
 function showReview(){
  el('case').hidden=!review
+ if(!review)el('review').textContent=''
  if(review){
  el('consent').checked=review.consent_for_training
  el('review').textContent=review.verified_label?t('expert')+' · '+t(review.verified_label.split('::')[1])+' '+(review.expert_comments||''):review.case_id
@@ -98,23 +194,45 @@ function showReview(){
 }
 let pageOffset=0
 async function historyView(offset=0){
+ if(page!=='past')return
  pageOffset=offset
  const id=++revision,p=current(),h=el('history'),note=el('progress')
+ historyURLs.forEach(url=>URL.revokeObjectURL(url));historyURLs=[]
+ el('comparison').replaceChildren()
  h.replaceChildren();note.textContent=''
  el('newer').hidden=el('older').hidden=true
- if(!p)return
+ if(!p){h.textContent=t('empty');return}
  const base='/crop-monitoring/'
  const part=await api(base+'history/'+p.crop_id+'?newest=true&limit=10&offset='+offset),records=part.records
  const prog=await api(base+'progress/'+p.crop_id)
  if(id!==revision)return
- if(prog.previous_comparison)note.textContent=t('previous')+' · '+t(prog.previous_comparison.status)+' / '+t('baseline')+' · '+t(prog.baseline_comparison.status)
+ for(const [key,item] of [['previous',prog.previous_comparison],['baseline',prog.baseline_comparison]]){
+  if(!item)continue
+  const delta=item.change_percentage_points
+  line(note,'b',t(key)+' · '+t(item.status)+(delta==null?'':' ('+(delta>0?'+':'')+delta+' '+t('points')+')')+' ')
+  if(item.reasons?.length){
+   const info=line(note,'details','');line(info,'summary',t('details'))
+   line(info,'span',comparisonLabels(item.reasons).map(k=>t(k)).join(' · '))
+  }
+ }
  el('newer').hidden=offset===0;el('older').hidden=offset+10>=part.total
+ if(part.baseline&&offset===0&&records.length){
+  const first=part.baseline,last=records[0]
+  for(const [k,r] of [['baseline',first],['latest',last]]){
+   const fig=line(el('comparison'),'figure','')
+   line(fig,'figcaption',t(k)+' · '+new Date(r.captured_at).toLocaleDateString(locales[lang])+' · '+stageText(r.growth)+' · '+label(r.prediction))
+   if(prog.baseline_comparison?.status&&prog.baseline_comparison.status!=='Not comparable')historyImage(r,fig,id).catch(()=>{})
+  }
+ }
  for(const row of records){
  const b=line(h,'button',new Date(row.captured_at).toLocaleString(locales[lang])+' · '+label(row.prediction)+' · '+area(row.severity))
  b.className='secondary'
+ line(b,'div',[t(p.crop_type.toLowerCase()),p.name,row.capture.field_id,stageText(row.growth)].filter(Boolean).join(' · '))
+ historyImage(row,b,id).catch(()=>{})
  if(row.review_status)b.append(' · '+t(row.review_status))
+ if(row.prediction.classification)b.append(' · '+(row.prediction.confidence*100).toFixed(1)+'%')
  b.onclick=async()=>{
- reset();latest=row;state='saved';render();result.scrollIntoView()
+ go('scanner',true);reset();latest=row;state='saved';render();result.scrollIntoView()
  const stamp=generation
  try{
  const res=await fetch('/images/'+row.image_id,{headers:{Authorization:'Bearer '+token}})
@@ -129,6 +247,8 @@ async function historyView(offset=0){
  const item=await api('/unknown-cases/'+row.case_id)
  if(stamp!==generation)return
  review=item;showReview()
+ Object.assign(latest.capture,{symptoms:item.symptoms,observations:item.observations,previous_treatment:item.previous_treatment,duration_days:item.duration_days})
+ render()
  for(const k of ['symptoms','duration_days','previous_treatment','observations','spreading','other_leaves_affected']){
  const v=item[k];form.elements[k].value=typeof v==='boolean'?(v?'yes':'no'):v??''
  }
@@ -138,9 +258,12 @@ async function historyView(offset=0){
  }
 }
 function translate(){
+ el('fallback').hidden=lang!==6
+ el('fallback').textContent='ತುಳು · Limited Tulu text. English fallback. Tulu audio unavailable.'
  language.selectedIndex=lang;document.documentElement.lang=locales[lang]
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t))
  el('city').placeholder=t('city');el('risk').textContent=t('risk')+' · '+['rice','maize','wheat'].map((k,i)=>t(k)+' '+(refit?[70.6,73.5,97.9]:[65.3,65.3,97.2])[i]+'%').join(' · ')
+ crop.setAttribute('aria-label',t('crop'))
  el('status').textContent='● '+[...crop.options].filter(o=>o.value!=='auto').map(o=>o.text).join(' · ')
  el('notice').textContent=el('error').textContent=''
  el('search').placeholder=t('search');el('search').oninput()
@@ -153,13 +276,14 @@ function stop(){
  video.srcObject=null;el('camera').hidden=true;start.hidden=false;lastKey=null
 }
 function reset(){
- el('samples').hidden=true;resetChart()
+ state=null;el('photo').hidden=true;el('samples').hidden=true;resetChart()
  stop();stopAudio();latest=photo=review=null;showReview();render()
  el('photo').hidden=el('store').hidden=true;el('error').textContent=''
  if(preview)URL.revokeObjectURL(preview)
  file.value=''
 }
 function display(blob){
+ el('retake').hidden=false
  if(preview)URL.revokeObjectURL(preview)
  el('photo').src=preview=URL.createObjectURL(blob);el('photo').hidden=false
 }
@@ -174,8 +298,12 @@ async function analyze(blob,id,live=false){
  const body=new FormData();body.set('file',blob,'scan.jpg');body.set('crop_type',crop.value);body.set('capture',JSON.stringify(capture()))
  const row=await api('/scan/preview',{method:'POST',body})
  if(id!==generation)return
+ if(live&&['steady','blur','poor_lighting'].includes(lastCoach)){
+  latest=null;lastKey=null;result.textContent=t(lastCoach);return
+ }
  const p=row.prediction,key=[p.detected_crop,p.classification?.label,p.reasons?.[0]].join('|')
  if(live&&key!==lastKey){lastKey=key;latest=null;result.textContent=t('wait');return}
+ suggestedCrop=p.detected_crop
  latest=row;state='preview';render()
 }
 async function tick(id){
@@ -197,38 +325,60 @@ start.onclick=async()=>{
  const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})
  if(id!==generation){media.getTracks().forEach(track=>track.stop());return}
  stream=media;start.hidden=true;el('camera').hidden=false;video.srcObject=stream;await video.play()
- result.textContent=t('wait');coachStart();tick(id)
+ result.textContent=t('wait');coachStart();if(page!=='chart')tick(id);else result.replaceChildren()
  }catch{if(id===generation){reset();fail('camera')}}
 }
+el('retake').onclick=()=>{if(state==='saved')go('scanner');start.click()}
 el('close').onclick=reset
 window.addEventListener('pagehide',stop)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)reset()})
 async function select(blob){
+ const stamp=generation+1
  reset()
  if(!blob||blob.size>12582912)return fail()
- display(blob);photo=blob;btn.disabled=true;el('store').hidden=false;result.textContent=t('wait')
- try{await analyze(blob,generation)}catch{result.replaceChildren();fail()}
+ display(blob)
+ if(page==='chart')return
+ photo=blob;btn.disabled=true;el('store').hidden=false;result.textContent=t('wait')
+ try{await analyze(blob,generation)}catch{if(stamp===generation){result.replaceChildren();fail()}}
 }
-file.onchange=()=>select(file.files[0])
+file.onchange=()=>{
+ const picked=file.files[0]
+ if(state==='saved')go('scanner')
+ select(picked)
+}
 el('snap').onclick=async()=>{try{const id=generation,b=await frame(1600);if(id===generation)select(b)}catch{fail('camera')}}
-crop.onchange=()=>{if(photo)select(photo);else reset();historyView().catch(()=>fail())}
+crop.onchange=()=>{
+ if(page==='chart')el('chartStage').value=''
+ stages()
+ if(photo)select(photo)
+ else if(!stream)reset()
+ else{lastKey=null;latest=null;result.textContent=t('wait');const id=++generation;clearTimeout(timer);if(page!=='chart')tick(id)}
+}
 plant.oninput=()=>{if(!photo)reset();historyView().catch(()=>fail())}
-form.onchange=e=>{if(e.target.name&&photo)select(photo)}
+form.onchange=e=>{
+ if(!e.target.name||!photo||page!=='scanner')return
+ if(!form.reportValidity())return
+ if(['growth_sign','stage'].includes(e.target.name)&&crop.value==='auto'&&suggestedCrop)crop.value=suggestedCrop
+ select(photo)
+}
 
 form.onsubmit=async e=>{
  e.preventDefault()
- if(!photo||!plant.value.trim()||crop.value==='auto'||btn.disabled)return fail('choose')
+ if(page==='chart'||!photo||!plant.value.trim()||crop.value==='auto'||btn.disabled)return fail('choose')
+ if(weather&&Date.now()-Date.parse(weather.retrieved)>1800000){weather=null;showWeather();render()}
  const body=new FormData()
  const details=capture()
+ btn.dataset.saving='1'
  if(weather&&el('includeWeather').checked){
  details.weather_celsius=weather.celsius;details.weather_time=weather.time
  }
  body.set('file',photo,'leaf.jpg');body.set('capture',JSON.stringify(details))
- btn.disabled=crop.disabled=plant.disabled=file.disabled=start.disabled=true
+ btn.disabled=crop.disabled=plant.disabled=file.disabled=start.disabled=el('retake').disabled=true
  try{
  let p=current()
  if(!p){
  p=await api('/crops',json({name:plant.value.trim(),crop_type:crop.value}))
+ p.field_id=details.field_id?.trim()||null
  plants.push(p);el('plants').append(new Option(p.name,p.name))
  }
  body.set('crop_id',p.crop_id)
@@ -237,7 +387,7 @@ form.onsubmit=async e=>{
  if(latest.case_id){review=await api('/unknown-cases/'+latest.case_id);showReview()}
  await historyView()
  }catch{fail()}
- finally{crop.disabled=plant.disabled=file.disabled=start.disabled=false;btn.disabled=!photo}
+ finally{delete btn.dataset.saving;crop.disabled=plant.disabled=file.disabled=start.disabled=el('retake').disabled=false;btn.disabled=!photo}
 }
 el('update').onclick=async()=>{
  const data=capture(),changes={revision:review.revision,consent_for_training:el('consent').checked}
@@ -254,49 +404,60 @@ function showWeather(){
 let weatherId=0
 async function lookup(location){
  const id=++weatherId
- place=location;weather=null;render();el('weather').textContent=t('wait')
+ place=location;weather=null;showWeather();render();el('weather').textContent=t('wait')
  try{
- const reading=await api('/weather/current',json({...location,language:locales[lang].slice(0,2)}))
+ const reading=await api('/weather/current',json({...location,language:lang===6?'en':locales[lang].slice(0,2)}))
  if(id!==weatherId)return
  weather=reading;showWeather();render()
  }catch{if(id===weatherId)el('weather').textContent=t('retry')}
 }
 el('gps').onclick=()=>{
- const denied=()=>{weather=null;place=null;render();el('weather').textContent=t('denied');el('city').focus()}
+ const ticket=++weatherId
+ const denied=()=>{if(ticket!==weatherId)return;weather=null;place=null;render();showWeather();el('weather').textContent=t('denied');el('city').focus()}
  if(!navigator.geolocation)return denied()
  navigator.geolocation.getCurrentPosition(({coords})=>{
+ if(ticket!==weatherId)return
  el('city').value='';lookup({latitude:+coords.latitude.toFixed(2),longitude:+coords.longitude.toFixed(2)})
  },denied,{timeout:12000,maximumAge:60000})
 }
 el('refresh').onclick=()=>el('city').value.trim()?lookup({city:el('city').value.trim()}):place?lookup(place):el('gps').click()
-setInterval(()=>{if(place&&!document.hidden)lookup(place)},900000)
+function refreshWeather(){
+ if(!document.hidden&&place&&(!weather||Date.now()-Date.parse(weather.retrieved)>=900000))lookup(place)
+}
+setInterval(refreshWeather,900000)
+document.addEventListener('visibilitychange',refreshWeather)
 function voiceError(){el('notice').textContent=t('nospeech')}
 let audio, speechId=0
 function stopAudio(){
+ el('speech').classList.remove('playing')
  speechId++;window.speechSynthesis?.cancel()
  if(audio){audio.pause();URL.revokeObjectURL(audio.src);audio=null}
 }
 async function localAudio(text,id){
  try{
- const r=await fetch('/speech',{...json({language:locales[lang].slice(0,2),text:text.slice(0,3000)}),
+ const r=await fetch('/speech',{...json({language:lang===6?'en':locales[lang].slice(0,2),text:text.slice(0,3000)}),
  headers:{'Content-Type':'application/json',Authorization:'Bearer '+token}})
  if(!r.ok)throw Error()
  const blob=await r.blob()
  if(id!==speechId)return
- audio=new Audio(URL.createObjectURL(blob));await audio.play()
- }catch{if(id===speechId)voiceError()}
+ audio=new Audio(URL.createObjectURL(blob));audio.onended=()=>{if(id===speechId)stopAudio()};await audio.play()
+ }catch{if(id===speechId){stopAudio();voiceError()}}
 }
 function speak(){
  stopAudio()
  const id=speechId
+ el('speech').classList.add('playing')
  const synth=window.speechSynthesis
  synth?.resume()
- const text=[el('error').textContent||result.innerText||[t('scan'),t('tip'),t('upload'),t('capture'),t('choose'),t('save')].join('. '),el('weather').innerText,el('progress').textContent,el('chart').open?el('chart').innerText:''].join('. ')
+ if(lang===6){stopAudio();return voiceError()}
+ const text=[el('error').textContent||result.innerText||t('tip'),el('priority').textContent,el('review').innerText].join('. ')
  const voices=synth?.getVoices()||[],voice=voices.find(v=>v.lang.replace('_','-')===locales[lang])||voices.find(v=>v.lang.startsWith(locales[lang].slice(0,2)))
  if(!voice)return localAudio(text,id)
- for(const part of text.split(/\n|(?<=[.।])\s+/).filter(Boolean)){
+ const parts=text.split(/\n|(?<=[.।])\s+/).filter(Boolean)
+ for(const [index,part] of parts.entries()){
  const u=new SpeechSynthesisUtterance(part);u.lang=locales[lang];if(voice)u.voice=voice
- u.onerror=e=>{if(id===speechId&&!['interrupted','canceled'].includes(e.error)){stopAudio();localAudio(text,speechId)}}
+ if(index===parts.length-1)u.onend=()=>{if(id===speechId)stopAudio()}
+ u.onerror=e=>{if(id===speechId&&!['interrupted','canceled'].includes(e.error)){stopAudio();el('speech').classList.add('playing');localAudio(text,speechId)}}
  synth.speak(u)
  }
 }
@@ -304,11 +465,12 @@ el('listen').onclick=el('replay').onclick=speak
 el('pause').onclick=()=>audio?audio.pause():window.speechSynthesis?.pause()
 el('resume').onclick=()=>audio?audio.play().catch(voiceError):window.speechSynthesis?.resume()
 el('voice').onclick=()=>{
+ if(lang===6)return voiceError()
  if(recognition)return recognition.stop()
  const Mic=window.SpeechRecognition||window.webkitSpeechRecognition
  if(!Mic)return voiceError()
  try{
- window.speechSynthesis?.cancel()
+ stopAudio()
  recognition=new Mic();recognition.lang=locales[lang]
  recognition.onstart=()=>el('notice').textContent=t('listening')
  recognition.onerror=voiceError
@@ -318,6 +480,7 @@ el('voice').onclick=()=>{
  }catch{recognition=null;voiceError()}
 }
 setupTools()
+go('scanner')
 translate()
 ;(async()=>{
  const health=await api('/health')
@@ -326,8 +489,15 @@ translate()
  for(const k of ['auto',...Object.keys(health.model_versions)]){
  const o=new Option(t(k),k);o.dataset.t=k;crop.add(o)
  }
- if(!token){token=(await api('/local/session',{method:'POST'})).token;localStorage.setItem('csFarmer',token)}
+ if(!token){
+  token=health.dashboard_auth==='local'
+   ?(await api('/local/session',{method:'POST'})).token
+   :window.prompt('Enter your CropShield farmer access token. An administrator can create one with: python main.py account farmer <handle>')?.trim()
+  if(!token)throw Error('A farmer access token is required.')
+  localStorage.setItem('csFarmer',token)
+ }
  plants=await api('/crops')
  for(const p of plants)el('plants').append(new Option(p.name,p.name))
  start.disabled=file.disabled=false;translate()
 })().catch(()=>fail())
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/service-worker.js').catch(error=>console.error('PWA service worker registration failed.',error))

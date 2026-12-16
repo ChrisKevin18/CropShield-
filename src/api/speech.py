@@ -11,7 +11,7 @@ _callback = c.CFUNCTYPE(c.c_int, c.c_void_p, c.c_int, c.c_void_p)
 
 
 class Speech(BaseModel):
-    language: str = Field(pattern="^(en|hi|kn|te|ml)$")
+    language: str = Field(pattern="^(en|hi|kn|te|ml|ta)$")
     text: str = Field(min_length=1, max_length=3000)
 
 

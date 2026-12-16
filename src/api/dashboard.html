@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#105840"><meta name="description" content="Mobile crop scanning and field monitoring with CropShield AI"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/ui/icon-192.png"><link rel="apple-touch-icon" href="/ui/icon-192.png">
 <title>CropShield AI · Leaf dashboard</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f0;color:#153e34;font:16px/1.5 system-ui,sans-serif}
@@ -13,18 +13,71 @@ main{max-width:870px}nav{max-width:870px}section{grid-template-columns:1.12fr 1f
 #dock{position:sticky;bottom:0;background:white;padding:6px;border-radius:16px;display:flex;gap:5px;box-shadow:0 -6px 30px #103f3412;z-index:2}#dock button{font-size:14px;padding:6px;flex:1;background:#eff5ee;color:#16493a}#dock button:hover{background:#d4eecf}
 #start{width:210px;height:210px}#drop{border:0;color:#17634b}#shades{display:flex;gap:4px}#shades button{padding:12px 0;border:2px solid white;text-shadow:0 1px 4px black}#shades button:focus{outline:3px solid #173831}#chart canvas{width:100%;max-height:310px;object-fit:contain;cursor:crosshair}#weather{font-size:16px}#weather p{margin:5px 0}#help,#past,#chart,#notes{scroll-margin-top:16px}#history button{overflow-wrap:anywhere}#help p{font-size:13px}#start svg{max-width:40%}#speech button{font-size:14px}small{font-weight:500}#status{font-size:12px}
 @media(max-width:800px){section{grid-template-columns:1fr}#start{width:190px;height:190px}#dock button{font-size:13px}#chart canvas{max-height:none}#dock{border:1px solid #dedede}}
+body{background:linear-gradient(165deg,#eaf5eb,#f8f9f4 55%);min-height:100vh}
+nav strong{display:flex;align-items:center;gap:9px}nav svg{position:static;width:35px;opacity:1}
+#speech:not(.playing) button:not(#listen),#speech.playing #listen{display:none}
+#speech:not(.playing){justify-content:center}#speech #listen{background:transparent;color:#126048;flex:0 1 175px}
+#speech.playing button{flex:1 0 38%;margin:0}
+#scan:has(#photo:not([hidden])) #start{display:none}
+#scan:has(#photo:not([hidden])) #tip,#scan:has(#camera:not([hidden])) #tip{display:none}
+#photo{border-radius:14px;margin-bottom:8px}#drop{background:#edf6ee}
+#dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2;overflow-wrap:anywhere}
+#dock svg{position:static;width:21px;height:21px;opacity:1;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dock{gap:2px;padding:4px 5px max(4px,env(safe-area-inset-bottom));box-shadow:0 -5px 20px #153e3412}
+#dock button{background:white;margin:0}#dock button:hover,#dock button:focus{background:#e9f5ea}
+#scan summary,#past summary,#chart summary,#help summary{margin:8px 0;background:transparent;border-bottom:1px solid #e3ebe5;border-radius:0}
+#weather:empty{display:none}#weather{overflow-wrap:anywhere}#result h3{font:650 21px/1.35 system-ui}
+#result p{margin:6px 0}#result summary{font-size:14px}#result{margin-top:14px}
+#result[data-state=unknown]{border-color:#c48324}#result:empty,#notice:empty,#error:empty{margin:0}
+#start{background:linear-gradient(150deg,#219268,#07503f);box-shadow:0 0 0 7px #d1eddb,0 0 0 14px #f0f8f1,0 12px 24px #124a3021;margin:28px auto}
+#start span{max-width:92%;line-height:1.25}#start:focus-visible,button:focus-visible{outline:3px solid #94651d;outline-offset:3px}
+#status{display:none}#plantInfo{font-size:15px}#scan label,#scan input,#scan select{font-size:16px}
+@media(max-width:800px){nav{flex-wrap:nowrap}nav select{max-width:43%}nav strong{font-size:18px}#dock button{font-size:12px}article{padding:14px}#start{font-size:19px}#weather+div{flex-wrap:wrap}#city{order:-1;flex-basis:100%;margin-bottom:0}#weather+div button{flex:1}#result{scroll-margin-top:15px}}
+section{display:block;margin-bottom:120px}nav,main{max-width:700px}
+body{background:radial-gradient(ellipse at 50% 35%,white 12%,#ebf7ef 93%);color:#123f30}
+article{border:none;box-shadow:0 10px 42px #1d54380c}
+#scanner:has(#photo[hidden]):has(#camera[hidden]){padding-top:clamp(12px,8vh,100px);background:none;box-shadow:none}
+#scanner #scan:has(#photo[hidden]):has(#camera[hidden]) :is(#cropChoice,#speech,#notes,#growth,#analyse){display:none}
+#scan:has(#photo[hidden]) :is(#growth,#analyse,#notes){display:none}
+#start{width:clamp(205px,32vh,300px);height:auto;aspect-ratio:1;font-size:clamp(19px,2.9vh,25px);gap:6px;box-shadow:0 0 0 9px #dcf3e4,0 0 0 11px #b9e2ca,0 20px 44px #155b422b}
+#start svg{width:34%;height:auto}#tip{font-size:17px;max-width:320px;margin:42px auto 24px}
+#drop{max-width:400px;margin:0 auto;background:white;border:1px solid #b9d8c5;min-height:56px}
+#speech #listen{display:flex;align-items:center;justify-content:center;gap:12px;background:#105840;color:white;min-height:68px;font-size:19px;flex:1 0 100%;border-radius:18px}
+#speech.playing #listen{display:none}#listen svg{position:static;width:32px;opacity:1}
+#camera:before{content:"";position:absolute;inset:18% 12% 30%;border:2px dashed white;border-radius:32px;pointer-events:none}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,700px);padding:8px 4px max(8px,env(safe-area-inset-bottom));gap:0;border-radius:22px 22px 0 0}
+#dock button{min-width:0;background:white;padding:7px 1px;overflow-wrap:anywhere;font-size:clamp(11px,3vw,14px);margin:0}
+#dock button[aria-current=page]{background:#dff3e6;color:#075337}
+#dock svg{position:static;width:24px;height:24px;opacity:1;display:block;margin:auto auto 4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#history img{width:76px;height:76px;object-fit:contain;background:white;float:left;margin-right:12px}
+#past img{max-width:100%}#history button{display:flow-root}#chart #samples{max-height:none}
+#chart #start{width:136px;font-size:15px}#chart #tip,#chart #speech,#chart #result,#chart #notes,#chart #growth,#chart #store,#chart #analyse,#chart #case,#chart #plantInfo,#chart #photo{display:none}
+#chart #scan #cropChoice{display:block}#scanner:has(#photo:not([hidden])) #speech{margin-top:10px}
+#matches{max-height:180px;overflow:auto}#past #history img{min-width:60px}
+#chart:has(#samples:not([hidden])) #start{display:none}
+#weather p{line-height:1.7}#growth{margin:18px 0}#result h3{font:700 24px/1.3 system-ui}
+#result{border:0;padding:0}#result small{display:block;margin-top:12px}
+#scan:has(#photo[hidden]) #retake{display:none}
+#comparison{display:flex;gap:10px}#comparison figure{flex:1;min-width:0;margin:0}
+#comparison img{width:100%;object-fit:contain}
+@media(min-width:1000px){#dock{top:120px;bottom:auto;left:2%;transform:none;width:clamp(130px,14vw,200px);flex-direction:column;gap:8px;border-radius:20px;padding:12px}#dock button{padding:15px}main,nav{max-width:min(61vw,700px)}}
 </style>
-<nav><strong>◒ CropShield AI</strong><select id="language" aria-label="Language"><option>English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>తెలుగు</option><option>മലയാളം</option></select></nav>
-<main><section><article>
+<nav><strong><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#146648" d="M20 1 38 8v12Q37 34 20 43 3 34 2 20V8Z"/><path fill="#c4ed92" d="M12 26Q6 11 31 10 30 29 16 27L26 15 12 30Z"/></svg>CropShield AI</strong><select id="language" aria-label="Language"><option>English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>తెలుగు</option><option>മലയാളം</option><option>தமிழ்</option><option>ತುಳು · EN</option></select></nav>
+<main><p id="fallback" hidden></p><section><article id="scanner">
 <form id="scan">
-<div class="row"><label><span data-t="crop"></span><select id="crop"></select></label><label><span data-t="plant"></span><input id="plant" list="plants" value="1" maxlength="100" required></label></div><datalist id="plants"></datalist>
+<label id="cropChoice"><select id="crop"></select></label>
 <button id="start" type="button" disabled><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 23V8H23M57 8H73V23M73 57V72H57M23 72H7V57M17 29H28L33 22H47L52 29H63V57H17Z"/><circle cx="40" cy="42" r="10"/></svg><span data-t="scan"></span></button>
 <div id="camera" hidden><video id="video" playsinline muted autoplay></video><div class="row"><button type="button" id="snap" data-t="capture"></button><button type="button" id="close" class="secondary" data-t="close"></button></div></div>
 <p id="tip" data-t="point"></p>
 <label id="drop"><img id="photo" alt="" hidden><span>＋ <span data-t="upload"></span> · 12 MB</span><input type="file" id="file" accept="image/jpeg,image/png,image/webp" disabled></label>
 <p role="alert" id="error"></p>
+<button type="button" id="analyse" class="secondary" data-t="analyse"></button>
+<button type="button" id="retake" class="secondary" hidden data-t="retake"></button>
+<div id="speech" class="row"><button type="button" id="listen"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12h5l8-7v22l-8-7H3zM20 10q6 6 0 12m4-16q10 10 0 20"/></svg><span data-t="listen"></span></button><button class="secondary" type="button" id="pause" data-t="pause"></button><button class="secondary" type="button" id="resume" data-t="resume"></button><button class="secondary" type="button" id="replay" data-t="replay"></button></div><p id="notice"></p>
 <div id="result" aria-live="polite"></div>
-<div id="speech" class="row"><button type="button" id="listen">▶ <span data-t="listen"></span></button><button class="secondary" type="button" id="pause" data-t="pause"></button><button class="secondary" type="button" id="resume" data-t="resume"></button><button class="secondary" type="button" id="replay" data-t="replay"></button></div><p id="notice"></p>
+<div id="cloudAdvice" hidden><label><input id="share" type="checkbox"><span data-t="share"></span></label><button type="button" class="secondary" id="advise" data-t="advise"></button><p id="priority"></p></div>
+<details id="growth"><summary data-t="stage"></summary><div id="growthFields"></div></details>
+<label id="plantInfo" hidden><span data-t="plant"></span><input id="plant" list="plants" value="1" maxlength="100" required></label><datalist id="plants"></datalist>
 <details id="notes"><summary data-t="symptoms"></summary>
 <label><span data-t="symptoms"></span><input name="symptoms" maxlength="4000"></label>
 <button type="button" class="secondary" id="voice">🎙 <span data-t="voice"></span></button><small data-t="mic"></small>
@@ -34,14 +87,15 @@ main{max-width:870px}nav{max-width:870px}section{grid-template-columns:1.12fr 1f
 <div id="store" hidden><p data-t="privacy"></p><label id="shareWeather" hidden><input id="includeWeather" type="checkbox"> <span data-t="includeWeather"></span></label><button id="submit" data-t="save"></button></div>
 <div id="case" hidden><p id="review"></p><label><input type="checkbox" id="consent"> <span data-t="consent"></span></label><button type="button" id="update" data-t="update"></button></div>
 </form></article>
-<article><small id="status"></small><h2 data-t="weather"></h2>
+<article id="sky" hidden><small id="status"></small><h2 data-t="weather"></h2>
 <div id="weather" aria-live="polite"></div><div class="row"><button id="gps" data-t="gps"></button><input id="city"><button id="refresh" class="secondary" data-t="refresh"></button></div>
 <a href="https://open-meteo.com/" rel="noreferrer" target="_blank">Open-Meteo ↗</a>
-<details id="past"><summary data-t="history"></summary><input type="search" id="search"><div id="matches"></div><p id="progress"></p><div id="history"></div><div class="row"><button id="newer">←</button><button id="older">→</button></div></details>
-<details id="chart"><summary data-t="chart"></summary><p data-t="calibrate"></p><p id="leafGuide"></p>
-<input id="chartStage"><canvas hidden id="samples"></canvas><p id="sampleStep"></p><button id="clearSamples" class="secondary" data-t="reset"></button><div id="shades"></div><p id="estimate" role="status"></p><p data-t="nutrition"></p><a href="https://www.ricetoday.irri.org/fertile-progress/" rel="noreferrer" target="_blank">IRRI ↗</a></details>
-<details id="help"><summary data-t="help"></summary><p data-t="tip"></p><p data-t="privacy"></p><p data-t="verify"></p><p data-t="soil"></p></details>
+</article><article id="past" hidden><h2 data-t="history"></h2><input type="search" id="search"><div id="matches"></div><div id="progress"></div><div id="comparison"></div><div id="history"></div><div class="row"><button id="newer">←</button><button id="older">→</button></div></article>
+<article id="chart" hidden><h2 data-t="chart"></h2><div id="chartCapture"></div><p data-t="calibrate"></p><p id="leafGuide"></p>
+<input id="chartStage"><canvas hidden id="samples"></canvas><p id="sampleStep"></p><button id="clearSamples" class="secondary" data-t="reset"></button><div id="shades"></div><p id="estimate" role="status"></p><p data-t="nutrition"></p><a href="https://www.ricetoday.irri.org/fertile-progress/" rel="noreferrer" target="_blank">IRRI ↗</a></article>
+<article id="help" hidden><h2 data-t="help"></h2><p data-t="tip"></p><p data-t="privacy"></p><p data-t="verify"></p><p data-t="soil"></p>
 </article></section>
-<div id="dock"><button data-t="home" id="home"></button><button data-t="scan" id="scanNav"></button><button data-t="history" id="pastNav"></button><button data-t="help" id="helpNav"></button></div>
-<footer><span id="risk"></span> · <a href="/docs" target="_blank" rel="noopener">API ↗</a></footer></main>
+<div id="dock"><button id="home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg><span data-t="home"></span></button><button id="pastNav"><svg viewBox="0 0 24 24"><path d="M4 9A9 9 0 1 1 4 16M4 4V9H9M12 7V12L16 14"/></svg><span data-t="shortHistory"></span></button><button id="skyNav"><svg viewBox="0 0 24 24"><path d="M2 17a5 5 0 0 1 6-5 6 6 0 0 1 11 1 4 4 0 0 1 0 8H6a4 4 0 0 1-4-4M4 9a4 4 0 1 1 7-3M2 3l1 1M8 1v1"/></svg><span data-t="shortWeather"></span></button>
+<button id="chartNav"><svg viewBox="0 0 24 24"><path d="M5 19Q0 5 21 3Q21 24 5 19L16 9M5 19l-3 3"/></svg><span data-t="leafNav"></span></button><button id="helpNav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1"/></svg><span data-t="help"></span></button></div>
+<footer hidden><span id="risk"></span> · <a href="/docs" target="_blank" rel="noopener">API ↗</a></footer></main>
 <script src="/ui/languages.js"></script><script src="/ui/field.js"></script><script src="/ui/dashboard.js"></script></html>

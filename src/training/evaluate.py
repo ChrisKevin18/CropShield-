@@ -24,7 +24,12 @@ def evaluate_model(manifest_path, version, batch=16, ood_test=None):
         raise ValueError("Test classes do not match model classes.")
     tf = configure_tensorflow()
     inference = inference_model(tf, tf.keras.models.load_model(output / "classifier.keras", compile=False))
-    logits, embeddings, truth = predict_batches(inference, dataset(tf, manifest_path, records, labels, batch))
+    from time import perf_counter
+    batches = dataset(tf, manifest_path, records, labels, batch)
+    inference(next(iter(batches))[0], training=False)
+    start = perf_counter()
+    logits, embeddings, truth = predict_batches(inference, batches)
+    milliseconds = 1000*(perf_counter()-start)/len(records)
     predicted = logits.argmax(axis=1)
     indexes = list(range(len(labels)))
     report = classification_report(truth, predicted, labels=indexes, target_names=labels,
@@ -58,6 +63,14 @@ def evaluate_model(manifest_path, version, batch=16, ood_test=None):
                "accepted_accuracy": float((truth[accepted] == predicted[accepted]).mean()) if accepted.any() else None,
                "ood_test_fingerprint": sha256(repr(ood_hashes).encode()).hexdigest() if paths else None,
                "ood_test_samples": len(paths), "ood_test_false_acceptance": ood_accepts / len(paths) if paths else None}
+    summary.update(batch_ms_per_image=milliseconds, batch=batch,
+                   bytes=(output/"classifier.keras").stat().st_size, rejection=float(1-accepted.mean()))
+    for i,label in enumerate(labels):
+        if label.endswith("::healthy"):
+            for key,mask in [("false_healthy",(truth!=i)&(predicted==i)),
+                             ("false_disease",(truth==i)&(predicted!=i))]:
+                summary[key]=int(mask.sum())
+                summary["accepted_"+key]=int((mask&accepted).sum())
     report_folder = REPORTS / "runs" / version
     write_json(report_folder / "evaluation.json", summary)
     import matplotlib

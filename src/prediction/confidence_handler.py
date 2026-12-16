@@ -6,8 +6,8 @@ from config.images import decode_image, hashes, image_quality
 from config.config import IMAGE_SIZE, NEAR_DISTANCE
 from src.dataset.duplicates import HashIndex
 
-UNKNOWN_MESSAGE = ("Sorry, CropShield AI could not confidently identify this crop condition. "
-                   "Please capture a clearer image or submit it for expert review.")
+UNKNOWN_MESSAGE = ("Crop condition could not be identified confidently. "
+                   "Please capture another image or submit it for expert review.")
 FOLLOW_UP = ["crop_type", "symptoms", "duration_days", "spreading", "other_leaves_affected",
              "previous_treatment", "observations", "additional_photograph"]
 PHOTO_SUGGESTIONS = ["Capture photographs in natural lighting.", "Avoid blurry images.",

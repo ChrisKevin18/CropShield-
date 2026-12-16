@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 from typing import Annotated
 
@@ -24,6 +25,9 @@ from src.prediction.predict import Predictor
 from src.severity.severity_estimator import analyze_severity
 from src.unknown_disease.expert_review import review_case
 from src.unknown_disease.unknown_case_handler import apply_details, case_details, record_case
+
+from src.monitoring.growth import stage_of
+from src.recommendations.advice import AdviceRequest, prioritize
 
 LIMIT = MAX_UPLOAD + 256 * 1024
 PRIVATE = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
@@ -66,10 +70,13 @@ def form_json(schema, value):
         raise HTTPException(422, exc.errors(include_context=False, include_input=False)) from exc
 
 
-def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=False):
+def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=False, dashboard_enabled=None):
     factory = factory or session_factory()
     upload_dir = Path(upload_dir or RUNTIME / "uploads")
     predictor = predictor or Predictor()
+    if dashboard_enabled is None:
+        dashboard_enabled = os.getenv("CROPSHIELD_ENABLE_DASHBOARD", "").casefold() in {"1", "true", "yes"}
+    dashboard_enabled = dashboard_enabled or local_dashboard
 
     @asynccontextmanager
     async def lifespan(_):
@@ -123,19 +130,32 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
 
     @app.get("/", include_in_schema=False)
     def dashboard():
-        if local_dashboard:
+        if dashboard_enabled:
             return FileResponse(Path(__file__).with_name("dashboard.html"), media_type="text/html",
                                 headers={"Content-Security-Policy": "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; script-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"})
         from fastapi.responses import RedirectResponse
         return RedirectResponse(url=app.docs_url)
 
-    if local_dashboard:
+    if dashboard_enabled:
         @app.get("/ui/{asset}", include_in_schema=False)
         def ui(asset: str):
-            if asset not in {"languages.js", "dashboard.js", "field.js"}:
+            if asset not in {"languages.js", "dashboard.js", "field.js", "icon-192.png", "icon-512.png"}:
                 raise HTTPException(404)
-            return FileResponse(Path(__file__).with_name(asset), media_type="text/javascript")
+            media_type = "image/png" if asset.endswith(".png") else "text/javascript"
+            return FileResponse(Path(__file__).with_name(asset), media_type=media_type)
 
+        @app.get("/manifest.webmanifest", include_in_schema=False)
+        def manifest():
+            return FileResponse(Path(__file__).with_name("manifest.webmanifest"),
+                                media_type="application/manifest+json")
+
+        @app.get("/service-worker.js", include_in_schema=False)
+        def service_worker():
+            return FileResponse(Path(__file__).with_name("service-worker.js"),
+                                media_type="text/javascript",
+                                headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"})
+
+    if local_dashboard:
         @app.post("/local/session", include_in_schema=False)
         def local_session(request: Request, session=Depends(db_session)):
             if (request.client.host != "127.0.0.1"
@@ -153,7 +173,8 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         except (OSError, ValueError, SQLAlchemyError) as exc:
             raise HTTPException(503, "Service resources are unavailable.") from exc
         return {"status": "ok", "model_configured": bool(registry),
-                "model_versions": registry.get("models", {}), "local_preview": registry.get("local_preview", False)}
+                "model_versions": registry.get("models", {}), "local_preview": registry.get("local_preview", False),
+                "dashboard_auth": "local" if local_dashboard else "token"}
 
     @app.post("/speech")
     def speech(payload: Speech, owner=Depends(farmer)):
@@ -172,8 +193,10 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         """Evaluate a frame without adding a monitoring record or expert case."""
         _, image, _ = upload_content(file)
         outcome, _ = predictor.predict(image, crop_type)
-        outcome["analysis"] = explain(outcome, form_json(CaptureInput, capture).model_dump())
-        return {"prediction": outcome, "severity": analyze_severity(image)}
+        details = form_json(CaptureInput, capture).model_dump()
+        outcome["analysis"] = explain(outcome, details)
+        return {"prediction": outcome, "severity": analyze_severity(image), "capture":details,
+                "growth":stage_of(outcome.get("detected_crop") or crop_type, details)}
 
     @app.post("/predict")
     def predict(file: UploadFile = File(), crop_type: str | None = Form(None, max_length=80),
@@ -207,8 +230,11 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
 
     @app.get("/crops")
     def crops(owner=Depends(farmer), session=Depends(db_session)):
-        items = session.scalars(select(Crop).where(Crop.farmer_id == owner.id).order_by(Crop.created_at))
-        return [{"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type} for crop in items]
+        rows = session.execute(select(Crop,DailyMonitoring.capture,DailyMonitoring.captured_at)
+            .outerjoin(DailyMonitoring,DailyMonitoring.image_id==Crop.baseline_image_id)
+            .where(Crop.farmer_id==owner.id).order_by(Crop.created_at))
+        return [{"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type,
+                 "field_id": (capture or {}).get("field_id")} for crop,capture,_ in rows]
 
     def observations_query(crop_id):
         return (select(DailyMonitoring, DiseasePrediction.outcome, SeverityRecord.outcome)
@@ -219,6 +245,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     def observation(row):
         day, prediction, severity_info = row
         return {"id": day.id, "image_id": day.image_id, "captured_at": day.captured_at,
+                "growth":stage_of(day.capture.get("growth_crop") or (prediction.get("classification") or {}).get("crop"),day.capture),
                 "capture": day.capture, "prediction": prediction, "severity": severity_info}
 
     @app.post("/crop-monitoring/upload", status_code=201)
@@ -237,7 +264,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
             saved = store.save(owner.id, data, fmt)
             store_analysis(session, saved, outcome, candidates, severity_info)
             day = DailyMonitoring(crop_id=crop.id, image_id=saved.id, captured_at=saved.uploaded_at,
-                                  capture=parameters.model_dump())
+                                  capture={**parameters.model_dump(),"growth_crop":crop.crop_type})
             session.add(day)
             session.execute(update(Crop).where(Crop.id == crop.id, Crop.baseline_image_id.is_(None))
                             .values(baseline_image_id=saved.id))
@@ -245,6 +272,17 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                 details = parameters.model_dump(include=set(CaseInput.model_fields), exclude_none=True)
                 case_id = record_case(session, saved, crop.crop_type, details).id
         return {**observation((day, outcome, severity_info)), "case_id": case_id}
+
+    @app.post("/crop-monitoring/{crop_id}/advice/{scan_id}")
+    def advice(crop_id:str, scan_id:str, payload:AdviceRequest, owner=Depends(farmer), session=Depends(db_session)):
+        farmer_crop(session,crop_id,owner)
+        query=observations_query(crop_id)
+        row=session.execute(query.where(DailyMonitoring.id==scan_id)).first()
+        if row is None:
+            raise HTTPException(404)
+        prior=session.execute(query.where(DailyMonitoring.captured_at<row[0].captured_at)
+                              .order_by(DailyMonitoring.captured_at.desc()).limit(1)).first()
+        return prioritize(observation(row),prior[1] if prior else None,payload)
 
     @app.get("/crop-monitoring/history/{crop_id}")
     def history(crop_id: str, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), newest: bool = False,
