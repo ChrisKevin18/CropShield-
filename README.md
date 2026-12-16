@@ -6,6 +6,12 @@ Open [CropShield](http://127.0.0.1:8000/) while the preview server is running. T
 
 The loopback preview uses the evaluated `rice-refit-002` and `wheat-refit-002` candidates when their verified bundles are available, while retaining `maize-cpu-001` because the maize refit had lower accepted accuracy on the held-out set. It falls back to cpu-001 bundles when a refit is unavailable. Use `python local_dashboard.py --refit` to preview all three refits. These choices affect only the local preview; the standard `main.py serve` command and production registry are unchanged. The preview also uses the optional crop-router-001 selector with an isolated registry. It creates a separate farmer account per browser profile and origin. Clearing local site data loses the access key. Anyone using the same browser profile can access its scans. Select the crop and the original plant name to retrieve history. Match the capture details for comparisons. Saving an uncertain scan opens a review case. Future training consent defaults to off. See [current status and operating guide](PROJECT_STATUS.md).
 
+## Mobile weekly checks
+
+Install the HTTPS dashboard as a PWA from the browser menu. In **Weekly**, select a registered crop, frame the same leaf inside the outline, and hold steady while the camera captures five frames over five seconds. The five photos are saved and reported together. Manual uploads are also supported; use the same leaf and matching view, side, lighting, and distance for comparisons. Weekly history opens to the report, capture date, save date, and photos. The separate **Disease** and **Health** history filters keep unresolved scans under Health and label them “Unable to assess.”
+
+New plant IDs are created on the first saved scan from the crop type, capture date, and a salted hash of coarse GPS when location is available. Raw coordinates are not stored; if location is unavailable, the ID uses a no-GPS marker. The ID stays attached to the crop for later checks.
+
 See the [dataset audit](reports/dataset-analysis.md), [initial CPU results](reports/model-benchmark.md) and [phase checks](reports/phase-verification.md). These candidates are available for offline evaluation. Supply the crop when using a crop-specific release.
 
 CropShield AI is a local Python backend for crop-leaf classification, experimental visible-area estimation, repeated leaf observations, and expert review. The FastAPI service can run while the model registry is empty. In this mode it collects unidentified cases and returns the requested follow-up message.
