@@ -33,3 +33,35 @@ for(const leaf of [[171,137,26],[122,68,24],[36,48,15]]){
 assert.equal(context.comparisonLabels(['capture_distance_mismatch','brightness_changed',
  'capture_lighting_mismatch','diagnosis_uncertain']).join(','),'distance_cm,lighting,diagnosis_uncertain')
 console.log('Six shade matches, common illumination, missing reference, clipping, shadows, motion, blur, placement and exposure checks passed')
+const w=400,h=240
+const chart=new Uint8ClampedArray(w*h*4).fill(242)
+function rect(x0,y0,x1,y1,color){
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)chart.set(color,(y*w+x)*4)
+}
+shades.forEach((rgb,i)=>rect(36+60*i,56,65+60*i,79,rgb))
+rect(70,151,338,167,shades[2])
+assert.equal(context.autoChart(chart,w,h),3)
+rect(36,56,65,79,[255,255,255])
+assert.equal(context.autoChart(chart,w,h),null)
+const memory=new Map(), notices=[]
+const box={children:[],replaceChildren(){this.children=[]}}
+const toggle={}
+Object.assign(context,{
+ el:id=>id==='weatherAlerts'?box:toggle,
+ localStorage:{csWeatherNotify:'1',getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},
+ Notification:class {static permission='granted';constructor(_title,notice){notices.push(notice.body)}},
+ plants:[{crop_type:'rice',profile:{stage:'flowering'}}],token:'fixture',
+ t:key=>key,lang:0,locales:['en-IN'],line:(parent,_,value)=>parent.children.push(value)
+})
+context.window=context
+const now=Date.now()
+const reading={retrieved:new Date(now).toISOString(),location:'Fixture',forecast:{hours:Array.from({length:24},(_,i)=>({
+ time:Math.trunc(now/1000)+3600*i,temperature:34,wind:36,rain_mm:8,humidity:96,probability:95
+}))}}
+context.showCropAlerts(reading)
+assert.equal(notices.length,4)
+context.showCropAlerts(reading)
+assert.equal(notices.length,4)
+reading.retrieved=new Date(now-3600000).toISOString()
+context.showCropAlerts(reading)
+assert.equal(box.children.length,0)

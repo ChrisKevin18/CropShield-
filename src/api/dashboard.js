@@ -6,7 +6,9 @@ function line(parent,tag,value){const n=document.createElement(tag);n.textConten
 async function api(path,options={}){
  const headers={'X-CropShield':'dashboard',...options.headers};
  if(token) headers.Authorization='Bearer '+token;
- const r=await fetch(path,{...options,headers}),data=await r.json();
+ const r=await fetch(path,{...options,headers});
+ if(r.status===204)return null
+ const data=await r.json()
  if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Check the image and photo details.');
  return data
 }
@@ -360,10 +362,13 @@ function weeklyField(parent,key,options,value){
  label.append(input)
  return input
 }
+function weeklyCountValid(){
+ return weeklyCaptureMode==='fixed_burst' ? weeklyPhotos.length===5 : weeklyPhotos.length>=2&&weeklyPhotos.length<=4
+}
 function renderWeeklyFields(){
  weeklyURLs.forEach(url=>URL.revokeObjectURL(url));weeklyURLs=[]
  weeklyPhotoFields.replaceChildren()
- const valid=weeklyPhotos.length===5&&weeklyPhotos.every(photo=>photo.file.size<=12582912)
+ const valid=weeklyCountValid()&&weeklyPhotos.every(photo=>photo.file.size<=12582912)
  el('weeklySubmit').disabled=!valid
  el('weeklyError').textContent=weeklyPhotos.length&&!valid?t('weeklyCountError'):''
  el('weeklyCaptureStatus').textContent=valid?t('weeklyCaptureDone'):''
@@ -457,7 +462,7 @@ weeklyFiles.onchange=()=>{
 weeklyForm.onsubmit=async event=>{
  event.preventDefault()
  const cards=[...weeklyPhotoFields.querySelectorAll('.weekly-photo')]
- if(weeklyPhotos.length!==5||cards.length!==5)return renderWeeklyFields()
+ if(!weeklyCountValid()||cards.length!==weeklyPhotos.length)return renderWeeklyFields()
  if(!weeklyForm.reportValidity())return
  const captures=weeklyPhotos.map((item,index)=>{
   const card=cards[index]
@@ -493,6 +498,8 @@ weeklyForm.onsubmit=async event=>{
  }
 }
 function translate(){
+ el('talkOpen').setAttribute('aria-label',messages.talk? t('talk') : 'Talk to CropShield')
+ el('alertsBell').setAttribute('aria-label',t('notifications'))
  el('fallback').hidden=lang!==6
  el('fallback').textContent='ತುಳು · Limited Tulu text. English fallback. Tulu audio unavailable.'
  language.selectedIndex=lang;document.documentElement.lang=locales[lang]
@@ -753,3 +760,18 @@ translate()
  start.disabled=file.disabled=false;translate()
 })().catch(()=>fail())
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/service-worker.js').catch(error=>console.error('PWA service worker registration failed.',error))
+
+const alertsDialog=el('alertsDialog')
+el('alertsBell').onclick=()=>{
+ el('alertsBell').setAttribute('aria-label',t('notifications'))
+ const list=el('alertsList')
+ list.replaceChildren()
+ for(const item of el('weatherAlerts').querySelectorAll('p'))line(list,'p',item.textContent)
+ if(!el('weeklyReminders').hidden){
+  for(const item of el('weeklyReminderItems').children)line(list,'p',item.textContent)
+ }
+ if(!list.childElementCount)line(list,'p',t('notificationsEmpty'))
+ alertsDialog.showModal()
+}
+el('alertsClose').onclick=()=>alertsDialog.close()
+el('alertsWeather').onclick=()=>{alertsDialog.close();go('sky')}

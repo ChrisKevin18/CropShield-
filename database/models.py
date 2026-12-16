@@ -35,6 +35,17 @@ class Crop(Base):
     created_at: Mapped[str] = mapped_column(String(40), default=utc_now)
 
 
+class RemovedCrop(Base):
+    __tablename__ = "removed_crops"
+    crop_id: Mapped[str] = mapped_column(ForeignKey("crops.id"), primary_key=True)
+
+
+class CropProfile(Base):
+    __tablename__ = "crop_profiles"
+    crop_id: Mapped[str] = mapped_column(ForeignKey("crops.id"), primary_key=True)
+    details: Mapped[dict] = mapped_column(JSON)
+
+
 class UploadedImage(Base):
     __tablename__ = "uploaded_images"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)

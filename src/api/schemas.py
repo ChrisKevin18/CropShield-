@@ -8,7 +8,27 @@ class Payload(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
 
 
+class CropProfileInput(Payload):
+    field_id: str | None = Field(None, max_length=100)
+    variety: str | None = Field(None, max_length=100)
+    planting_date: date | None = None
+    age_days: int | None = Field(None, ge=0, le=36500)
+    stage: str | None = Field(None, max_length=120)
+    growth_sign: str | None = Field(None, max_length=30)
+    symptoms: str | None = Field(None, max_length=4000)
+
+    @model_validator(mode="after")
+    def check_age(self):
+        if self.planting_date:
+            age = (date.today() - self.planting_date).days
+            if age < 0 or age > 36500 or self.age_days not in (None, age):
+                raise ValueError("Planting date and age must agree.")
+            self.age_days = age
+        return self
+
+
 class CropInput(Payload):
+    profile: CropProfileInput | None = None
     name: str = Field(min_length=1, max_length=100)
     crop_type: str = Field(min_length=1, max_length=80)
 
@@ -92,7 +112,7 @@ class CaptureInput(Payload):
 class WeeklyCheckInput(Payload):
     week_start: date
     capture_mode: Literal["fixed_burst", "manual"] = "manual"
-    captures: list[CaptureInput] = Field(min_length=5, max_length=5)
+    captures: list[CaptureInput] = Field(min_length=2, max_length=5)
 
     @field_validator("week_start")
     @classmethod

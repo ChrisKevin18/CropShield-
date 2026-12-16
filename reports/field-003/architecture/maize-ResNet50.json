@@ -1,0 +1,264 @@
+{
+  "crop": "maize",
+  "name": "ResNet50",
+  "backbone": "ResNet50",
+  "stage": "fine",
+  "sha256": "483547cb391ba6531d3b9004ed1ceca6e5d385db0d507bd7fff6a0fc5d0e116d",
+  "bytes": 210652884,
+  "median_ms": 337.69114999950034,
+  "labels": [
+    "maize::aphid",
+    "maize::curvularia leaf spot",
+    "maize::fall armyworm",
+    "maize::healthy",
+    "maize::maydis leaf blight",
+    "maize::sorghum downy mildew",
+    "maize::turcicum leaf blight"
+  ],
+  "classification": {
+    "maize::aphid": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8571428571428571,
+      "support": 7.0
+    },
+    "maize::curvularia leaf spot": {
+      "precision": 0.3333333333333333,
+      "recall": 0.2857142857142857,
+      "f1-score": 0.3076923076923077,
+      "support": 7.0
+    },
+    "maize::fall armyworm": {
+      "precision": 0.7,
+      "recall": 1.0,
+      "f1-score": 0.8235294117647058,
+      "support": 7.0
+    },
+    "maize::healthy": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8571428571428571,
+      "support": 7.0
+    },
+    "maize::maydis leaf blight": {
+      "precision": 0.14285714285714285,
+      "recall": 0.14285714285714285,
+      "f1-score": 0.14285714285714285,
+      "support": 7.0
+    },
+    "maize::sorghum downy mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "maize::turcicum leaf blight": {
+      "precision": 0.4,
+      "recall": 0.2857142857142857,
+      "f1-score": 0.3333333333333333,
+      "support": 7.0
+    },
+    "accuracy": 0.6326530612244898,
+    "macro avg": {
+      "precision": 0.6129251700680272,
+      "recall": 0.6326530612244897,
+      "f1-score": 0.6173854157047434,
+      "support": 49.0
+    },
+    "weighted avg": {
+      "precision": 0.6129251700680272,
+      "recall": 0.6326530612244898,
+      "f1-score": 0.6173854157047434,
+      "support": 49.0
+    }
+  },
+  "confusion": [
+    [
+      6,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      1,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      3,
+      1,
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      3,
+      0,
+      2
+    ]
+  ],
+  "temperature": 1.4350735923821407,
+  "score_floor": 0.6785738570266656,
+  "healthy_floor": 0.6785738570266656,
+  "unknown_rate": 0.26530612244897955,
+  "returned": 36,
+  "correct_returned": 29,
+  "false_healthy": {
+    "total": 1,
+    "returned": 0
+  },
+  "false_disease": {
+    "total": 1,
+    "returned": 0
+  },
+  "errors": [
+    {
+      "file": "Maize/Insect-pests/01_aphid/Maize_Aphid 204.jpg",
+      "truth": "maize::aphid",
+      "top": "maize::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/03_curvularia_leaf_spot/2f950441-39c5-4b5b-8e43-eec8f25e45c2.Jpg",
+      "truth": "maize::curvularia leaf spot",
+      "top": "maize::fall armyworm",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/03_curvularia_leaf_spot/3a86b6f4-1f91-4149-9f47-cd38c827fb38.Jpg",
+      "truth": "maize::curvularia leaf spot",
+      "top": "maize::maydis leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Maize/Disease/03_curvularia_leaf_spot/3d0d70a3-1d94-48f2-933d-056d2dc47601.Jpg",
+      "truth": "maize::curvularia leaf spot",
+      "top": "maize::aphid",
+      "accepted": true
+    },
+    {
+      "file": "Maize/Disease/03_curvularia_leaf_spot/3fa07a88-a0b4-4582-8125-41a07bf7a550.Jpg",
+      "truth": "maize::curvularia leaf spot",
+      "top": "maize::maydis leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Maize/Disease/03_curvularia_leaf_spot/4a7a904e-6241-4103-b9b4-d7f395cc6001.Jpg",
+      "truth": "maize::curvularia leaf spot",
+      "top": "maize::maydis leaf blight",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Healthy/5a5c6f0f-1ea8-4c6e-abce-6f263a0a0029.Jpg",
+      "truth": "maize::healthy",
+      "top": "maize::turcicum leaf blight",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/01_maydis_leaf_blight/01f33c15-b2ae-41fb-99a4-568e8e9ba3be.Jpg",
+      "truth": "maize::maydis leaf blight",
+      "top": "maize::curvularia leaf spot",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/01_maydis_leaf_blight/0f1c015b-2bcd-4d5a-af98-df90dcf7b950.Jpg",
+      "truth": "maize::maydis leaf blight",
+      "top": "maize::turcicum leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Maize/Disease/01_maydis_leaf_blight/0f7cbf24-3187-45ec-8910-41aad6ff1140.Jpg",
+      "truth": "maize::maydis leaf blight",
+      "top": "maize::curvularia leaf spot",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/01_maydis_leaf_blight/0fe36260-d56b-413c-b2e6-540ce458bf80.Jpg",
+      "truth": "maize::maydis leaf blight",
+      "top": "maize::curvularia leaf spot",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/01_maydis_leaf_blight/1a6d4676-3daf-4aaa-96e4-f0b79aa1b1c9.Jpg",
+      "truth": "maize::maydis leaf blight",
+      "top": "maize::turcicum leaf blight",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/01_maydis_leaf_blight/1b8ae1b6-0333-4846-9f8a-40c8c4067ddc.Jpg",
+      "truth": "maize::maydis leaf blight",
+      "top": "maize::fall armyworm",
+      "accepted": true
+    },
+    {
+      "file": "Maize/Disease/02_turcicum_leaf_blight/2dc081f7-3ebd-4f63-9fcb-1e50d103bda9.Jpg",
+      "truth": "maize::turcicum leaf blight",
+      "top": "maize::fall armyworm",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/02_turcicum_leaf_blight/2e57aa47-d732-43b2-9854-d1d4503d7646.Jpg",
+      "truth": "maize::turcicum leaf blight",
+      "top": "maize::maydis leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Maize/Disease/02_turcicum_leaf_blight/2ff7480e-f89b-4d54-a03b-b8e7a4ccb91a.Jpg",
+      "truth": "maize::turcicum leaf blight",
+      "top": "maize::maydis leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Maize/Disease/02_turcicum_leaf_blight/2fff4e2a-3032-4cde-b6b5-b57343d6db85.Jpg",
+      "truth": "maize::turcicum leaf blight",
+      "top": "maize::maydis leaf blight",
+      "accepted": false
+    },
+    {
+      "file": "Maize/Disease/02_turcicum_leaf_blight/3b5ab3c1-6bd8-4cda-b260-4d6a9d492c1c.Jpg",
+      "truth": "maize::turcicum leaf blight",
+      "top": "maize::curvularia leaf spot",
+      "accepted": false
+    }
+  ]
+}

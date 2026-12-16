@@ -14,7 +14,7 @@ from starlette.datastructures import Headers
 
 from config.config import MAX_UPLOAD, RUNTIME
 from database.database import initialize, session_factory
-from database.models import (AdditionalCaseImage, Crop, DailyMonitoring, DiseasePrediction, ModelVersion,
+from database.models import (AdditionalCaseImage, Crop, CropProfile, RemovedCrop, DailyMonitoring, DiseasePrediction, ModelVersion,
                              SeverityRecord, TrainingLabel, UnknownDiseaseCase, UploadedImage, WeeklyCheck, utc_now)
 from src.api.auth import authenticate, bearer, require_role
 from src.api.weather import Place, current_weather
@@ -143,7 +143,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     if dashboard_enabled:
         @app.get("/ui/{asset}", include_in_schema=False)
         def ui(asset: str):
-            if asset not in {"languages.js", "dashboard.js", "field.js", "icon-192.png", "icon-512.png"}:
+            if asset not in {"languages.js", "dashboard.js", "assistant.js", "field.js", "icon-192.png", "icon-512.png"}:
                 raise HTTPException(404)
             media_type = "image/png" if asset.endswith(".png") else "text/javascript"
             return FileResponse(Path(__file__).with_name(asset), media_type=media_type)
@@ -228,17 +228,44 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     @app.post("/crops", status_code=201)
     def create_crop(payload: CropInput, owner=Depends(farmer), session=Depends(db_session)):
         crop = Crop(farmer_id=owner.id, name=payload.name, crop_type=payload.crop_type)
+        profile = payload.profile.model_dump(mode="json", exclude_none=True) if payload.profile else {}
+        if payload.profile:
+            from src.monitoring.growth import SIGNS, STAGES
+            stages = STAGES.get(crop.crop_type.casefold(), "").split()
+            if (not stages or (profile.get("stage") and profile["stage"] not in stages)
+                    or (profile.get("growth_sign") and SIGNS.get(profile["growth_sign"]) not in stages)):
+                raise HTTPException(422, "Choose a supported crop and growth observation.")
         session.add(crop)
+        if profile:
+            session.flush()
+            session.add(CropProfile(crop_id=crop.id, details=profile))
         session.commit()
-        return {"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type}
+        return {"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type,
+                "created_at": crop.created_at,
+                "field_id": profile.get("field_id"), "profile": profile}
+
+    @app.delete("/crops/{crop_id}", status_code=204)
+    def remove_crop(crop_id: str, owner=Depends(farmer), session=Depends(db_session)):
+        crop = farmer_crop(session, crop_id, owner)
+        if session.get(RemovedCrop, crop.id) is None:
+            try:
+                session.add(RemovedCrop(crop_id=crop.id))
+                session.commit()
+            except IntegrityError:
+                session.rollback()
+                if session.get(RemovedCrop, crop.id) is None:
+                    raise
+        return Response(status_code=204)
 
     @app.get("/crops")
     def crops(owner=Depends(farmer), session=Depends(db_session)):
-        rows = session.execute(select(Crop,DailyMonitoring.capture,DailyMonitoring.captured_at)
+        rows = session.execute(select(Crop,DailyMonitoring.capture,CropProfile.details).outerjoin(CropProfile,CropProfile.crop_id==Crop.id)
             .outerjoin(DailyMonitoring,DailyMonitoring.image_id==Crop.baseline_image_id)
-            .where(Crop.farmer_id==owner.id).order_by(Crop.created_at))
+            .where(Crop.farmer_id==owner.id, ~Crop.id.in_(select(RemovedCrop.crop_id))).order_by(Crop.created_at))
         return [{"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type,
-                 "field_id": (capture or {}).get("field_id")} for crop,capture,_ in rows]
+                 "created_at": crop.created_at,
+                 "field_id": (capture or {}).get("field_id") or (profile or {}).get("field_id"),
+                 "profile": profile or {}} for crop,capture,profile in rows]
 
     def observations_query(crop_id, include_weekly=False):
         query = (select(DailyMonitoring, DiseasePrediction.outcome, SeverityRecord.outcome)
@@ -260,6 +287,10 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                           capture: str = Form("{}"), owner=Depends(farmer), session=Depends(db_session)):
         crop = farmer_crop(session, crop_id, owner)
         parameters = form_json(CaptureInput, capture)
+        profile = session.get(CropProfile, crop.id)
+        if profile:
+            identity = {k:v for k,v in profile.details.items() if k in ("field_id","variety","planting_date")}
+            parameters = CaptureInput.model_validate({**identity, **parameters.model_dump(exclude_none=True)})
         data, image, fmt = upload_content(file)
         outcome, candidates = predictor.predict(image, crop.crop_type)
         details = parameters.model_dump(mode="json")
@@ -287,12 +318,14 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                       metadata: str = Form("{}"), owner=Depends(farmer), session=Depends(db_session)):
         crop = farmer_crop(session, crop_id, owner)
         request = form_json(WeeklyCheckInput, metadata)
-        if len(files) != 5 or len(files) != len(request.captures):
-            raise HTTPException(422, "Submit exactly five photos with matching capture details.")
+        if len(files) != len(request.captures) or (request.capture_mode == "fixed_burst" and len(files) != 5):
+            raise HTTPException(422, "Submit matching capture details for each photo. The automatic burst requires five frames.")
         if session.scalar(select(WeeklyCheck.id).where(
                 WeeklyCheck.crop_id == crop.id, WeeklyCheck.week_start == request.week_start.isoformat())):
             raise HTTPException(409, "A weekly check already exists for this crop and week.")
 
+        profile = session.get(CropProfile, crop.id)
+        identity = {k:v for k,v in profile.details.items() if k in ("field_id","variety","planting_date")} if profile else {}
         prepared, hashes = [], set()
         for upload, capture in zip(files, request.captures):
             data, image, fmt = upload_content(upload)
@@ -301,7 +334,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                 raise HTTPException(422, "Each weekly photo must be different.")
             hashes.add(digest)
             outcome, candidates = predictor.predict(image, crop.crop_type)
-            details = capture.model_dump(exclude_none=True, mode="json")
+            details = {**identity, **capture.model_dump(exclude_none=True, mode="json")}
             outcome["analysis"] = explain(outcome, details)
             severity_info = analyze_severity(image)
             prepared.append({
@@ -387,16 +420,16 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                                        .order_by(WeeklyCheck.week_start.desc()).limit(limit)))
         result = []
         for row in reports:
-            captured_at = session.scalar(
-                select(DailyMonitoring.captured_at)
+            capture = session.execute(
+                select(DailyMonitoring.capture)
                 .where(DailyMonitoring.image_id.in_(row.photo_ids))
                 .order_by(DailyMonitoring.captured_at)
                 .limit(1)
-            ) if row.photo_ids else None
+            ).scalar_one_or_none() if row.photo_ids else None
             result.append({
                 "id": row.id,
                 "week_start": row.week_start,
-                "captured_at": captured_at or row.created_at,
+                "captured_at": (capture or {}).get("captured_at") or row.created_at,
                 "created_at": row.created_at,
                 "photo_ids": row.photo_ids,
                 "report": row.report,

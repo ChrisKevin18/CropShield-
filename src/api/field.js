@@ -69,6 +69,34 @@ function matchChart(patches){
  const ranked=means.map((v,i)=>[distance(leaf,v),i+1]).sort((a,b)=>a[0]-b[0])
  return ranked[0][0]<=8&&ranked[1][0]-ranked[0][0]>=2?ranked[0][1]:null
 }
+// A guided layout keeps the strip separate from the leaf. Reject ambiguous framing.
+function autoChart(rgb,w,h){
+ if(w<240||h<180)return null
+ const get=(x,y)=>Array.from(rgb.slice(4*(y*w+x),4*(y*w+x)+3))
+ const green=([r,g,b])=>g>b+10&&g>r*.85
+ const patch=(x,y,rx,ry)=>{
+  const samples=[]
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)samples.push(get(Math.round(x+i*rx/2),Math.round(y+j*ry/2)))
+  return samples
+ }
+ const reference=[]
+ for(let i=0;i<6;i++)reference.push(patch(w*(.125+i*.15),h*.28,w*.022,h*.023))
+ if(reference.some(samples=>!samples.every(green)))return null
+ const bins=[]
+ for(let i=0;i<9;i++){
+  const candidates=[]
+  for(let j=0;j<10;j++){
+   const samples=patch(w*(.22+i*.07),h*(.54+j*.031),w*.009,h*.005)
+   if(samples.every(green))candidates.push(samples)
+  }
+  if(candidates.length!==1&&candidates.length!==2&&candidates.length!==3)continue
+  bins.push(candidates[Math.floor(candidates.length/2)])
+ }
+ if(bins.length<5)return null
+ const matches=bins.map(samples=>matchChart([...reference,samples]))
+ const ranked=[1,2,3,4,5,6].map(k=>[matches.filter(x=>x===k).length,k]).sort((a,b)=>b[0]-a[0])
+ return ranked[0][0]>=Math.ceil(bins.length*.75)?ranked[0][1]:null
+}
 let patches=[],chartScore
 function chartText(){
  el('chartStage').placeholder=t('stage')
@@ -103,6 +131,12 @@ function setupTools(){
  if(patches.length===7)scoreChart(matchChart(patches),'estimate')
  else chartText()
  }
+ el('chartAuto').onclick=()=>{
+  if(canvas.hidden)return
+  const score=autoChart(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height)
+  if(score)scoreChart(score,'estimate')
+  else{chartScore={error:'chartRetry'};chartText()}
+ }
  el('clearSamples').onclick=resetChart
  el('chartStage').oninput=resetChart
  ;['#b8ca58','#9cb446','#7d9e38','#578533','#37672e','#204923'].forEach((shade,i)=>{
@@ -115,9 +149,32 @@ function setupTools(){
  for(const [id,view] of Object.entries(routes))el(id).onclick=()=>go(view)
  el('search').oninput=()=>{
  const q=el('search').value.trim().toLowerCase();el('matches').replaceChildren()
- for(const p of plants.filter(p=>[p.name,p.field_id,p.crop_type,t(p.crop_type.toLowerCase())].join(' ').toLowerCase().includes(q)).reverse().slice(0,20)){
- const b=line(el('matches'),'button',[t(p.crop_type.toLowerCase()),p.field_id,p.name].filter(Boolean).join(' · '))
+ const matching=plants.filter(p=>[p.name,p.field_id,p.crop_type,t(p.crop_type.toLowerCase())].join(' ').toLowerCase().includes(q))
+ if(!matching.length)line(el('matches'),'p',t('historyEmpty'))
+ for(const p of matching.reverse()){
+ const row=line(el('matches'),'div','');row.className='saved-plant'
+ const details=line(row,'div','')
+ line(details,'strong',t('plant')+' · '+p.name)
+ const registered=p.created_at?new Date(p.created_at):null
+ const date=registered&&Number.isFinite(+registered)?registered.toLocaleDateString(locales[lang]):t('na')
+ line(details,'p',[t(p.crop_type.toLowerCase()),p.field_id,t('plantSavedDate')+' · '+date].filter(Boolean).join(' · '))
+ const actions=line(row,'div','');actions.className='saved-plant-actions'
+ const b=line(actions,'button',t('history'))
  b.className='secondary';b.onclick=()=>{reset();crop.value=p.crop_type.toLowerCase();plant.value=p.name;form.elements.field_id.value=p.field_id||'';stages();historyView().catch(()=>fail())}
+ const remove=line(actions,'button',t('deletePlant'))
+ remove.type='button';remove.className='delete-plant'
+ remove.onclick=async()=>{
+  if(!window.confirm(t('deletePlantConfirm')+' '+p.name))return
+  remove.disabled=true
+  try{
+   await api('/crops/'+encodeURIComponent(p.crop_id),{method:'DELETE'})
+   if(current()?.crop_id===p.crop_id){reset();plant.value='';form.elements.field_id.value=''}
+   plants=plants.filter(item=>item.crop_id!==p.crop_id)
+   el('plants').replaceChildren(...plants.map(item=>new Option(item.name,item.name)))
+   el('search').oninput()
+   await historyView()
+  }catch{line(row,'p',t('error'));remove.disabled=false}
+ }
  }
  }
  el('older').onclick=()=>historyView(pageOffset+10).catch(()=>fail())
@@ -133,6 +190,7 @@ function comparisonLabels(reasons){
 }
 function weatherDetails(){
  el('shareWeather').hidden=!weather
+ showCropAlerts(weather)
  if(!weather)return
  const code=weather.code,f=weather.forecast,local=stamp=>new Date(stamp*1000).toLocaleString(locales[lang],{weekday:'short',hour:'2-digit',minute:'2-digit'})
  line(el('weather'),'p',t(code==null?'na':code===0?'clear':code<=3?'cloud':code<=48?'fog':code>=95?'storm':[71,73,75,77,85,86].includes(code)?'snow':'rain'))
@@ -146,4 +204,42 @@ function weatherDetails(){
  line(hourly,'summary',t('shortWeather')+' · 24 h')
  for(const h of f.hours)line(hourly,'p',local(h.time)+' · '+h.temperature+' °C · '+h.wind+' km/h · '+t('rain')+' '+h.probability+'%')
  line(el('weather'),'small',t('labelRule')+' · '+new Date(weather.retrieved).toLocaleTimeString(locales[lang]))
+}
+
+function showCropAlerts(reading){
+ const box=el('weatherAlerts'), toggle=el('weatherNotify')
+ toggle.checked=localStorage.csWeatherNotify==='1'
+ toggle.onchange=async()=>{
+  if(toggle.checked&&'Notification' in window&&Notification.permission==='default'){
+   try{await Notification.requestPermission()}catch{}
+  }
+  localStorage.csWeatherNotify=toggle.checked?'1':'0'
+  showCropAlerts(weather)
+ }
+ box.replaceChildren()
+ const hours=reading?.forecast?.hours
+ if(!hours?.length||Date.now()-Date.parse(reading.retrieved)>30*60*1000)return
+ const heat={rice:35,maize:36,wheat:32}, flowering={rice:34,maize:35,wheat:30}
+ const events=new Map()
+ for(const plant of plants){
+  const crop=plant.crop_type.toLowerCase(), stage=plant.profile?.stage
+  const limit=(['flowering','silking'].includes(stage)?flowering:heat)[crop]
+  const hot=hours.find(h=>h.temperature>=limit)
+  if(hot)events.set('heatAlert:'+crop,[hot,t(crop)+' · '+t('heatAlert')])
+ }
+ const wet=hours.find(h=>h.rain_mm>=7.5),gust=hours.find(h=>h.wind>=35)
+ const damp=hours.find((h,i)=>hours.slice(i,i+4).length===4&&hours.slice(i,i+4).every(x=>x.humidity>=90))
+ if(wet)events.set('rainAlert',[wet,t('rainAlert')])
+ if(gust)events.set('windAlert',[gust,t('windAlert')])
+ if(damp)events.set('dampAlert',[damp,t('dampAlert')])
+ if(hours.every(h=>h.rain_mm===0&&h.probability<20))events.set('dryAlert',[hours[0],t('dryAlert')])
+ for(const [type,[hour,label]] of events){
+  const stamp=new Date(hour.time*1000)
+  const localDay=stamp.toLocaleDateString('sv-SE')
+  const message=label+' · '+stamp.toLocaleString(locales[lang],{dateStyle:'medium',timeStyle:'short'})
+  line(box,'p',message)
+  const key='csWeatherEvent:'+JSON.stringify([token?.slice(-12),reading.location,type])
+  if(!toggle.checked||!('Notification' in window)||Notification.permission!=='granted'||localStorage.getItem(key)===localDay)continue
+  try{new Notification('CropShield AI',{body:message});localStorage.setItem(key,localDay)}catch{}
+ }
 }

@@ -32,6 +32,7 @@ def prioritize(current, previous, options):
         return local
     severity = current["severity"]
     facts = dict(label=label, confidence=p.get("confidence"), stage=growth,
+                 variety=str(c.get("variety") or "")[:100] or None,
                  area=severity.get("affected_area_percent") if severity.get("status")=="estimated" else None,
                  weather=p.get("reported_weather"), symptoms=(p.get("recommendation") or {}).get("symptoms"),
                  previous=(previous.get("classification") or {}).get("label") if previous else None,

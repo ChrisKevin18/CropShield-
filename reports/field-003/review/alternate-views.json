@@ -1,0 +1,1597 @@
+[
+  {
+    "dataset": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 200.jpg",
+    "folder": "Maize/Insect-pests/01_aphid",
+    "label_guess": "01_aphid",
+    "format": "JPEG",
+    "width": 1064,
+    "height": 2304,
+    "sha256": "0f7fa920442ae85bbcbf6ef6a8d9165cd4248ebc946623820396c2690e906ec1",
+    "phash": "55d58d4114269f3e",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 522.2097200872698,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.009705835459183673,
+      "brightness": 142.6271524234694,
+      "dimensions": [
+        1064,
+        2304
+      ]
+    },
+    "group": "2164937e576f0a7e41173443ba7550e421ea52027ef360944c4fe070aa979079",
+    "label": "maize::aphid",
+    "image": "images/0f7fa920442ae85bbcbf6ef6a8d9165cd4248ebc946623820396c2690e906ec1.png",
+    "split": "train",
+    "processed_sha256": "79065873933f032e054481efd6e5fea02ba4319c0787b286eeafeaf54587588d",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 225.jpg",
+    "folder": "Maize/Insect-pests/01_aphid",
+    "label_guess": "01_aphid",
+    "format": "JPEG",
+    "width": 1064,
+    "height": 2304,
+    "sha256": "a33adc17cad637b2e40ab73599c9f7f6918895ccecd8cf41dff09ad532acf5a2",
+    "phash": "43c3cbc312268f3e",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 476.8680718643176,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.0,
+      "brightness": 122.75562021683673,
+      "dimensions": [
+        1064,
+        2304
+      ]
+    },
+    "group": "73ab21e1dea590734d042fd475898e814a0366d7bb38d0015b10cbabe02bf622",
+    "label": "maize::aphid",
+    "image": "images/a33adc17cad637b2e40ab73599c9f7f6918895ccecd8cf41dff09ad532acf5a2.png",
+    "split": "train",
+    "processed_sha256": "a8558e1dab9037456853884e620024e367d29afb64b444e101b21a4e2740776f",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/3a55e941-9d75-4d6c-8df0-1f127b14c3a5.Jpg",
+    "folder": "Maize/Disease/03_curvularia_leaf_spot",
+    "label_guess": "03_curvularia_leaf_spot",
+    "format": "JPEG",
+    "width": 1500,
+    "height": 2000,
+    "sha256": "e5f07e38aae6e0aa91e76fc3ef761024fa6622e62a7912dbcb9549421ba42086",
+    "phash": "b9b8cad8cc645c54",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 787.7428679555617,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.006198182397959184,
+      "brightness": 142.59438775510205,
+      "dimensions": [
+        1500,
+        2000
+      ]
+    },
+    "group": "c43fd6ab1521b4b2b8e3fd24b821df575465a17aff36a8465767633b9c700345",
+    "label": "maize::curvularia leaf spot",
+    "image": "images/e5f07e38aae6e0aa91e76fc3ef761024fa6622e62a7912dbcb9549421ba42086.png",
+    "split": "train",
+    "processed_sha256": "1179d9fde7b7a7c0d95141f5a1bc348385fc0bb20ee0f516252bad1ed4bc8fce",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_137.jpg",
+    "folder": "Rice Dataset/Original Dataset/Healthy",
+    "label_guess": "Healthy",
+    "format": "PNG",
+    "width": 441,
+    "height": 565,
+    "sha256": "1c59980a6b4dd118356a7d59f41b2833221f98e7ab62f7c66f5d382f240a8093",
+    "phash": "66633138707939f8",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 185.3055843236495,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8971420599489796,
+      "brightness": 238.5260682397959,
+      "dimensions": [
+        441,
+        565
+      ]
+    },
+    "group": "1523ced45a4a51af960610af645b2a2f074ae9505884ea1d7be19d7487d5473a",
+    "label": "rice::healthy",
+    "image": "images/1c59980a6b4dd118356a7d59f41b2833221f98e7ab62f7c66f5d382f240a8093.png",
+    "split": "train",
+    "processed_sha256": "7f3902e726e6faf088ef5bd33626c4d2977ef1a7173d116ecb56f7bf8d80b083",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_322.jpg",
+    "folder": "Rice Dataset/Original Dataset/Healthy",
+    "label_guess": "Healthy",
+    "format": "PNG",
+    "width": 500,
+    "height": 500,
+    "sha256": "8bd99985feb0f6926b82008794faa8f212cb864b657eb11f2dc2d59dc088031a",
+    "phash": "66cd98b39a339a12",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 290.84351057333026,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8721898915816326,
+      "brightness": 233.11077008928572,
+      "dimensions": [
+        500,
+        500
+      ]
+    },
+    "group": "7c486f16cac7136730df1eecb990c65e3aa22c7ae55b9f3256b5fc22105713ee",
+    "label": "rice::healthy",
+    "image": "images/8bd99985feb0f6926b82008794faa8f212cb864b657eb11f2dc2d59dc088031a.png",
+    "split": "train",
+    "processed_sha256": "645088ca667a23f7cae7aaa4acd318fb08b1dfda577f07f4a56cc1f045874885",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_24.jpg",
+    "folder": "Rice Dataset/Original Dataset/Healthy",
+    "label_guess": "Healthy",
+    "format": "JPEG",
+    "width": 2944,
+    "height": 2944,
+    "sha256": "b01c7b198f94f5d6356b0bbb1095f6604c5dc42e6bf222767c948db7c86dfe49",
+    "phash": "ffa3005cffa30054",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 137.4353473477441,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8258729272959183,
+      "brightness": 226.36391900510205,
+      "dimensions": [
+        2944,
+        2944
+      ]
+    },
+    "group": "2fdd844fee72018e8cdd3e8540f7fdc346ee3b70f0ad7df4dd08ed8a88827334",
+    "label": "rice::healthy",
+    "image": "images/b01c7b198f94f5d6356b0bbb1095f6604c5dc42e6bf222767c948db7c86dfe49.png",
+    "split": "train",
+    "processed_sha256": "b9888bcba7a1e6037b218c108d0955f4bb8f56e11f47fc2add75eb17f2de83d8",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_443.jpg",
+    "folder": "Rice Dataset/Original Dataset/Healthy",
+    "label_guess": "Healthy",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "826b36df0a915728511006233d94f3043b9a3bc901bde53a8448f775987c9186",
+    "phash": "cb55a0ba5501aaf6",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 323.41003533474156,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.7865513392857143,
+      "brightness": 222.1679089604592,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "3bf82e9016d46bc949013213a0359324149503adf10ba30d80fe448cebe9fe9f",
+    "label": "rice::healthy",
+    "image": "images/826b36df0a915728511006233d94f3043b9a3bc901bde53a8448f775987c9186.png",
+    "split": "train",
+    "processed_sha256": "2c834e6503fbb1e80a4149035ba08401a2ce7d523ee5bab7ebb1d299b44b389c",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_488.jpg",
+    "folder": "Rice Dataset/Original Dataset/Healthy",
+    "label_guess": "Healthy",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "770d1831306fd224ffe906a430f163c919a62c7453ef34f6c1d5bf21599ee53b",
+    "phash": "ff5500aa55018afe",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 160.29759228224557,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8373923788265306,
+      "brightness": 226.95623405612244,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "3bf82e9016d46bc949013213a0359324149503adf10ba30d80fe448cebe9fe9f",
+    "label": "rice::healthy",
+    "image": "images/770d1831306fd224ffe906a430f163c919a62c7453ef34f6c1d5bf21599ee53b.png",
+    "split": "train",
+    "processed_sha256": "1c9b5daf56eec6f7f919ee0e9f7791e50174513e8126f2d43ef699cc1b96cfb3",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_494.jpg",
+    "folder": "Rice Dataset/Original Dataset/Healthy",
+    "label_guess": "Healthy",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "c1a28c796112e90058aee215ce8ba9327fa9b45724d119442f4eaf8a091cba2d",
+    "phash": "cd99329932999aca",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 425.64309610877626,
+      "dark_fraction": 0.0003786670918367347,
+      "bright_fraction": 0.7643694196428571,
+      "brightness": 214.01297433035714,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "29c44d3d100352cca5110095b2e7070c26dd1016d0e6f45d7ecb127304931a08",
+    "label": "rice::healthy",
+    "image": "images/c1a28c796112e90058aee215ce8ba9327fa9b45724d119442f4eaf8a091cba2d.png",
+    "split": "train",
+    "processed_sha256": "5206de2121d95dc437a0b76343142e377a71b172a3efc5775dc7ba643748e924",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_144.jpg",
+    "folder": "Rice Dataset/Original Dataset/Leaf Scald",
+    "label_guess": "Leaf Scald",
+    "format": "JPEG",
+    "width": 2944,
+    "height": 2944,
+    "sha256": "531fcfc54cea11db53d27697db92cd6469b9afbf590bfdcb77271c84117bceb2",
+    "phash": "eafb150180a8fe56",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 149.3795635023995,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.9092992665816326,
+      "brightness": 240.8575215242347,
+      "dimensions": [
+        2944,
+        2944
+      ]
+    },
+    "group": "db8ea4bfe273c82b7dc975f5896f61c7459a5223d2418c758d83d5eb12742156",
+    "label": "rice::leaf scald",
+    "image": "images/531fcfc54cea11db53d27697db92cd6469b9afbf590bfdcb77271c84117bceb2.png",
+    "split": "train",
+    "processed_sha256": "9309ff7079129ab7ac9a3b702898fdc402af56c3fe4aac893fab2558f360e49c",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_189.jpg",
+    "folder": "Rice Dataset/Original Dataset/Leaf Scald",
+    "label_guess": "Leaf Scald",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "ecd2c581485f7fc1e0c30abc70563f6d095b55e0b905353b7396e4113f2f703c",
+    "phash": "fc812b6b4b5a30a6",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 196.77417472917207,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8711535395408163,
+      "brightness": 236.48469387755102,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "a1004c58706e62ccf9b2f48eacd0dcfb7c68569dc090cd138b17288d95f9c2b5",
+    "label": "rice::leaf scald",
+    "image": "images/ecd2c581485f7fc1e0c30abc70563f6d095b55e0b905353b7396e4113f2f703c.png",
+    "split": "train",
+    "processed_sha256": "66e45102aadbf67e369f3ce2fba03c9889e027c0f2e8350dc9c094d38eec30d8",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_270.jpg",
+    "folder": "Rice Dataset/Original Dataset/Leaf Scald",
+    "label_guess": "Leaf Scald",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "f20be10c15bc2490134979f7b67219e3087e3a3ac517605907729483e146fbc1",
+    "phash": "d496b4a2aea9aaa8",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 234.16104546054012,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.6967873086734694,
+      "brightness": 210.28764748086735,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "abfd654ea23b78ee2d02d640ba3f258d72c163f5a1a0e648c5095e0e15082518",
+    "label": "rice::leaf scald",
+    "image": "images/f20be10c15bc2490134979f7b67219e3087e3a3ac517605907729483e146fbc1.png",
+    "split": "train",
+    "processed_sha256": "ec290a78953719bd51921010c1479ff1239d77676483c652d05d302089eefdfa",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_281.jpg",
+    "folder": "Rice Dataset/Original Dataset/Leaf Scald",
+    "label_guess": "Leaf Scald",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "a129da66b9f84e5d5ce5bf6f08de002d58555c989b9b0258d231649d0a940231",
+    "phash": "d494b4a5ada82aea",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 303.37246567425456,
+      "dark_fraction": 1.992984693877551e-05,
+      "bright_fraction": 0.7811702806122449,
+      "brightness": 216.56879783163265,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "abfd654ea23b78ee2d02d640ba3f258d72c163f5a1a0e648c5095e0e15082518",
+    "label": "rice::leaf scald",
+    "image": "images/a129da66b9f84e5d5ce5bf6f08de002d58555c989b9b0258d231649d0a940231.png",
+    "split": "train",
+    "processed_sha256": "33052c3b858c3b7c725ddb27f49f62619e97753c7bc98f1cc37ee3f9908ae1de",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_293.jpg",
+    "folder": "Rice Dataset/Original Dataset/Leaf Scald",
+    "label_guess": "Leaf Scald",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "c9ced80aa42d6c9b595b02061e31a3990da27b247e83a5008441276406269471",
+    "phash": "87ab2b6ad4b4a40e",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 299.6409339344734,
+      "dark_fraction": 3.985969387755102e-05,
+      "bright_fraction": 0.8582987882653061,
+      "brightness": 230.83908641581633,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "b53a39f53fb5e4ec4c7fd1123cd5aa0a10769d8bebc21414d55e2e462b8326c9",
+    "label": "rice::leaf scald",
+    "image": "images/c9ced80aa42d6c9b595b02061e31a3990da27b247e83a5008441276406269471.png",
+    "split": "train",
+    "processed_sha256": "c1002c82989f8abe5c39ce9f4008f33d0df66c4692f2b0a97e0ea494b5c63351",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_302.jpg",
+    "folder": "Rice Dataset/Original Dataset/Leaf Scald",
+    "label_guess": "Leaf Scald",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "9b7c23e61f580e32a7be084022e2efc4cff1094d26ef737b03a3936821917835",
+    "phash": "6ec18e9b929491bc",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 245.3530402050471,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.6934789540816326,
+      "brightness": 213.37753109056123,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "3f76b5903bbda583c4c36dce09f500e12a3647d8b358e68542f016d0dbcc8c44",
+    "label": "rice::leaf scald",
+    "image": "images/9b7c23e61f580e32a7be084022e2efc4cff1094d26ef737b03a3936821917835.png",
+    "split": "train",
+    "processed_sha256": "037c5bc0e5d917c25f53645305a3c7aeadd289743692b0cbda3d6148aa2856a5",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_184.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "PNG",
+    "width": 454,
+    "height": 550,
+    "sha256": "130d963833100a6ba874a133a088baf58f7aeba054ee6aa376a5e3e0f40e3411",
+    "phash": "7c3b9c4783c583c4",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 285.4500953518614,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8696588010204082,
+      "brightness": 235.39777981505102,
+      "dimensions": [
+        454,
+        550
+      ]
+    },
+    "group": "090504634e839db805a88c380753792fc96b3f113dea8a288e0b60f39808fc8c",
+    "label": "rice::rice blast",
+    "image": "images/130d963833100a6ba874a133a088baf58f7aeba054ee6aa376a5e3e0f40e3411.png",
+    "split": "train",
+    "processed_sha256": "9d7e91d77fd15f107701dc3399ac27fe442deb589d3a12334be3dd22a7032934",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_588.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "JPEG",
+    "width": 2944,
+    "height": 2244,
+    "sha256": "7e210e545939f72043d4ebd5bff3eff47317675288b0dd8eb6fdd87313be7537",
+    "phash": "44452bbadc552baa",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 127.03364058863566,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8760164221938775,
+      "brightness": 236.0856784119898,
+      "dimensions": [
+        2944,
+        2244
+      ]
+    },
+    "group": "da2783581e454a4f84f0ad20f8f16671ac136aa7d933f1f72a2c9bd673081f4b",
+    "label": "rice::rice blast",
+    "image": "images/7e210e545939f72043d4ebd5bff3eff47317675288b0dd8eb6fdd87313be7537.png",
+    "split": "train",
+    "processed_sha256": "3e5c4ebc1f983bb5ecc6413b580d552d8ad612a4d624cdddbaeefcf860fee06f",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_500.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "b0389d4103f263d606b5050aa85d8be1a23a4e2b4ed8b0bbef465b9acb182079",
+    "phash": "ef812a6bca1bf204",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 255.63353276441416,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.7274792729591837,
+      "brightness": 216.0758729272959,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "0bcd607ae303fe45c5795304f02a1a02a1b6ad4612ce2d569e410dc9be7155e9",
+    "label": "rice::rice blast",
+    "image": "images/b0389d4103f263d606b5050aa85d8be1a23a4e2b4ed8b0bbef465b9acb182079.png",
+    "split": "train",
+    "processed_sha256": "e89d1869c76167bb144193958cd9d758864c452acb4100a8648d817c12221d37",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_577.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "PNG",
+    "width": 469,
+    "height": 532,
+    "sha256": "53234a78603b2f3f28b5a39acf6dc06f136e17733d8ea1c5a257c8b6a3b4fc69",
+    "phash": "d19f30e70ce12f60",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 336.95978099532255,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.7891621492346939,
+      "brightness": 223.0721061862245,
+      "dimensions": [
+        469,
+        532
+      ]
+    },
+    "group": "cf790fd696f388e95b0edae2047bc2438e715456984ea8a6ea81402114f56321",
+    "label": "rice::rice blast",
+    "image": "images/53234a78603b2f3f28b5a39acf6dc06f136e17733d8ea1c5a257c8b6a3b4fc69.png",
+    "split": "train",
+    "processed_sha256": "b537f7bdfb29c43888fcbee71784b2adae9a4961a93d824c62258e62af435894",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_259.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "JPEG",
+    "width": 3472,
+    "height": 3472,
+    "sha256": "d54f5076b286191451c4ca6cd9daef8373e60b42738d1ffbefb4954b4495e8b5",
+    "phash": "ef550880d56b3e94",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 154.03629186956746,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8734853316326531,
+      "brightness": 236.2708067602041,
+      "dimensions": [
+        3472,
+        3472
+      ]
+    },
+    "group": "917427076fae7fe2b07d925c08923133d07600ced1f619827db3c9ba133c1b66",
+    "label": "rice::rice blast",
+    "image": "images/d54f5076b286191451c4ca6cd9daef8373e60b42738d1ffbefb4954b4495e8b5.png",
+    "split": "train",
+    "processed_sha256": "53225ee4b1a8abef1f71793e77d6445743f109f2369ca86884daac18dd301640",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_424.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "JPEG",
+    "width": 2944,
+    "height": 2200,
+    "sha256": "2cf48e6987b0d43bbfe8fa73dda0d521fca6ed38a91abbafba93ee30aa9a76db",
+    "phash": "7e552b80d46a3e94",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 148.09703664171948,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8696388711734694,
+      "brightness": 234.22355309311226,
+      "dimensions": [
+        2944,
+        2200
+      ]
+    },
+    "group": "917427076fae7fe2b07d925c08923133d07600ced1f619827db3c9ba133c1b66",
+    "label": "rice::rice blast",
+    "image": "images/2cf48e6987b0d43bbfe8fa73dda0d521fca6ed38a91abbafba93ee30aa9a76db.png",
+    "split": "train",
+    "processed_sha256": "e02a95ccfb2bb55ba291f27e2f7bfce14060c3c557d24bbc8083bfd6bae959eb",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_54.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "JPEG",
+    "width": 1310,
+    "height": 1315,
+    "sha256": "0745f3cab55908816bb2fe20cf5e6cfc1aee1ab62a2dc35fc1173ac8f1e384de",
+    "phash": "552b80c16ab771f8",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 458.0709901132071,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.0,
+      "brightness": 155.5886678890306,
+      "dimensions": [
+        1310,
+        1315
+      ]
+    },
+    "group": "04aa2e139838f6d42d9397f7e3f075e548fb4c7e5f17270a3cfea647788f1f05",
+    "label": "rice::rice blast",
+    "image": "images/0745f3cab55908816bb2fe20cf5e6cfc1aee1ab62a2dc35fc1173ac8f1e384de.png",
+    "split": "train",
+    "processed_sha256": "4e8606eec976fefaa4cccd91447ab908b01d3340ce869d2c9b0302029f62ebf3",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_489.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "b5b74146d0d3ee3bfa27e234c87ddd74ee1ab8a9ef9a5b82099f5e45c0df0d94",
+    "phash": "7cc99cb182b78236",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 266.4573499686715,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.7856146364795918,
+      "brightness": 222.24154974489795,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "b8d4d27f75d856e984d0e230150f1bb997277448b176e3f66fc0446e06ae8f1d",
+    "label": "rice::rice blast",
+    "image": "images/b5b74146d0d3ee3bfa27e234c87ddd74ee1ab8a9ef9a5b82099f5e45c0df0d94.png",
+    "split": "train",
+    "processed_sha256": "6ba8fa9c688dc0e4cd940ea6eb04b73df1ed0cbd2dd60971f69208aae5f96f33",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_390.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "6dd1abc6074326a6c395c8a7821f4ce0c7ddfe7a78cb6a2f430a8a266d9f4a42",
+    "phash": "552baad443a8fc52",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 182.53882331641603,
+      "dark_fraction": 1.992984693877551e-05,
+      "bright_fraction": 0.7941246811224489,
+      "brightness": 220.45834661989795,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "99794d9bc0e80298704a287cb794d0f5a549de15c4a746178351ace82eb3e05d",
+    "label": "rice::rice blast",
+    "image": "images/6dd1abc6074326a6c395c8a7821f4ce0c7ddfe7a78cb6a2f430a8a266d9f4a42.png",
+    "split": "train",
+    "processed_sha256": "0516c4cd7e90fd038d6351d56a0d35d18d7caea562d4dd56c32989944ef165ff",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_560.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Blast",
+    "label_guess": "Rice Blast",
+    "format": "PNG",
+    "width": 482,
+    "height": 517,
+    "sha256": "5d7b485a6a81c15cebd870f702e11c963054befa6ee55183a9cd01b087268351",
+    "phash": "cb93378d314d330c",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 327.00625791474215,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.7930683992346939,
+      "brightness": 223.55464764030611,
+      "dimensions": [
+        482,
+        517
+      ]
+    },
+    "group": "c08dbbfbf3fb0175b9b0bd390f7e83737bae9436a25420e3e25756c8d1201835",
+    "label": "rice::rice blast",
+    "image": "images/5d7b485a6a81c15cebd870f702e11c963054befa6ee55183a9cd01b087268351.png",
+    "split": "train",
+    "processed_sha256": "2e0a56aaa44a7767e18a62f494d411e43361c9c268b3b30aa7beca0c5862a1ba",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_212.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Leaffolder",
+    "label_guess": "Rice Leaffolder",
+    "format": "PNG",
+    "width": 463,
+    "height": 500,
+    "sha256": "a90d2578cf9b4e38d922ae27785d52617a3a18b7e5627d3d9ff2bccb6ab77175",
+    "phash": "aa551f8ad5623a94",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 368.2643292259048,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.9457509566326531,
+      "brightness": 247.4323580994898,
+      "dimensions": [
+        463,
+        500
+      ]
+    },
+    "group": "fc66bfce75dca3c9ee591ac2fc4fbf6c453faf21f4616307912daf5c307c0905",
+    "label": "rice::rice leaffolder",
+    "image": "images/a90d2578cf9b4e38d922ae27785d52617a3a18b7e5627d3d9ff2bccb6ab77175.png",
+    "split": "train",
+    "processed_sha256": "8d78693fb3514acf8592552afaa48dac42226ccdca830dd107044d37534ddaff",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_164.jpg",
+    "folder": "Rice Dataset/Original Dataset/Rice Tungro",
+    "label_guess": "Rice Tungro",
+    "format": "JPEG",
+    "width": 1944,
+    "height": 1944,
+    "sha256": "2e0fddd6b9b033e04beac75c7b9f28c9257cce56bb8234090e97f928adcd7d8c",
+    "phash": "cd9832cd32cc32ce",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 134.6601355857325,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.8352399553571429,
+      "brightness": 226.9836575255102,
+      "dimensions": [
+        1944,
+        1944
+      ]
+    },
+    "group": "c7dde66e1f502a900a919f9693efb1e042aa2566b9a66149cb3fb0ce51182778",
+    "label": "rice::rice tungro",
+    "image": "images/2e0fddd6b9b033e04beac75c7b9f28c9257cce56bb8234090e97f928adcd7d8c.png",
+    "split": "train",
+    "processed_sha256": "dd30d5dceb47a5785999693466d06f1fb840e9336ba8559573e37e7aec311599",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/14_White_stem_borer_028.jpg",
+    "folder": "Rice/Insect-pests/07_White_stem_borer",
+    "label_guess": "07_White_stem_borer",
+    "format": "JPEG",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "3f1404450b308bd560dc37fe4529ed5693fe3a3e30954e52dce9719dee2636fa",
+    "phash": "684e91ad992e6dc2",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 848.3895088713748,
+      "dark_fraction": 0.006337691326530612,
+      "bright_fraction": 0.001953125,
+      "brightness": 111.4604193239796,
+      "dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "group": "30f57260cdd59b71efd63133933c5273632fecaf61681d10ec00e121479330d4",
+    "label": "rice::white stem borer",
+    "image": "images/3f1404450b308bd560dc37fe4529ed5693fe3a3e30954e52dce9719dee2636fa.png",
+    "split": "train",
+    "processed_sha256": "3339920ff6340caff0ecdc485059330744829e2b0c504af373ff5a1e88495832",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/9b0917c4-0539-46ff-bb51-5dde785e96d1.Jpg",
+    "folder": "Rice/Insect-pests/07_White_stem_borer",
+    "label_guess": "07_White_stem_borer",
+    "format": "JPEG",
+    "width": 1200,
+    "height": 1600,
+    "sha256": "228c074a89fc05538099ab4f6830a752d4f9633ad315260a965cda8d601d0c5e",
+    "phash": "0cb14e882e79cf9c",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 136.20016825055146,
+      "dark_fraction": 0.0,
+      "bright_fraction": 0.00045838647959183676,
+      "brightness": 154.50390625,
+      "dimensions": [
+        1200,
+        1600
+      ]
+    },
+    "group": "71b38e0776237d9392be1d60f2c57d50ffe92c64ed0b7fbb52de432d76668db1",
+    "label": "rice::white stem borer",
+    "image": "images/228c074a89fc05538099ab4f6830a752d4f9633ad315260a965cda8d601d0c5e.png",
+    "split": "train",
+    "processed_sha256": "ce5c80f3cd04c0a882e2e062afb57c1da5b0ade3e922e6086b15a778048484a2",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/7ea96ff9-5bd7-4926-8343-eb460cedf832.Jpg",
+    "folder": "Rice/Insect-pests/08_Yellow_stem_borer",
+    "label_guess": "08_Yellow_stem_borer",
+    "format": "JPEG",
+    "width": 4032,
+    "height": 3024,
+    "sha256": "34cb133e0cb68b9a69f312ca94e5f423cae73f6a2212817bc72bcb6f251807d5",
+    "phash": "ffe9c120964f2096",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 339.7740138890792,
+      "dark_fraction": 0.00914779974489796,
+      "bright_fraction": 0.061423788265306124,
+      "brightness": 110.19610969387755,
+      "dimensions": [
+        4032,
+        3024
+      ]
+    },
+    "group": "7b5df9d6e7135c91e3a85c91cfce35153096633446d60c9d1fd7955b80e52a0d",
+    "label": "rice::yellow stem borer",
+    "image": "images/34cb133e0cb68b9a69f312ca94e5f423cae73f6a2212817bc72bcb6f251807d5.png",
+    "split": "train",
+    "processed_sha256": "f174da0e61699ddfa82f07c382dfaaf587d9d6756bb76d0f4f3a3a4430a6b36e",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/test/control/11.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/test/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "6226e8eda6f55cacb32dc9e6449b127482fd7088e51fa9a0afe1e14dcd07f3bc",
+    "phash": "32d8cc6ccd266666",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 53.664160766585674,
+      "dark_fraction": 0.8448461415816326,
+      "bright_fraction": 0.0,
+      "brightness": 10.562639508928571,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "741d4fd0da888cb18d5171ca19f916fed687de8b0597beda9a5f45c710e4d768",
+    "label": "wheat::healthy",
+    "image": "images/6226e8eda6f55cacb32dc9e6449b127482fd7088e51fa9a0afe1e14dcd07f3bc.png",
+    "split": "train",
+    "processed_sha256": "100d751d3c0e15dc1169499aea525cd5797d486470cee2e34e261f35b684828c",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/169.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "4fdae12b0ce103a00cd38ad650d23e50670ac65a5583422f30edff2b166df05e",
+    "phash": "3398cc6ccc666666",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 52.51263533071497,
+      "dark_fraction": 0.8710738201530612,
+      "bright_fraction": 0.0,
+      "brightness": 8.72247688137755,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "741d4fd0da888cb18d5171ca19f916fed687de8b0597beda9a5f45c710e4d768",
+    "label": "wheat::healthy",
+    "image": "images/4fdae12b0ce103a00cd38ad650d23e50670ac65a5583422f30edff2b166df05e.png",
+    "split": "train",
+    "processed_sha256": "6d7150ea40d8611fd55445e8a8aa9e1c868258714cacb46884728113247df61d",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/285.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "b56f01affd8a655bea6fcef3d1e4bb0ed4f624177260181c575dcc17da9481c3",
+    "phash": "98d8cd986732c798",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 55.12575733259488,
+      "dark_fraction": 0.8107262436224489,
+      "bright_fraction": 0.0,
+      "brightness": 11.142717633928571,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "363a55dd226f0ac0080d18a6a218040454941d377d9dc1db12c1eb0fb9097ada",
+    "label": "wheat::healthy",
+    "image": "images/b56f01affd8a655bea6fcef3d1e4bb0ed4f624177260181c575dcc17da9481c3.png",
+    "split": "train",
+    "processed_sha256": "8dd7cf8c6bcf0067e969e3ec478b624add92c8a2f9a192f58d5c4db4214f6905",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/117.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "d4bb3b30bdcd8643afbbcd0c2e8a494dcb78c30a624610195016c72b85e96b96",
+    "phash": "3392c8ccccd8ccdc",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 44.82058281761466,
+      "dark_fraction": 0.8803611288265306,
+      "bright_fraction": 0.0,
+      "brightness": 7.415597098214286,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "ec98875b4d7e69e99284a8191f4dc5f212c220e9ba26e2d8fefb28cc82d4dede",
+    "label": "wheat::healthy",
+    "image": "images/d4bb3b30bdcd8643afbbcd0c2e8a494dcb78c30a624610195016c72b85e96b96.png",
+    "split": "train",
+    "processed_sha256": "ea6d0ba7dda4888d6e9d456e7bb9853b8b083609c8394f7367545e294759d6c1",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/351.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "4fb87fae652e869bebde98d798d0ad4d12ce5ab03b9c99ad3cf02c99a3edf288",
+    "phash": "999ccd8ccc66664c",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 42.927594655953264,
+      "dark_fraction": 0.8374322385204082,
+      "bright_fraction": 0.0,
+      "brightness": 10.108298788265307,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "7fdd60e69009e933c982a129e614c23a90a4929c37fa5b0d227b2acaa2d52950",
+    "label": "wheat::healthy",
+    "image": "images/4fb87fae652e869bebde98d798d0ad4d12ce5ab03b9c99ad3cf02c99a3edf288.png",
+    "split": "train",
+    "processed_sha256": "8f99a7a78758da1df0d19170853595be6907d26091070772dc2e724553eaf332",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/154.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "838501738494bc532c8a8c2df0b0a0b12b738e8b13a16112b74bbef749db23c6",
+    "phash": "32cc6732cd32cd32",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 37.04996292474914,
+      "dark_fraction": 0.8943917410714286,
+      "bright_fraction": 0.0,
+      "brightness": 6.291274713010204,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "7dd2a8d962850207431719b17ecb7f8e398ac96f9a8e53a63bdf176824af8bf8",
+    "label": "wheat::healthy",
+    "image": "images/838501738494bc532c8a8c2df0b0a0b12b738e8b13a16112b74bbef749db23c6.png",
+    "split": "train",
+    "processed_sha256": "e9eb0ef9226abacc7226d4671bfd21464434a0cf886d8576a5bc8c7d993cd0c1",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/172.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "b57f136cf6cce556af0dda11e0663afb81176ceb29af23bd157b1d2bf5087e82",
+    "phash": "98cc666667b91998",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 107.63374911343641,
+      "dark_fraction": 0.8727479272959183,
+      "bright_fraction": 0.0,
+      "brightness": 9.127849968112244,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "19af2efc9421db35143d233bd6f78bce1c08acc34cf6b85358e216e737edede0",
+    "label": "wheat::healthy",
+    "image": "images/b57f136cf6cce556af0dda11e0663afb81176ceb29af23bd157b1d2bf5087e82.png",
+    "split": "train",
+    "processed_sha256": "33ab78ed89e90a678f89d0502fce5e60857d2b2425372bdc9b22b087ff1a7460",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/172.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "7b2b8aaa1677438164285486890035b334984672a15a827381f558da74052d97",
+    "phash": "98cc66666792cd8c",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 41.33711329384279,
+      "dark_fraction": 0.8755978954081632,
+      "bright_fraction": 0.0,
+      "brightness": 7.696249202806122,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "f30f9fc32ca3f9bfe6d2ade8025d3be44932d3fab1ae16636cefedf53d3f5660",
+    "label": "wheat::healthy",
+    "image": "images/7b2b8aaa1677438164285486890035b334984672a15a827381f558da74052d97.png",
+    "split": "train",
+    "processed_sha256": "37ed97e9bdeff7f1ab4ac3627e8e6c0c8593c2980d7d8519927823a08d3e0101",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/26.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "da495e19385a094bb3b3034283e624fe0d916041844c7b6e2982de5cbe6c6c32",
+    "phash": "98cc66666672cd8c",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 90.6839723023014,
+      "dark_fraction": 0.8873166454081632,
+      "bright_fraction": 0.0,
+      "brightness": 8.582569355867347,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "f30f9fc32ca3f9bfe6d2ade8025d3be44932d3fab1ae16636cefedf53d3f5660",
+    "label": "wheat::healthy",
+    "image": "images/da495e19385a094bb3b3034283e624fe0d916041844c7b6e2982de5cbe6c6c32.png",
+    "split": "train",
+    "processed_sha256": "6ab1fd5c9aab829271c300f5c1695a6eb642daf9a044de63a8a334491fac6b9d",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/182.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "a2c2ead67adbcc09e1249dba0917ab12874ce71b6f3065b8e750a6dc911a9b8d",
+    "phash": "986666cc679c6668",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 78.56688429782015,
+      "dark_fraction": 0.8562460140306123,
+      "bright_fraction": 0.0,
+      "brightness": 9.415238360969388,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "83b72f7dbfda34cc74971c9ba557b4a9dc1b033966c60df419db0af5d30d6d22",
+    "label": "wheat::healthy",
+    "image": "images/a2c2ead67adbcc09e1249dba0917ab12874ce71b6f3065b8e750a6dc911a9b8d.png",
+    "split": "train",
+    "processed_sha256": "c99f86b7e183510a74b5f66e4e4367aa631a5c1be578a8080a510aecfed7aad0",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/184.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "3c0f64dc8735d60ac780c1c6e4151d237b9080b57142b0d3165ff0fbe6cad69c",
+    "phash": "986066ce66666676",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 48.765824296880595,
+      "dark_fraction": 0.8869977678571429,
+      "bright_fraction": 0.0,
+      "brightness": 6.839624521683674,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "0c0d903702aa3086a68708e2f886a0d37189329eaf9ac3e495712c451b1e4d8d",
+    "label": "wheat::healthy",
+    "image": "images/3c0f64dc8735d60ac780c1c6e4151d237b9080b57142b0d3165ff0fbe6cad69c.png",
+    "split": "train",
+    "processed_sha256": "d6512b3d9073e56745c62eb4f209f68aab943ff3a044ed473229b434defd8c91",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/326.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "c731781596c05ba247dc8ad2b0ac5bf77fbb4089b76c8c237bad1d4a4634ce4d",
+    "phash": "986666ccc6666666",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 84.60148220705717,
+      "dark_fraction": 0.9051339285714286,
+      "bright_fraction": 0.0,
+      "brightness": 7.19808274872449,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "0c0d903702aa3086a68708e2f886a0d37189329eaf9ac3e495712c451b1e4d8d",
+    "label": "wheat::healthy",
+    "image": "images/c731781596c05ba247dc8ad2b0ac5bf77fbb4089b76c8c237bad1d4a4634ce4d.png",
+    "split": "train",
+    "processed_sha256": "b04acde08defd8028abbc05942582e0824590ed2e7acde321343ae4acaf976e1",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/191.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "b8a2d08d66201409e03c2687ef17abbcd506435f9c55a5d1cfbbd75bb6115162",
+    "phash": "986666726332679c",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 40.91902488849898,
+      "dark_fraction": 0.8730668048469388,
+      "bright_fraction": 0.0,
+      "brightness": 7.738560267857143,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "73194cf829f455912366cf262349871b96ba9aa6dcdb4dfb94e7682c66e4eedf",
+    "label": "wheat::healthy",
+    "image": "images/b8a2d08d66201409e03c2687ef17abbcd506435f9c55a5d1cfbbd75bb6115162.png",
+    "split": "train",
+    "processed_sha256": "f8d1b7e7bff4efb78ff3f20dd6526d9e81b17eea3e3dfbb8365042e10c20fa64",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/54.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "534fd17c9c274d588ee8cd7bc746ba51e13422035bfe8b1dd50a8c1a56ad46f7",
+    "phash": "32c86c66cecccc66",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 58.28304261219895,
+      "dark_fraction": 0.8251953125,
+      "bright_fraction": 0.0,
+      "brightness": 11.527961575255102,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "4e2a2a7928d418327f34ef207ad410fce155c23078ba7e7338d5600d6d5c7ddb",
+    "label": "wheat::healthy",
+    "image": "images/534fd17c9c274d588ee8cd7bc746ba51e13422035bfe8b1dd50a8c1a56ad46f7.png",
+    "split": "train",
+    "processed_sha256": "77740386b45005ec21e6bcc4d91dacbfd49e57884e66674b0c3d1574823e3216",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/98.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "fdb1b5e083bb1c1a335e678d9ff484548c18849895dd84c0d751d849c7ad4d6d",
+    "phash": "32d2cecccd324ccc",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 51.99555396596773,
+      "dark_fraction": 0.8293407206632653,
+      "bright_fraction": 0.0,
+      "brightness": 10.712352519132653,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "388aed922ccfe248bcdb3b8a555e629a8c432a18f7009a096fe2f5f8d8ecfcf9",
+    "label": "wheat::healthy",
+    "image": "images/fdb1b5e083bb1c1a335e678d9ff484548c18849895dd84c0d751d849c7ad4d6d.png",
+    "split": "train",
+    "processed_sha256": "aabc7bd55a984e1633a46eb803d6e779f7eeaec3f7d930fbe60bc5d285d4a578",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/63.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/test/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "b418e6a4a7700a8ee23db777928f75836e9ad3fcbc200d489175640d2b35206a",
+    "phash": "3398cd984d32cd3a",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 50.207290305837105,
+      "dark_fraction": 0.8721301020408163,
+      "bright_fraction": 0.0,
+      "brightness": 9.24282525510204,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "b0b58d64b89a86ac762fa66b0d3ab3a2ccb1617bfa3ac270405da1a470011fe4",
+    "label": "wheat::healthy",
+    "image": "images/b418e6a4a7700a8ee23db777928f75836e9ad3fcbc200d489175640d2b35206a.png",
+    "split": "train",
+    "processed_sha256": "50d3871fa94b68e0c943b07c3410c53d7af4ff29927808e55b7ccc6ac78ed38d",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/166.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "055f5476830290be8c973f712d112289bee6ec1d649f5b008b30b20aeb302dc0",
+    "phash": "32c86cc8ed9966cc",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 66.60716261182513,
+      "dark_fraction": 0.8682039221938775,
+      "bright_fraction": 0.0,
+      "brightness": 8.92203443877551,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "0ddd3c200ee0689dd9b5cf1539780b7d2e3108a339f5c65fd8ff1e032b32cbd6",
+    "label": "wheat::healthy",
+    "image": "images/055f5476830290be8c973f712d112289bee6ec1d649f5b008b30b20aeb302dc0.png",
+    "split": "train",
+    "processed_sha256": "237057990b26611ee687aa655e01b2ab48550417f391d8a586a42ce82bb8d1fd",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/260.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+    "label_guess": "control",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "78ec68829389326386028e28b31fbc8ff6662cb5bb4f215bf7735b0fc3ab2f9d",
+    "phash": "98cc66c666ca6732",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 72.02339763871733,
+      "dark_fraction": 0.9059510522959183,
+      "bright_fraction": 0.0,
+      "brightness": 7.39323580994898,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "d4e95666bf43c02caf663613117003c9c08f5992aebdc9bcb32cc4acc0204c3d",
+    "label": "wheat::healthy",
+    "image": "images/78ec68829389326386028e28b31fbc8ff6662cb5bb4f215bf7735b0fc3ab2f9d.png",
+    "split": "train",
+    "processed_sha256": "ce68d640a0651007062007e57da758429c9ccd69f2877898fe4026eea18de6de",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased/17.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased",
+    "label_guess": "diseased",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "d5433c6fe913658e60061a30dafd969669d1cfabcc75fad4c577839d80abe90c",
+    "phash": "32c8cccc66d867b2",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 103.81572855735311,
+      "dark_fraction": 0.8599728954081632,
+      "bright_fraction": 0.0,
+      "brightness": 10.786033163265307,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "35fb9dbf458718a383ca717aaea89b6d4314d8b8bc37b8a1b55fcd73426de15b",
+    "label": "wheat::leaf rust",
+    "image": "images/d5433c6fe913658e60061a30dafd969669d1cfabcc75fad4c577839d80abe90c.png",
+    "split": "train",
+    "processed_sha256": "004343878583ac0d3484fb699ec3d12c1122796f0dfae642e5bee025bf9bf861",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/21.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased",
+    "label_guess": "diseased",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "947a6a34b62cbfdc4a4e715c17ae2d04afbec8ac98083e5ae2510701f7301049",
+    "phash": "32d99998d99998d8",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 59.220483019271526,
+      "dark_fraction": 0.8135961415816326,
+      "bright_fraction": 0.0,
+      "brightness": 11.381397480867347,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "b290c4c0fa72c6bbd8f08ec9a42284114ce59005a8b6aa0d3c82e975ec549b6c",
+    "label": "wheat::leaf rust",
+    "image": "images/947a6a34b62cbfdc4a4e715c17ae2d04afbec8ac98083e5ae2510701f7301049.png",
+    "split": "train",
+    "processed_sha256": "a4c113999b3c1ab84a25e2318000d9b327d6d5bb79225833a3b60f8e59b5ac45",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/44.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased",
+    "label_guess": "diseased",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "c9c6e17d7acfabb3bc3d5f8f33b32baf5a48efe6e0f6e203bd49c3b94bcd37dd",
+    "phash": "3398cccccccc6798",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 135.3554468178739,
+      "dark_fraction": 0.8124402104591837,
+      "bright_fraction": 0.0,
+      "brightness": 17.652403539540817,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "bc7f7fd7afaa9f1d11072e3a82cdf1fb2bd6d96125d841302d0c6cd1bf058899",
+    "label": "wheat::leaf rust",
+    "image": "images/c9c6e17d7acfabb3bc3d5f8f33b32baf5a48efe6e0f6e203bd49c3b94bcd37dd.png",
+    "split": "train",
+    "processed_sha256": "0968abf640fcd30599c56a3542004bad974a21cbe9bcf5f09d562156b8780c70",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/52.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased",
+    "label_guess": "diseased",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "25533cda133a8ba54844ebaa2a0db8c7a47c872705cb2c033344b17ea733420b",
+    "phash": "32c866d932cd98ec",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 108.2247485022205,
+      "dark_fraction": 0.8526985012755102,
+      "bright_fraction": 0.0,
+      "brightness": 11.510662468112244,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "b63c75e1dfe3b1c0d45b729506353846cdff5c263cbbe745283036f0c31c6ce8",
+    "label": "wheat::leaf rust",
+    "image": "images/25533cda133a8ba54844ebaa2a0db8c7a47c872705cb2c033344b17ea733420b.png",
+    "split": "train",
+    "processed_sha256": "7c37c18c23cbc3dd970ba2e432f223d82586bda9cc134f4eae6adf6fa8ca1cd6",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/30.jpg",
+    "folder": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased",
+    "label_guess": "diseased",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 2016,
+    "sha256": "b3158a258805e98c270aeea94cea5b9d739a3a02f127515b0d2ab4f00ec545b1",
+    "phash": "98696670666732ec",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 111.74060945737267,
+      "dark_fraction": 0.8218670280612245,
+      "bright_fraction": 0.0,
+      "brightness": 14.49431999362245,
+      "dimensions": [
+        3024,
+        2016
+      ]
+    },
+    "group": "d5ffee42b4d624ae054fe6b346b44d90e3835b7939aae61c6996e9e42f1c4d1a",
+    "label": "wheat::leaf rust",
+    "image": "images/b3158a258805e98c270aeea94cea5b9d739a3a02f127515b0d2ab4f00ec545b1.png",
+    "split": "train",
+    "processed_sha256": "73d4582acce97ef5074861aff0a88a921946e3c727d3dfc799caa348180980c0",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/test/deficiency/1.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/test/deficiency",
+    "label_guess": "deficiency",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "a5c935df97239c611a81867bcd870288cc549700ad95f1c44862787e6454ce16",
+    "phash": "32c8cccc67372798",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 78.80191710788675,
+      "dark_fraction": 0.8888313137755102,
+      "bright_fraction": 0.0,
+      "brightness": 8.352459343112244,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "ba8412fb29d4ced2e66a87638242251172b81e6a2b323920178e7ae0b6556b7b",
+    "label": "wheat::nitrogen deficiency",
+    "image": "images/a5c935df97239c611a81867bcd870288cc549700ad95f1c44862787e6454ce16.png",
+    "split": "train",
+    "processed_sha256": "1b86c80f82f65ec5a4ab965031d91c58f0d0fbe18f4239757731d8d408616f54",
+    "reason": "Alternate view retained for review"
+  },
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/189.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/deficiency",
+    "label_guess": "deficiency",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "9d4293d26d7927d49753ba7dcf536ee0dba7df51f72e0d3a6785d912490e8454",
+    "phash": "998c679867986666",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 66.91922221368475,
+      "dark_fraction": 0.8890904017857143,
+      "bright_fraction": 0.0,
+      "brightness": 7.923190369897959,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "ab35fd3d8747c55251292ccffcd87a1560ce767998fa328cdb03790a0f9ced87",
+    "label": "wheat::nitrogen deficiency",
+    "image": "images/9d4293d26d7927d49753ba7dcf536ee0dba7df51f72e0d3a6785d912490e8454.png",
+    "split": "train",
+    "processed_sha256": "c31c638dc43b4bd0ca247a7b0890d3ee7be30458e93126d0df894561d7ec8aef",
+    "reason": "Alternate view retained for review"
+  }
+]

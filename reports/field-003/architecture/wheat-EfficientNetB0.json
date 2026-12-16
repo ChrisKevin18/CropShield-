@@ -1,0 +1,128 @@
+{
+  "crop": "wheat",
+  "name": "EfficientNetB0",
+  "backbone": "EfficientNetB0",
+  "stage": "fine",
+  "sha256": "12433aefafb369d4760026e7a77cedd8f1a3d2d790853719287b64850b37b1f7",
+  "bytes": 28982261,
+  "median_ms": 79.53790000010486,
+  "labels": [
+    "wheat::healthy",
+    "wheat::leaf rust",
+    "wheat::nitrogen deficiency"
+  ],
+  "classification": {
+    "wheat::healthy": {
+      "precision": 0.9156626506024096,
+      "recall": 0.987012987012987,
+      "f1-score": 0.95,
+      "support": 77.0
+    },
+    "wheat::leaf rust": {
+      "precision": 1.0,
+      "recall": 0.9148936170212766,
+      "f1-score": 0.9555555555555556,
+      "support": 47.0
+    },
+    "wheat::nitrogen deficiency": {
+      "precision": 0.9444444444444444,
+      "recall": 0.85,
+      "f1-score": 0.8947368421052632,
+      "support": 20.0
+    },
+    "accuracy": 0.9444444444444444,
+    "macro avg": {
+      "precision": 0.9533690316822847,
+      "recall": 0.9173022013447545,
+      "f1-score": 0.9334307992202729,
+      "support": 144.0
+    },
+    "weighted avg": {
+      "precision": 0.9471868957310724,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.944137833008447,
+      "support": 144.0
+    }
+  },
+  "confusion": [
+    [
+      76,
+      0,
+      1
+    ],
+    [
+      4,
+      43,
+      0
+    ],
+    [
+      3,
+      0,
+      17
+    ]
+  ],
+  "temperature": 0.7882576126657933,
+  "score_floor": 0.5801129065557656,
+  "healthy_floor": 0.988563940800748,
+  "unknown_rate": 0.5138888888888888,
+  "returned": 70,
+  "correct_returned": 69,
+  "false_healthy": {
+    "total": 7,
+    "returned": 0
+  },
+  "false_disease": {
+    "total": 1,
+    "returned": 1
+  },
+  "errors": [
+    {
+      "file": "Ndeficient.zip.contents/Ndeficient/val/control/5.jpg",
+      "truth": "wheat::healthy",
+      "top": "wheat::nitrogen deficiency",
+      "accepted": true
+    },
+    {
+      "file": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/102.jpg",
+      "truth": "wheat::leaf rust",
+      "top": "wheat::healthy",
+      "accepted": false
+    },
+    {
+      "file": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/127.jpg",
+      "truth": "wheat::leaf rust",
+      "top": "wheat::healthy",
+      "accepted": false
+    },
+    {
+      "file": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/231.jpg",
+      "truth": "wheat::leaf rust",
+      "top": "wheat::healthy",
+      "accepted": false
+    },
+    {
+      "file": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/54.jpg",
+      "truth": "wheat::leaf rust",
+      "top": "wheat::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Ndeficient.zip.contents/Ndeficient/train/deficiency/12.jpg",
+      "truth": "wheat::nitrogen deficiency",
+      "top": "wheat::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Ndeficient.zip.contents/Ndeficient/train/deficiency/141.jpg",
+      "truth": "wheat::nitrogen deficiency",
+      "top": "wheat::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Ndeficient.zip.contents/Ndeficient/train/deficiency/209.jpg",
+      "truth": "wheat::nitrogen deficiency",
+      "top": "wheat::healthy",
+      "accepted": false
+    }
+  ]
+}

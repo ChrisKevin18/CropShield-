@@ -1,0 +1,33 @@
+[
+  {
+    "dataset": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/87.jpg",
+    "folder": "Ndeficient.zip.contents/Ndeficient/train/deficiency",
+    "label_guess": "deficiency",
+    "format": "JPEG",
+    "width": 3024,
+    "height": 4032,
+    "sha256": "bfe6c72601a84aa53f2c23d72201876e1e24662ebe0f30112e12862471c80562",
+    "phash": "2120dedf2b21a4de",
+    "quality": {
+      "method": "foreground-exposure-v2",
+      "issues": [],
+      "blur": 28.496193395659905,
+      "dark_fraction": 0.9438177614795918,
+      "bright_fraction": 0.0,
+      "brightness": 2.5494060905612246,
+      "dimensions": [
+        3024,
+        4032
+      ]
+    },
+    "group": "be89781d1dccb8cfcd64f841735e572c62dd8bf517cc417d6ff672e06af95014",
+    "label": "wheat::nitrogen deficiency",
+    "image": "images/bfe6c72601a84aa53f2c23d72201876e1e24662ebe0f30112e12862471c80562.png",
+    "split": "train",
+    "processed_sha256": "9dfa0ffcdd49425e79b6451139ca41967c90bd8b95bfeac04774a671f51bc84c",
+    "issues": [
+      "low variation"
+    ]
+  }
+]

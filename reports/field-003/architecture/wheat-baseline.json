@@ -1,0 +1,104 @@
+{
+  "crop": "wheat",
+  "name": "baseline",
+  "backbone": "ResNet50",
+  "stage": "fine",
+  "sha256": "86b3670ebe025e7b6ef3c183c217b733ec97eaff4c55c5df61762d1cbc5c461f",
+  "bytes": 210549873,
+  "median_ms": 158.9894999997341,
+  "labels": [
+    "wheat::healthy",
+    "wheat::leaf rust",
+    "wheat::nitrogen deficiency"
+  ],
+  "classification": {
+    "wheat::healthy": {
+      "precision": 0.974025974025974,
+      "recall": 0.974025974025974,
+      "f1-score": 0.974025974025974,
+      "support": 77.0
+    },
+    "wheat::leaf rust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 47.0
+    },
+    "wheat::nitrogen deficiency": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 20.0
+    },
+    "accuracy": 0.9722222222222222,
+    "macro avg": {
+      "precision": 0.9580086580086581,
+      "recall": 0.9580086580086581,
+      "f1-score": 0.9580086580086581,
+      "support": 144.0
+    },
+    "weighted avg": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9722222222222222,
+      "support": 144.0
+    }
+  },
+  "confusion": [
+    [
+      75,
+      0,
+      2
+    ],
+    [
+      0,
+      47,
+      0
+    ],
+    [
+      2,
+      0,
+      18
+    ]
+  ],
+  "temperature": 0.8710354692856351,
+  "score_floor": 0.7016876255279921,
+  "healthy_floor": 0.9714825575814082,
+  "unknown_rate": 0.125,
+  "returned": 126,
+  "correct_returned": 124,
+  "false_healthy": {
+    "total": 2,
+    "returned": 0
+  },
+  "false_disease": {
+    "total": 2,
+    "returned": 2
+  },
+  "errors": [
+    {
+      "file": "Ndeficient.zip.contents/Ndeficient/val/control/5.jpg",
+      "truth": "wheat::healthy",
+      "top": "wheat::nitrogen deficiency",
+      "accepted": true
+    },
+    {
+      "file": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/80.jpg",
+      "truth": "wheat::healthy",
+      "top": "wheat::nitrogen deficiency",
+      "accepted": true
+    },
+    {
+      "file": "Ndeficient.zip.contents/Ndeficient/train/deficiency/12.jpg",
+      "truth": "wheat::nitrogen deficiency",
+      "top": "wheat::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Ndeficient.zip.contents/Ndeficient/train/deficiency/209.jpg",
+      "truth": "wheat::nitrogen deficiency",
+      "top": "wheat::healthy",
+      "accepted": false
+    }
+  ]
+}

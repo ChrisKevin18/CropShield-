@@ -1,4 +1,4 @@
-const CACHE = 'cropshield-shell-v3'
+const CACHE = 'cropshield-shell-v8'
 const SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -6,7 +6,8 @@ const SHELL = [
   '/ui/icon-512.png',
   '/ui/languages.js',
   '/ui/field.js',
-  '/ui/dashboard.js'
+  '/ui/dashboard.js',
+  '/ui/assistant.js'
 ]
 
 self.addEventListener('install', event => {

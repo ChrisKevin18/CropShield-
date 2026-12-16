@@ -1,0 +1,55 @@
+maize-field-003 train
+Epoch 1/3
+31/31 - 20s - 656ms/step - accuracy: 0.3817 - loss: 1.7617 - val_accuracy: 0.4464 - val_loss: 1.3911 - learning_rate: 0.0010
+Epoch 2/3
+31/31 - 10s - 336ms/step - accuracy: 0.6432 - loss: 1.1049 - val_accuracy: 0.6071 - val_loss: 1.1021 - learning_rate: 0.0010
+Epoch 3/3
+31/31 - 12s - 376ms/step - accuracy: 0.7303 - loss: 0.8122 - val_accuracy: 0.6607 - val_loss: 0.9116 - learning_rate: 0.0010
+Epoch 1/2
+31/31 - 23s - 743ms/step - accuracy: 0.8008 - loss: 0.5920 - val_accuracy: 0.6786 - val_loss: 0.8293 - learning_rate: 1.0000e-05
+Epoch 2/2
+31/31 - 14s - 461ms/step - accuracy: 0.8631 - loss: 0.4768 - val_accuracy: 0.6607 - val_loss: 0.8168 - learning_rate: 1.0000e-05
+Epoch 1/3
+31/31 - 37s - 1s/step - accuracy: 0.4232 - loss: 1.6763 - val_accuracy: 0.5536 - val_loss: 1.4003 - learning_rate: 0.0010
+Epoch 2/3
+31/31 - 19s - 610ms/step - accuracy: 0.6846 - loss: 1.1364 - val_accuracy: 0.6607 - val_loss: 1.1168 - learning_rate: 0.0010
+Epoch 3/3
+31/31 - 18s - 579ms/step - accuracy: 0.7386 - loss: 0.9056 - val_accuracy: 0.7321 - val_loss: 0.9793 - learning_rate: 0.0010
+Epoch 1/2
+31/31 - 37s - 1s/step - accuracy: 0.8050 - loss: 0.7442 - val_accuracy: 0.7321 - val_loss: 0.9440 - learning_rate: 1.0000e-05
+Epoch 2/2
+31/31 - 19s - 620ms/step - accuracy: 0.8216 - loss: 0.6879 - val_accuracy: 0.7321 - val_loss: 0.9055 - learning_rate: 1.0000e-05
+Epoch 1/3
+31/31 - 45s - 1s/step - accuracy: 0.3485 - loss: 1.7325 - val_accuracy: 0.5893 - val_loss: 1.0405 - learning_rate: 0.0010
+Epoch 2/3
+31/31 - 28s - 900ms/step - accuracy: 0.7054 - loss: 0.8363 - val_accuracy: 0.7143 - val_loss: 0.8585 - learning_rate: 0.0010
+Epoch 3/3
+31/31 - 34s - 1s/step - accuracy: 0.7925 - loss: 0.6240 - val_accuracy: 0.7500 - val_loss: 0.7335 - learning_rate: 0.0010
+Epoch 1/2
+31/31 - 80s - 3s/step - accuracy: 0.8714 - loss: 0.4215 - val_accuracy: 0.7500 - val_loss: 0.6641 - learning_rate: 1.0000e-05
+Epoch 2/2
+31/31 - 79s - 3s/step - accuracy: 0.8963 - loss: 0.2802 - val_accuracy: 0.7500 - val_loss: 0.6503 - learning_rate: 1.0000e-05
+maize-field-003 evaluate
+maize-field-003 export
+rice-field-003 train
+Epoch 1/3
+124/124 - 87s - 702ms/step - accuracy: 0.3905 - loss: 1.7936 - val_accuracy: 0.5596 - val_loss: 1.2663 - learning_rate: 0.0010
+Epoch 2/3
+124/124 - 104s - 835ms/step - accuracy: 0.5712 - loss: 1.0619 - val_accuracy: 0.5657 - val_loss: 1.1826 - learning_rate: 0.0010
+Epoch 3/3
+124/124 - 108s - 869ms/step - accuracy: 0.6398 - loss: 0.8779 - val_accuracy: 0.6239 - val_loss: 1.0258 - learning_rate: 0.0010
+Epoch 1/2
+124/124 - 134s - 1s/step - accuracy: 0.6781 - loss: 0.6721 - val_accuracy: 0.6239 - val_loss: 0.9804 - learning_rate: 1.0000e-05
+Epoch 2/2
+124/124 - 118s - 953ms/step - accuracy: 0.7097 - loss: 0.5827 - val_accuracy: 0.6300 - val_loss: 0.9251 - learning_rate: 1.0000e-05
+Epoch 1/3
+124/124 - 157s - 1s/step - accuracy: 0.3911 - loss: 1.6494 - val_accuracy: 0.5657 - val_loss: 1.2597 - learning_rate: 0.0010
+Epoch 2/3
+124/124 - 127s - 1s/step - accuracy: 0.5813 - loss: 1.0552 - val_accuracy: 0.6147 - val_loss: 1.1048 - learning_rate: 0.0010
+Epoch 3/3
+124/124 - 129s - 1s/step - accuracy: 0.6358 - loss: 0.8708 - val_accuracy: 0.6483 - val_loss: 1.0173 - learning_rate: 0.0010
+Epoch 1/2
+124/124 - 143s - 1s/step - accuracy: 0.6667 - loss: 0.7154 - val_accuracy: 0.6667 - val_loss: 0.9796 - learning_rate: 1.0000e-05
+Epoch 2/2
+124/124 - 175s - 1s/step - accuracy: 0.6808 - loss: 0.6715 - val_accuracy: 0.6728 - val_loss: 0.9573 - learning_rate: 1.0000e-05
+Epoch 1/3

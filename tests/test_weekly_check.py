@@ -182,3 +182,12 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
             files=[("files", ("same.png", first_buffer.getvalue(), "image/png")) for _ in range(5)],
         )
         assert manual.status_code == 422
+
+        short = json.loads(metadata_for(current_monday - timedelta(days=21)))
+        short["capture_mode"] = "manual"
+        short["captures"] = short["captures"][:2]
+        accepted = client.post("/crop-monitoring/weekly",headers=auth,
+            data={"crop_id":crop,"metadata":json.dumps(short)},
+            files=files_for(first_buffer.getvalue(),second_buffer.getvalue())[:2])
+        assert accepted.status_code == 201, accepted.text
+        assert accepted.json()["photo_count"] == 2

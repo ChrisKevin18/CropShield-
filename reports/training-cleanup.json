@@ -1,0 +1,518 @@
+{
+  "removed": 2,
+  "counts": {
+    "test": 516,
+    "train": 2436,
+    "validation": 529
+  },
+  "by_class": {
+    "rice::rice leaffolder": 1,
+    "wheat::healthy": 1
+  },
+  "comparisons": [
+    {
+      "label": "maize::aphid",
+      "candidate": "Maize/Insect-pests/01_aphid/Maize_Aphid 236.jpg",
+      "reference": "Maize/Insect-pests/01_aphid/Maize_Aphid 200.jpg",
+      "mean_difference": 20.22726668792517,
+      "max_tile_difference": 39.787760416666664,
+      "excluded": false
+    },
+    {
+      "label": "maize::aphid",
+      "candidate": "Maize/Insect-pests/01_aphid/Maize_Aphid 225.jpg",
+      "reference": "Maize/Insect-pests/01_aphid/Maize_Aphid 232.jpg",
+      "mean_difference": 13.822597789115646,
+      "max_tile_difference": 35.016927083333336,
+      "excluded": false
+    },
+    {
+      "label": "maize::curvularia leaf spot",
+      "candidate": "Maize/Disease/03_curvularia_leaf_spot/3a55e941-9d75-4d6c-8df0-1f127b14c3a5.Jpg",
+      "reference": "Maize/Disease/03_curvularia_leaf_spot/3c653e56-7191-4180-9fcf-8941bd3a0ded.Jpg",
+      "mean_difference": 8.5324325042517,
+      "max_tile_difference": 24.03515625,
+      "excluded": false
+    },
+    {
+      "label": "rice::healthy",
+      "candidate": "Rice Dataset/Original Dataset/Healthy/HL_137.jpg",
+      "reference": "Rice Dataset/Original Dataset/Healthy/HL_38.jpg",
+      "mean_difference": 6.709170386904762,
+      "max_tile_difference": 81.06380208333333,
+      "excluded": false
+    },
+    {
+      "label": "rice::healthy",
+      "candidate": "Rice Dataset/Original Dataset/Healthy/HL_19.jpg",
+      "reference": "Rice Dataset/Original Dataset/Healthy/HL_322.jpg",
+      "mean_difference": 14.083001169217686,
+      "max_tile_difference": 126.7890625,
+      "excluded": false
+    },
+    {
+      "label": "rice::healthy",
+      "candidate": "Rice Dataset/Original Dataset/Healthy/HL_46.jpg",
+      "reference": "Rice Dataset/Original Dataset/Healthy/HL_24.jpg",
+      "mean_difference": 3.280007706207483,
+      "max_tile_difference": 81.88151041666667,
+      "excluded": false
+    },
+    {
+      "label": "rice::healthy",
+      "candidate": "Rice Dataset/Original Dataset/Healthy/HL_510.jpg",
+      "reference": "Rice Dataset/Original Dataset/Healthy/HL_443.jpg",
+      "mean_difference": 16.5132599914966,
+      "max_tile_difference": 144.37109375,
+      "excluded": false
+    },
+    {
+      "label": "rice::healthy",
+      "candidate": "Rice Dataset/Original Dataset/Healthy/HL_488.jpg",
+      "reference": "Rice Dataset/Original Dataset/Healthy/HL_443.jpg",
+      "mean_difference": 12.289826477465986,
+      "max_tile_difference": 154.98828125,
+      "excluded": false
+    },
+    {
+      "label": "rice::healthy",
+      "candidate": "Rice Dataset/Original Dataset/Healthy/HL_488.jpg",
+      "reference": "Rice Dataset/Original Dataset/Healthy/HL_510.jpg",
+      "mean_difference": 13.384479963860544,
+      "max_tile_difference": 139.52083333333334,
+      "excluded": false
+    },
+    {
+      "label": "rice::healthy",
+      "candidate": "Rice Dataset/Original Dataset/Healthy/HL_540.jpg",
+      "reference": "Rice Dataset/Original Dataset/Healthy/HL_494.jpg",
+      "mean_difference": 24.88735650510204,
+      "max_tile_difference": 172.11067708333334,
+      "excluded": false
+    },
+    {
+      "label": "rice::leaf scald",
+      "candidate": "Rice Dataset/Original Dataset/Leaf Scald/LS_5.jpg",
+      "reference": "Rice Dataset/Original Dataset/Leaf Scald/LS_144.jpg",
+      "mean_difference": 9.449305112670068,
+      "max_tile_difference": 112.82161458333333,
+      "excluded": false
+    },
+    {
+      "label": "rice::leaf scald",
+      "candidate": "Rice Dataset/Original Dataset/Leaf Scald/LS_415.jpg",
+      "reference": "Rice Dataset/Original Dataset/Leaf Scald/LS_189.jpg",
+      "mean_difference": 2.8207044536564627,
+      "max_tile_difference": 31.955729166666668,
+      "excluded": false
+    },
+    {
+      "label": "rice::leaf scald",
+      "candidate": "Rice Dataset/Original Dataset/Leaf Scald/LS_281.jpg",
+      "reference": "Rice Dataset/Original Dataset/Leaf Scald/LS_321.jpg",
+      "mean_difference": 19.394046290391156,
+      "max_tile_difference": 180.953125,
+      "excluded": false
+    },
+    {
+      "label": "rice::leaf scald",
+      "candidate": "Rice Dataset/Original Dataset/Leaf Scald/LS_270.jpg",
+      "reference": "Rice Dataset/Original Dataset/Leaf Scald/LS_321.jpg",
+      "mean_difference": 28.841517857142858,
+      "max_tile_difference": 189.32291666666666,
+      "excluded": false
+    },
+    {
+      "label": "rice::leaf scald",
+      "candidate": "Rice Dataset/Original Dataset/Leaf Scald/LS_270.jpg",
+      "reference": "Rice Dataset/Original Dataset/Leaf Scald/LS_281.jpg",
+      "mean_difference": 17.038511107568027,
+      "max_tile_difference": 137.29947916666666,
+      "excluded": false
+    },
+    {
+      "label": "rice::leaf scald",
+      "candidate": "Rice Dataset/Original Dataset/Leaf Scald/LS_88.jpg",
+      "reference": "Rice Dataset/Original Dataset/Leaf Scald/LS_293.jpg",
+      "mean_difference": 9.28188775510204,
+      "max_tile_difference": 134.81770833333334,
+      "excluded": false
+    },
+    {
+      "label": "rice::leaf scald",
+      "candidate": "Rice Dataset/Original Dataset/Leaf Scald/LS_302.jpg",
+      "reference": "Rice Dataset/Original Dataset/Leaf Scald/LS_300.jpg",
+      "mean_difference": 6.871180112670068,
+      "max_tile_difference": 76.77994791666667,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_184.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_139.jpg",
+      "mean_difference": 28.099868463010203,
+      "max_tile_difference": 171.265625,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_588.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_146.jpg",
+      "mean_difference": 16.931587478741495,
+      "max_tile_difference": 151.77604166666666,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_500.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_196.jpg",
+      "mean_difference": 21.526646205357142,
+      "max_tile_difference": 186.81770833333334,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_220.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_577.jpg",
+      "mean_difference": 9.915304793792517,
+      "max_tile_difference": 98.375,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_259.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_232.jpg",
+      "mean_difference": 7.626966411564626,
+      "max_tile_difference": 79.26041666666667,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_424.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_232.jpg",
+      "mean_difference": 15.761798469387756,
+      "max_tile_difference": 138.53515625,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_424.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_259.jpg",
+      "mean_difference": 12.236474277210885,
+      "max_tile_difference": 150.02864583333334,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_335.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_54.jpg",
+      "mean_difference": 53.04599808673469,
+      "max_tile_difference": 97.73697916666667,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_36.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_489.jpg",
+      "mean_difference": 9.820830676020408,
+      "max_tile_difference": 125.97265625,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_390.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_379.jpg",
+      "mean_difference": 8.345198235544217,
+      "max_tile_difference": 98.41927083333333,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice blast",
+      "candidate": "Rice Dataset/Original Dataset/Rice Blast/RB_560.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Blast/RB_554.jpg",
+      "mean_difference": 20.301259566326532,
+      "max_tile_difference": 159.33203125,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice leaffolder",
+      "candidate": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_61.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_104.jpg",
+      "mean_difference": 0.36443053784013607,
+      "max_tile_difference": 5.0234375,
+      "excluded": true
+    },
+    {
+      "label": "rice::rice leaffolder",
+      "candidate": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_236.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_212.jpg",
+      "mean_difference": 3.9936290922619047,
+      "max_tile_difference": 63.08984375,
+      "excluded": false
+    },
+    {
+      "label": "rice::rice tungro",
+      "candidate": "Rice Dataset/Original Dataset/Rice Tungro/RT_164.jpg",
+      "reference": "Rice Dataset/Original Dataset/Rice Tungro/RT_159.jpg",
+      "mean_difference": 11.116828762755102,
+      "max_tile_difference": 111.62369791666667,
+      "excluded": false
+    },
+    {
+      "label": "rice::white stem borer",
+      "candidate": "Rice/Insect-pests/07_White_stem_borer/14_White_stem_borer_018.jpg",
+      "reference": "Rice/Insect-pests/07_White_stem_borer/14_White_stem_borer_028.jpg",
+      "mean_difference": 10.611846301020408,
+      "max_tile_difference": 31.688802083333332,
+      "excluded": false
+    },
+    {
+      "label": "rice::white stem borer",
+      "candidate": "Rice/Insect-pests/07_White_stem_borer/9b8fe83f-62ed-45aa-a034-7be9f7476a07.Jpg",
+      "reference": "Rice/Insect-pests/07_White_stem_borer/9b0917c4-0539-46ff-bb51-5dde785e96d1.Jpg",
+      "mean_difference": 14.967055963010203,
+      "max_tile_difference": 57.725260416666664,
+      "excluded": false
+    },
+    {
+      "label": "rice::yellow stem borer",
+      "candidate": "Rice/Insect-pests/08_Yellow_stem_borer/8a319d1f-6b55-45ee-bc6f-2f94279c64da.Jpg",
+      "reference": "Rice/Insect-pests/08_Yellow_stem_borer/7ea96ff9-5bd7-4926-8343-eb460cedf832.Jpg",
+      "mean_difference": 16.134280665391156,
+      "max_tile_difference": 30.091145833333332,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/val/control/9.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/test/control/11.jpg",
+      "mean_difference": 3.041567017431973,
+      "max_tile_difference": 33.712239583333336,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/169.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/test/control/11.jpg",
+      "mean_difference": 3.537707270408163,
+      "max_tile_difference": 38.276041666666664,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/169.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/val/control/9.jpg",
+      "mean_difference": 2.038763552295918,
+      "max_tile_difference": 19.493489583333332,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/285.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/test/control/39.jpg",
+      "mean_difference": 4.720231451955782,
+      "max_tile_difference": 37.91796875,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/117.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/val/control/12.jpg",
+      "mean_difference": 3.0867811968537415,
+      "max_tile_difference": 26.850260416666668,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/351.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/train/control/12.jpg",
+      "mean_difference": 3.6968803146258504,
+      "max_tile_difference": 38.614583333333336,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/154.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/330.jpg",
+      "mean_difference": 4.702879198554422,
+      "max_tile_difference": 40.153645833333336,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/168.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/172.jpg",
+      "mean_difference": 3.4155173788265305,
+      "max_tile_difference": 30.114583333333332,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/344.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/26.jpg",
+      "mean_difference": 1.4035129676870748,
+      "max_tile_difference": 14.509114583333334,
+      "excluded": true
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/174.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/26.jpg",
+      "mean_difference": 3.6009247448979593,
+      "max_tile_difference": 33.098958333333336,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/172.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/26.jpg",
+      "mean_difference": 3.48074112457483,
+      "max_tile_difference": 36.27734375,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/172.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/train/control/174.jpg",
+      "mean_difference": 1.994147268282313,
+      "max_tile_difference": 23.240885416666668,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/160.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/train/control/182.jpg",
+      "mean_difference": 4.2263100552721085,
+      "max_tile_difference": 47.828125,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/178.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/326.jpg",
+      "mean_difference": 4.392232674319728,
+      "max_tile_difference": 53.423177083333336,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/184.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/326.jpg",
+      "mean_difference": 3.5426299426020407,
+      "max_tile_difference": 36.609375,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/184.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/178.jpg",
+      "mean_difference": 2.1791892538265305,
+      "max_tile_difference": 26.12890625,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/191.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/train/control/192.jpg",
+      "mean_difference": 1.8091916454081634,
+      "max_tile_difference": 18.588541666666668,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/54.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/18.jpg",
+      "mean_difference": 4.330137914540816,
+      "max_tile_difference": 38.390625,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/control/98.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/train/control/97.jpg",
+      "mean_difference": 2.941578975340136,
+      "max_tile_difference": 32.6875,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/63.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/319.jpg",
+      "mean_difference": 3.740427030187075,
+      "max_tile_difference": 31.62890625,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/166.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/164.jpg",
+      "mean_difference": 3.895979485544218,
+      "max_tile_difference": 39.369791666666664,
+      "excluded": false
+    },
+    {
+      "label": "wheat::healthy",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/260.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/316.jpg",
+      "mean_difference": 2.4788411458333335,
+      "max_tile_difference": 29.223958333333332,
+      "excluded": false
+    },
+    {
+      "label": "wheat::leaf rust",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased/17.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/122.jpg",
+      "mean_difference": 3.479113520408163,
+      "max_tile_difference": 37.84765625,
+      "excluded": false
+    },
+    {
+      "label": "wheat::leaf rust",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/21.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/19.jpg",
+      "mean_difference": 3.8403220663265305,
+      "max_tile_difference": 34.34765625,
+      "excluded": false
+    },
+    {
+      "label": "wheat::leaf rust",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/43.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/44.jpg",
+      "mean_difference": 9.313981451955783,
+      "max_tile_difference": 68.77864583333333,
+      "excluded": false
+    },
+    {
+      "label": "wheat::leaf rust",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/52.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/54.jpg",
+      "mean_difference": 3.352545705782313,
+      "max_tile_difference": 36.385416666666664,
+      "excluded": false
+    },
+    {
+      "label": "wheat::leaf rust",
+      "candidate": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/32.jpg",
+      "reference": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/30.jpg",
+      "mean_difference": 2.651373830782313,
+      "max_tile_difference": 18.15625,
+      "excluded": false
+    },
+    {
+      "label": "wheat::nitrogen deficiency",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/test/deficiency/1.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/test/deficiency/14.jpg",
+      "mean_difference": 1.189532844387755,
+      "max_tile_difference": 15.694010416666666,
+      "excluded": false
+    },
+    {
+      "label": "wheat::nitrogen deficiency",
+      "candidate": "Ndeficient.zip.contents/Ndeficient/train/deficiency/189.jpg",
+      "reference": "Ndeficient.zip.contents/Ndeficient/train/deficiency/191.jpg",
+      "mean_difference": 2.433122076955782,
+      "max_tile_difference": 44.606770833333336,
+      "excluded": false
+    }
+  ]
+}

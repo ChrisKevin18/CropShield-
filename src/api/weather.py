@@ -25,7 +25,8 @@ def advisory(data, now):
         if (stamp != start+len(hours)*3600 or not all(math.isfinite(v) for v in (wind,rain,chance,temp))
                 or wind<0 or rain<0 or not 0<=chance<=100):
             raise ValueError("Invalid hourly forecast")
-        hours.append(dict(time=stamp,wind=wind,temperature=temp,probability=chance,
+        hours.append(dict(time=stamp,wind=wind,temperature=temp,probability=chance,rain_mm=rain,
+                          humidity=(h.get("relative_humidity_2m") or [None]*len(h["time"]))[i],
                           drift=wind>15,rain=rain>0 or chance>=50,
                           review=wind<5 or chance>=20))
     # Compare continuous lower-risk periods, ignoring the already started hour.
@@ -70,7 +71,7 @@ def current_weather(place):
             raise HTTPException(422,"place_required")
         data = fetch("https://api.open-meteo.com/v1/forecast",latitude=round(lat,2),longitude=round(lon,2),
                      current="temperature_2m,weather_code",temperature_unit="celsius",timeformat="unixtime",
-                     hourly="precipitation,precipitation_probability,wind_speed_10m,temperature_2m",
+                     hourly="precipitation,precipitation_probability,wind_speed_10m,temperature_2m,relative_humidity_2m",
                      wind_speed_unit="kmh",forecast_days=2)
         current = data["current"]
         temp = current["temperature_2m"]

@@ -5141,7 +5141,17 @@
     "index": 270,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999987007342338
+    "route_confidence": 0.9999987007342338,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9841390512636696,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9980371140609037
   },
   {
     "truth": "wheat::healthy",
@@ -5150,7 +5160,13 @@
     "index": 271,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999995124007545
+    "route_confidence": 0.9999995124007545,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9920033306416886,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9994971491649779
   },
   {
     "truth": "wheat::healthy",
@@ -5159,7 +5175,13 @@
     "index": 272,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999997939730198
+    "route_confidence": 0.999997939730198,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9980190843647873,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999882315608181
   },
   {
     "truth": "wheat::healthy",
@@ -5168,7 +5190,13 @@
     "index": 273,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999997308422953
+    "route_confidence": 0.9999997308422953,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9974455346643232,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9997948432376964
   },
   {
     "truth": "wheat::healthy",
@@ -5177,7 +5205,13 @@
     "index": 274,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999609600743
+    "route_confidence": 0.9999999609600743,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9387859886925772,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.8181168020654205
   },
   {
     "truth": "wheat::healthy",
@@ -5186,7 +5220,19 @@
     "index": 275,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994983753371
+    "route_confidence": 0.9999994983753371,
+    "old": null,
+    "old_reasons": [
+      "insufficient_confidence",
+      "small_class_margin",
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.49494169117224224,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.8823758538722951
   },
   {
     "truth": "wheat::healthy",
@@ -5195,7 +5241,17 @@
     "index": 276,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999989970468883
+    "route_confidence": 0.9999989970468883,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.757850538601114,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.6612717711627377
   },
   {
     "truth": "wheat::healthy",
@@ -5204,7 +5260,13 @@
     "index": 277,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999811223370274
+    "route_confidence": 0.9999811223370274,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9773017946438975,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9979479729581788
   },
   {
     "truth": "wheat::healthy",
@@ -5213,7 +5275,18 @@
     "index": 278,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999991918777691
+    "route_confidence": 0.9999991918777691,
+    "old": null,
+    "old_reasons": [
+      "insufficient_confidence",
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.7019694327949556,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.787754081004738
   },
   {
     "truth": "wheat::healthy",
@@ -5244,7 +5317,13 @@
     "index": 281,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999232445013
+    "route_confidence": 0.9999999232445013,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.997969957314417,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.999961540237667
   },
   {
     "truth": "wheat::healthy",
@@ -5253,7 +5332,13 @@
     "index": 282,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999983206238582
+    "route_confidence": 0.9999983206238582,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9930737160102621,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9913283309942039
   },
   {
     "truth": "wheat::healthy",
@@ -5262,7 +5347,13 @@
     "index": 283,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994955132472
+    "route_confidence": 0.9999994955132472,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.852799332119907,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9922595355729356
   },
   {
     "truth": "wheat::healthy",
@@ -5271,7 +5362,13 @@
     "index": 284,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999997409744068
+    "route_confidence": 0.9999997409744068,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9835556806102727,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9992765503554996
   },
   {
     "truth": "wheat::healthy",
@@ -5280,7 +5377,13 @@
     "index": 285,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999697729571673
+    "route_confidence": 0.9999697729571673,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9921827560918793,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.999243019040359
   },
   {
     "truth": "wheat::healthy",
@@ -5289,7 +5392,13 @@
     "index": 286,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999306803298658
+    "route_confidence": 0.9999306803298658,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9972456222092604,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9996478594747759
   },
   {
     "truth": "wheat::healthy",
@@ -5298,7 +5407,13 @@
     "index": 287,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999999896825928
+    "route_confidence": 0.999999896825928,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9999000329594979,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999989821687015
   },
   {
     "truth": "wheat::healthy",
@@ -5307,7 +5422,13 @@
     "index": 288,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998402013055
+    "route_confidence": 0.9999998402013055,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9816853250001008,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9976702541709396
   },
   {
     "truth": "wheat::healthy",
@@ -5316,7 +5437,17 @@
     "index": 289,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999997180464786
+    "route_confidence": 0.9999997180464786,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.997881938581718,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9987720358572114
   },
   {
     "truth": "wheat::healthy",
@@ -5336,7 +5467,13 @@
     "index": 291,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999973270856148
+    "route_confidence": 0.9999973270856148,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9198167335417595,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9354262408472275
   },
   {
     "truth": "wheat::healthy",
@@ -5345,7 +5482,13 @@
     "index": 292,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999943999382843
+    "route_confidence": 0.9999943999382843,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9735970334657155,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9976904151630134
   },
   {
     "truth": "wheat::healthy",
@@ -5354,7 +5497,13 @@
     "index": 293,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999985830472935
+    "route_confidence": 0.9999985830472935,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9970670830875689,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9958486896744553
   },
   {
     "truth": "wheat::healthy",
@@ -5363,7 +5512,13 @@
     "index": 294,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999982901809967
+    "route_confidence": 0.9999982901809967,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9900574477800208,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9937799505311739
   },
   {
     "truth": "wheat::healthy",
@@ -5372,7 +5527,13 @@
     "index": 295,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999945942950837
+    "route_confidence": 0.9999945942950837,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9872307472318207,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9778849153198552
   },
   {
     "truth": "wheat::healthy",
@@ -5381,7 +5542,13 @@
     "index": 296,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999995519088646
+    "route_confidence": 0.9999995519088646,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9860980769995945,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9983167901185517
   },
   {
     "truth": "wheat::healthy",
@@ -5390,7 +5557,13 @@
     "index": 297,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999997661538712
+    "route_confidence": 0.9999997661538712,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9902302838340525,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.997714951481945
   },
   {
     "truth": "wheat::healthy",
@@ -5399,7 +5572,13 @@
     "index": 298,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994804071037
+    "route_confidence": 0.9999994804071037,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9864807014354203,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9925063052799574
   },
   {
     "truth": "wheat::healthy",
@@ -5408,7 +5587,13 @@
     "index": 299,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998186351304
+    "route_confidence": 0.9999998186351304,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9851680711189624,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9989276172957993
   },
   {
     "truth": "wheat::healthy",
@@ -5417,7 +5602,13 @@
     "index": 300,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999973523519271
+    "route_confidence": 0.9999973523519271,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9920549382648272,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.999307470886302
   },
   {
     "truth": "wheat::healthy",
@@ -5426,7 +5617,13 @@
     "index": 301,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999797215342506
+    "route_confidence": 0.9999797215342506,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9760175077505591,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9990530842948502
   },
   {
     "truth": "wheat::healthy",
@@ -5435,7 +5632,13 @@
     "index": 302,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999999880910394
+    "route_confidence": 0.999999880910394,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9893928555792044,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9943952049464019
   },
   {
     "truth": "wheat::healthy",
@@ -5444,7 +5647,13 @@
     "index": 303,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999035800986
+    "route_confidence": 0.9999999035800986,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9896286967335435,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9974342681211971
   },
   {
     "truth": "wheat::healthy",
@@ -5453,7 +5662,13 @@
     "index": 304,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999980980747625
+    "route_confidence": 0.9999980980747625,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9921879267557736,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9923024543895765
   },
   {
     "truth": "wheat::healthy",
@@ -5462,7 +5677,13 @@
     "index": 305,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999980704295
+    "route_confidence": 0.9999999980704295,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9129765011539475,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9275927550333493
   },
   {
     "truth": "wheat::healthy",
@@ -5471,7 +5692,13 @@
     "index": 306,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999995681983772
+    "route_confidence": 0.9999995681983772,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9980064311067668,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.999210825687211
   },
   {
     "truth": "wheat::healthy",
@@ -5480,7 +5707,17 @@
     "index": 307,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999975705614341
+    "route_confidence": 0.9999975705614341,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9827054696729459,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9744734077787729
   },
   {
     "truth": "wheat::healthy",
@@ -5489,7 +5726,13 @@
     "index": 308,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999858359903
+    "route_confidence": 0.9999999858359903,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9972341067944869,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9998404860519859
   },
   {
     "truth": "wheat::healthy",
@@ -5498,7 +5741,13 @@
     "index": 309,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994942118229
+    "route_confidence": 0.9999994942118229,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9999862713396764,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999798446339451
   },
   {
     "truth": "wheat::healthy",
@@ -5507,7 +5756,13 @@
     "index": 310,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999955325950196
+    "route_confidence": 0.9999955325950196,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9971840175615159,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9997472432606989
   },
   {
     "truth": "wheat::healthy",
@@ -5516,7 +5771,13 @@
     "index": 311,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999998557094497
+    "route_confidence": 0.999998557094497,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9861628308642294,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9777888397714142
   },
   {
     "truth": "wheat::healthy",
@@ -5525,7 +5786,13 @@
     "index": 312,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999996065684156
+    "route_confidence": 0.9999996065684156,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9146898125458404,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9960647930603203
   },
   {
     "truth": "wheat::healthy",
@@ -5534,7 +5801,17 @@
     "index": 313,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999875675762199
+    "route_confidence": 0.9999875675762199,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.8090782616092993,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9684494669192081
   },
   {
     "truth": "wheat::healthy",
@@ -5543,7 +5820,13 @@
     "index": 314,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999987514828648
+    "route_confidence": 0.9999987514828648,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9871310368489247,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9959786008193986
   },
   {
     "truth": "wheat::healthy",
@@ -5552,7 +5835,13 @@
     "index": 315,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999527652653729
+    "route_confidence": 0.9999527652653729,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9994302563555788,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9998408960914559
   },
   {
     "truth": "wheat::healthy",
@@ -5561,7 +5850,13 @@
     "index": 316,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994714384806
+    "route_confidence": 0.9999994714384806,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9970619472559172,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9994263339883512
   },
   {
     "truth": "wheat::healthy",
@@ -5570,7 +5865,13 @@
     "index": 317,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999119597931
+    "route_confidence": 0.9999999119597931,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9766243017842193,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9965363781996411
   },
   {
     "truth": "wheat::healthy",
@@ -5579,7 +5880,13 @@
     "index": 318,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999996304585925
+    "route_confidence": 0.9999996304585925,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.998293986495764,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9998971123948327
   },
   {
     "truth": "wheat::healthy",
@@ -5588,7 +5895,13 @@
     "index": 319,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999998753291311
+    "route_confidence": 0.999998753291311,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.971173058794485,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9984034488528996
   },
   {
     "truth": "wheat::healthy",
@@ -5597,7 +5910,13 @@
     "index": 320,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998075375702
+    "route_confidence": 0.9999998075375702,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9940366823433211,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.999657916981423
   },
   {
     "truth": "wheat::healthy",
@@ -5606,7 +5925,13 @@
     "index": 321,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999856996628568
+    "route_confidence": 0.9999856996628568,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9795296946322024,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9917577066538137
   },
   {
     "truth": "wheat::healthy",
@@ -5615,7 +5940,13 @@
     "index": 322,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999317568034
+    "route_confidence": 0.9999999317568034,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9931889000744839,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9992083850209413
   },
   {
     "truth": "wheat::healthy",
@@ -5624,7 +5955,13 @@
     "index": 323,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999992193799238
+    "route_confidence": 0.9999992193799238,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9517570839591525,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9904603084748811
   },
   {
     "truth": "wheat::healthy",
@@ -5633,7 +5970,13 @@
     "index": 324,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999991501589184
+    "route_confidence": 0.9999991501589184,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.995694227654288,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9986690656735246
   },
   {
     "truth": "wheat::healthy",
@@ -5642,7 +5985,13 @@
     "index": 325,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999979247272737
+    "route_confidence": 0.9999979247272737,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9075013886790552,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9684602162951883
   },
   {
     "truth": "wheat::healthy",
@@ -5651,7 +6000,13 @@
     "index": 326,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999815306478
+    "route_confidence": 0.9999999815306478,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9999377820432735,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999416625531078
   },
   {
     "truth": "wheat::healthy",
@@ -5660,7 +6015,13 @@
     "index": 327,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998950536212
+    "route_confidence": 0.9999998950536212,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.994822156584173,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9990947306143626
   },
   {
     "truth": "wheat::healthy",
@@ -5669,7 +6030,13 @@
     "index": 328,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.99999941371539
+    "route_confidence": 0.99999941371539,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9999807596567573,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999792515474815
   },
   {
     "truth": "wheat::healthy",
@@ -5678,7 +6045,13 @@
     "index": 329,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999987745923752
+    "route_confidence": 0.9999987745923752,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9520329247952241,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9953280492287615
   },
   {
     "truth": "wheat::healthy",
@@ -5687,7 +6060,13 @@
     "index": 330,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999995827546269
+    "route_confidence": 0.9999995827546269,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9888066613684584,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.999457758237868
   },
   {
     "truth": "wheat::healthy",
@@ -5696,7 +6075,13 @@
     "index": 331,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999999993050297
+    "route_confidence": 0.999999993050297,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9991480353471562,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9959312709728136
   },
   {
     "truth": "wheat::healthy",
@@ -5705,7 +6090,13 @@
     "index": 332,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999992806101788
+    "route_confidence": 0.9999992806101788,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.99979758685269,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999750492733809
   },
   {
     "truth": "wheat::healthy",
@@ -5714,7 +6105,13 @@
     "index": 333,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999973665837967
+    "route_confidence": 0.9999973665837967,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.7280830207466242,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.7770882417110129
   },
   {
     "truth": "wheat::healthy",
@@ -5723,7 +6120,13 @@
     "index": 334,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999988020698052
+    "route_confidence": 0.9999988020698052,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9530898706901295,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9907478324525324
   },
   {
     "truth": "wheat::healthy",
@@ -5732,7 +6135,15 @@
     "index": 335,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999997281103259
+    "route_confidence": 0.9999997281103259,
+    "old": null,
+    "old_reasons": [
+      "insufficient_confidence"
+    ],
+    "old_confidence": 0.6841500325724544,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.93858252818487
   },
   {
     "truth": "wheat::healthy",
@@ -5741,7 +6152,13 @@
     "index": 336,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999928176792272
+    "route_confidence": 0.9999928176792272,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9917278220081712,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9990020674761584
   },
   {
     "truth": "wheat::healthy",
@@ -5750,7 +6167,13 @@
     "index": 337,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999995255593116
+    "route_confidence": 0.9999995255593116,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.7130403723367057,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9217286108976585
   },
   {
     "truth": "wheat::healthy",
@@ -5759,7 +6182,13 @@
     "index": 338,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999975981290602
+    "route_confidence": 0.9999975981290602,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9998979961531378,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999967438064623
   },
   {
     "truth": "wheat::healthy",
@@ -5768,7 +6197,13 @@
     "index": 339,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999967388362552
+    "route_confidence": 0.9999967388362552,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9862243920183807,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9939168072882384
   },
   {
     "truth": "wheat::healthy",
@@ -5777,7 +6212,17 @@
     "index": 340,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999991607841963
+    "route_confidence": 0.9999991607841963,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9990970294221424,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9991880990575758
   },
   {
     "truth": "wheat::healthy",
@@ -5786,7 +6231,13 @@
     "index": 341,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999990294378954
+    "route_confidence": 0.9999990294378954,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9987523817702733,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9997634017113034
   },
   {
     "truth": "wheat::healthy",
@@ -5795,7 +6246,13 @@
     "index": 342,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999989596789822
+    "route_confidence": 0.9999989596789822,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9957717081484155,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9962745413787804
   },
   {
     "truth": "wheat::healthy",
@@ -5804,7 +6261,13 @@
     "index": 343,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999748057831
+    "route_confidence": 0.9999999748057831,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.995827382796087,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9981998456316543
   },
   {
     "truth": "wheat::healthy",
@@ -5813,7 +6276,13 @@
     "index": 344,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999903549927
+    "route_confidence": 0.9999999903549927,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9999594346255292,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9998945659711432
   },
   {
     "truth": "wheat::healthy",
@@ -5822,7 +6291,13 @@
     "index": 345,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999465908693
+    "route_confidence": 0.9999999465908693,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9998221318374955,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999899960170923
   },
   {
     "truth": "wheat::healthy",
@@ -5831,7 +6306,13 @@
     "index": 346,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999978950101595
+    "route_confidence": 0.9999978950101595,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9999885685394984,
+    "new": "wheat::healthy",
+    "new_reasons": [],
+    "new_confidence": 0.9999990085085485
   },
   {
     "truth": "wheat::leaf rust",
@@ -5840,7 +6321,13 @@
     "index": 347,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999988358537354
+    "route_confidence": 0.9999988358537354,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999902135403119,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999964150611845
   },
   {
     "truth": "wheat::leaf rust",
@@ -5849,7 +6336,13 @@
     "index": 348,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999996892089609
+    "route_confidence": 0.9999996892089609,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999790454896005,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999982153530775
   },
   {
     "truth": "wheat::leaf rust",
@@ -5858,7 +6351,13 @@
     "index": 349,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999987137667102
+    "route_confidence": 0.999987137667102,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999996164069299,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999988481345686
   },
   {
     "truth": "wheat::leaf rust",
@@ -5867,7 +6366,13 @@
     "index": 350,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999999422285373
+    "route_confidence": 0.999999422285373,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.953222098318617,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9538424672706015
   },
   {
     "truth": "wheat::leaf rust",
@@ -5876,7 +6381,13 @@
     "index": 351,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999999972884349
+    "route_confidence": 0.999999972884349,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9993678096298079,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9998346661033661
   },
   {
     "truth": "wheat::leaf rust",
@@ -5896,7 +6407,13 @@
     "index": 353,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999990933907957
+    "route_confidence": 0.9999990933907957,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9465161369029089,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9070986437270545
   },
   {
     "truth": "wheat::leaf rust",
@@ -5905,7 +6422,13 @@
     "index": 354,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999991787105749
+    "route_confidence": 0.9999991787105749,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.997102795172124,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9997733604271348
   },
   {
     "truth": "wheat::leaf rust",
@@ -5925,7 +6448,13 @@
     "index": 356,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999633763064512
+    "route_confidence": 0.9999633763064512,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.997340581344147,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9976430464299979
   },
   {
     "truth": "wheat::leaf rust",
@@ -5934,7 +6463,13 @@
     "index": 357,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994560709288
+    "route_confidence": 0.9999994560709288,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9934764083818147,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9984202144610341
   },
   {
     "truth": "wheat::leaf rust",
@@ -5943,7 +6478,13 @@
     "index": 358,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998336114765
+    "route_confidence": 0.9999998336114765,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9997683456664153,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9996278507094373
   },
   {
     "truth": "wheat::leaf rust",
@@ -5952,7 +6493,13 @@
     "index": 359,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999654383178482
+    "route_confidence": 0.9999654383178482,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9988079922468374,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9979076382896706
   },
   {
     "truth": "wheat::leaf rust",
@@ -5961,7 +6508,13 @@
     "index": 360,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999901073168
+    "route_confidence": 0.9999999901073168,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.999997957133439,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999998059895608
   },
   {
     "truth": "wheat::leaf rust",
@@ -5970,7 +6523,13 @@
     "index": 361,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999999985659467
+    "route_confidence": 0.999999985659467,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999944755072557,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999993827756705
   },
   {
     "truth": "wheat::leaf rust",
@@ -5979,7 +6538,13 @@
     "index": 362,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999976564653
+    "route_confidence": 0.9999999976564653,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.999956528769908,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999943411622361
   },
   {
     "truth": "wheat::leaf rust",
@@ -5988,7 +6553,13 @@
     "index": 363,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998351183893
+    "route_confidence": 0.9999998351183893,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9670396689638371,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9969674806154537
   },
   {
     "truth": "wheat::leaf rust",
@@ -5997,7 +6568,13 @@
     "index": 364,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999973802765969
+    "route_confidence": 0.9999973802765969,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999407497806141,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999828282199407
   },
   {
     "truth": "wheat::leaf rust",
@@ -6006,7 +6583,13 @@
     "index": 365,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998430018293
+    "route_confidence": 0.9999998430018293,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999985936954167,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999998077679088
   },
   {
     "truth": "wheat::leaf rust",
@@ -6015,7 +6598,13 @@
     "index": 366,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999973434369062
+    "route_confidence": 0.9999973434369062,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999897058920738,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999985717510831
   },
   {
     "truth": "wheat::leaf rust",
@@ -6024,7 +6613,13 @@
     "index": 367,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999921164054989
+    "route_confidence": 0.9999921164054989,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9998633681440472,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999990831463583
   },
   {
     "truth": "wheat::leaf rust",
@@ -6033,7 +6628,17 @@
     "index": 368,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999947856999635
+    "route_confidence": 0.9999947856999635,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9803524391385909,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9712418567463726
   },
   {
     "truth": "wheat::leaf rust",
@@ -6042,7 +6647,13 @@
     "index": 369,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999989478521075
+    "route_confidence": 0.9999989478521075,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9783861363486452,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9932997062130526
   },
   {
     "truth": "wheat::leaf rust",
@@ -6051,7 +6662,13 @@
     "index": 370,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999615172516
+    "route_confidence": 0.9999999615172516,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9399537052460343,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.914432060242915
   },
   {
     "truth": "wheat::leaf rust",
@@ -6060,7 +6677,17 @@
     "index": 371,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994618731474
+    "route_confidence": 0.9999994618731474,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9877146448250814,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.8256892350378406
   },
   {
     "truth": "wheat::leaf rust",
@@ -6069,7 +6696,17 @@
     "index": 372,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999987049150015
+    "route_confidence": 0.9999987049150015,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9912691572600764,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.824728108686254
   },
   {
     "truth": "wheat::leaf rust",
@@ -6078,7 +6715,17 @@
     "index": 373,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9996259357631961
+    "route_confidence": 0.9996259357631961,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.999999990527702,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.999999899631267
   },
   {
     "truth": "wheat::leaf rust",
@@ -6087,7 +6734,17 @@
     "index": 374,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999945006771807
+    "route_confidence": 0.9999945006771807,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9999999999787135,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9999999986630415
   },
   {
     "truth": "wheat::leaf rust",
@@ -6096,7 +6753,13 @@
     "index": 375,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999998220311171
+    "route_confidence": 0.9999998220311171,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9997630646931678,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999806694720886
   },
   {
     "truth": "wheat::leaf rust",
@@ -6105,7 +6768,13 @@
     "index": 376,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999711588138
+    "route_confidence": 0.9999999711588138,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9998396637356131,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999821597730469
   },
   {
     "truth": "wheat::leaf rust",
@@ -6114,7 +6783,13 @@
     "index": 377,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999991220705429
+    "route_confidence": 0.9999991220705429,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9998846833059177,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.999907965688101
   },
   {
     "truth": "wheat::leaf rust",
@@ -6123,7 +6798,13 @@
     "index": 378,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999691973193
+    "route_confidence": 0.9999999691973193,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999994142947883,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999998978380134
   },
   {
     "truth": "wheat::leaf rust",
@@ -6132,7 +6813,13 @@
     "index": 379,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999988388621426
+    "route_confidence": 0.9999988388621426,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999653619532091,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999838632114912
   },
   {
     "truth": "wheat::leaf rust",
@@ -6141,7 +6828,17 @@
     "index": 380,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999995523986102
+    "route_confidence": 0.9999995523986102,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.9985342434364876,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.9999396468055339
   },
   {
     "truth": "wheat::leaf rust",
@@ -6150,7 +6847,13 @@
     "index": 381,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999975289437882
+    "route_confidence": 0.9999975289437882,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999990067552742,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999989089397368
   },
   {
     "truth": "wheat::leaf rust",
@@ -6159,7 +6862,13 @@
     "index": 382,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999996541829484
+    "route_confidence": 0.9999996541829484,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999728091320771,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.999997820990787
   },
   {
     "truth": "wheat::leaf rust",
@@ -6168,7 +6877,13 @@
     "index": 383,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999957948376
+    "route_confidence": 0.9999999957948376,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9962025135567477,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9986841081873752
   },
   {
     "truth": "wheat::leaf rust",
@@ -6177,7 +6892,13 @@
     "index": 384,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994365199874
+    "route_confidence": 0.9999994365199874,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999998188674,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999999602398306
   },
   {
     "truth": "wheat::leaf rust",
@@ -6186,7 +6907,13 @@
     "index": 385,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999979401835342
+    "route_confidence": 0.9999979401835342,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.994233709230012,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9986578926055276
   },
   {
     "truth": "wheat::leaf rust",
@@ -6195,7 +6922,13 @@
     "index": 386,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999597968726
+    "route_confidence": 0.9999999597968726,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9847708533474073,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.958736039476579
   },
   {
     "truth": "wheat::leaf rust",
@@ -6204,7 +6937,13 @@
     "index": 387,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999375178307
+    "route_confidence": 0.9999999375178307,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9888397461755182,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9700681009745673
   },
   {
     "truth": "wheat::leaf rust",
@@ -6213,7 +6952,13 @@
     "index": 388,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999938272352618
+    "route_confidence": 0.9999938272352618,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999794736989225,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999797687430644
   },
   {
     "truth": "wheat::leaf rust",
@@ -6222,7 +6967,13 @@
     "index": 389,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999383448426
+    "route_confidence": 0.9999999383448426,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9998762612865653,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9998997055555602
   },
   {
     "truth": "wheat::leaf rust",
@@ -6231,7 +6982,13 @@
     "index": 390,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999957726766673
+    "route_confidence": 0.9999957726766673,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999797210529565,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999899010665145
   },
   {
     "truth": "wheat::leaf rust",
@@ -6240,7 +6997,13 @@
     "index": 391,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999994173672957
+    "route_confidence": 0.9999994173672957,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9999143458565591,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9999655937573336
   },
   {
     "truth": "wheat::leaf rust",
@@ -6249,7 +7012,13 @@
     "index": 392,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999999943091291
+    "route_confidence": 0.9999999943091291,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9955179362605262,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9988312612137571
   },
   {
     "truth": "wheat::leaf rust",
@@ -6258,7 +7027,13 @@
     "index": 393,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999997963766113
+    "route_confidence": 0.9999997963766113,
+    "old": "wheat::leaf rust",
+    "old_reasons": [],
+    "old_confidence": 0.9871736718603396,
+    "new": "wheat::leaf rust",
+    "new_reasons": [],
+    "new_confidence": 0.9962663581547585
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6278,7 +7053,13 @@
     "index": 395,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999411021927196
+    "route_confidence": 0.9999411021927196,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.7270341816970116,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.9927299826768231
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6287,7 +7068,13 @@
     "index": 396,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999524214274715
+    "route_confidence": 0.9999524214274715,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.7305702806613484,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.9817473179469643
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6296,7 +7083,17 @@
     "index": 397,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999965926212211
+    "route_confidence": 0.9999965926212211,
+    "old": null,
+    "old_reasons": [
+      "out_of_distribution"
+    ],
+    "old_confidence": 0.747233271149815,
+    "new": null,
+    "new_reasons": [
+      "out_of_distribution"
+    ],
+    "new_confidence": 0.7159418040377821
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6305,7 +7102,13 @@
     "index": 398,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999881352912807
+    "route_confidence": 0.999881352912807,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.7587635511613905,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.8690339108547596
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6314,7 +7117,13 @@
     "index": 399,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999644502894216
+    "route_confidence": 0.9999644502894216,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.7571894753975291,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.9915175752670045
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6334,7 +7143,13 @@
     "index": 401,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.999997574650355
+    "route_confidence": 0.999997574650355,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.8284178011815151,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.9970109050161505
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6354,7 +7169,13 @@
     "index": 403,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999930731776923
+    "route_confidence": 0.9999930731776923,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.8290829108791895,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.9703996504978735
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6374,7 +7195,16 @@
     "index": 405,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9975023941079847
+    "route_confidence": 0.9975023941079847,
+    "old": "wheat::healthy",
+    "old_reasons": [],
+    "old_confidence": 0.9678653712563547,
+    "new": null,
+    "new_reasons": [
+      "insufficient_confidence",
+      "small_class_margin"
+    ],
+    "new_confidence": 0.5337160566357939
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6438,7 +7268,13 @@
     "index": 411,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999769747484492
+    "route_confidence": 0.9999769747484492,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.9756039697348332,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.9994656766115352
   },
   {
     "truth": "wheat::nitrogen deficiency",
@@ -6458,6 +7294,12 @@
     "index": 413,
     "route": "wheat",
     "route_reasons": [],
-    "route_confidence": 0.9999344719107177
+    "route_confidence": 0.9999344719107177,
+    "old": "wheat::nitrogen deficiency",
+    "old_reasons": [],
+    "old_confidence": 0.705342308358187,
+    "new": "wheat::nitrogen deficiency",
+    "new_reasons": [],
+    "new_confidence": 0.99361793373426
   }
 ]

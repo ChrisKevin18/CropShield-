@@ -25,7 +25,7 @@ def test_tamil_audio():
 
 def test_cloud_limits(monkeypatch):
     current=dict(prediction=dict(status="identified",classification={"label":"rice::rice blast"}),
-                 capture={"field_id":"secretField","symptoms":"grey","variety":"secretVariety"},
+                 capture={"field_id":"secretField","symptoms":"grey","variety":"IR64"},
                  severity={},image_id="secretImage")
     options=advice.AdviceRequest(language="kn",share=True)
     monkeypatch.delenv("OPENAI_API_KEY",raising=False)
@@ -46,7 +46,7 @@ def test_cloud_limits(monkeypatch):
     current["prediction"]["status"]="identified"
     reply={"language":"kn","steps":["watch","verify"]}
     def fake(req,timeout):
-        assert b"secret" not in req.data and b"grey" in req.data and b"mock" not in req.data
+        assert b"secret" not in req.data and b"grey" in req.data and b"IR64" in req.data and b"mock" not in req.data
         text=json.dumps(reply)
         return io.BytesIO(json.dumps({"status":"completed","output":[{"content":[
             {"type":"output_text","text":text}]}]}).encode())

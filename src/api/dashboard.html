@@ -53,7 +53,12 @@ article{border:none;box-shadow:0 10px 42px #1d54380c}
 #past img{max-width:100%}#history button{display:flow-root}#chart #samples{max-height:none}
 #chart #start{width:136px;font-size:15px}#chart #tip,#chart #speech,#chart #result,#chart #notes,#chart #growth,#chart #store,#chart #analyse,#chart #case,#chart #plantInfo,#chart #photo{display:none}
 #chart #scan #cropChoice{display:block}#scanner:has(#photo:not([hidden])) #speech{margin-top:10px}
-#matches{max-height:180px;overflow:auto}#past #history img{min-width:60px}
+#matches{display:grid;gap:10px;margin-bottom:20px}
+.saved-plant{padding:12px;border:1px solid #dce8dd;border-radius:14px;overflow-wrap:anywhere}
+.saved-plant p{margin:5px 0}.saved-plant-actions{display:flex;flex-wrap:wrap;gap:8px}
+.saved-plant-actions button{width:auto;flex:1 1 105px;margin:2px 0}
+.saved-plant .delete-plant{background:#fff0ee;color:#922e21;border:1px solid #f0c0b9}
+#past #history img{min-width:60px}
 #chart:has(#samples:not([hidden])) #start{display:none}
 #weather p{line-height:1.7}#growth{margin:18px 0}#result h3{font:700 24px/1.3 system-ui}
 #result{border:0;padding:0}#result small{display:block;margin-top:12px}
@@ -62,11 +67,21 @@ article{border:none;box-shadow:0 10px 42px #1d54380c}
 #comparison img{width:100%;object-fit:contain}
 @media(min-width:1000px){#dock{top:120px;bottom:auto;left:2%;transform:none;width:clamp(130px,14vw,200px);flex-direction:column;gap:8px;border-radius:20px;padding:12px}#dock button{padding:15px}main,nav{max-width:min(61vw,700px)}}
 .weekly-panel{margin:14px 0;padding:14px;border:1px solid #dce8dd;border-radius:16px;background:#fbfdf9}.weekly-photo{margin:12px 0;padding:12px;border:1px solid #dce8dd;border-radius:14px}.weekly-photo img{width:100%;max-height:180px;object-fit:contain}.weekly-report{margin:12px 0;padding:14px;border:1px solid #dce8dd;border-radius:14px;background:white}.weekly-report h3{font:650 17px/1.35 system-ui}.weekly-report p{margin:6px 0}.weekly-thumbnails{display:flex;gap:8px;overflow:auto}.weekly-thumbnails img{width:72px;height:72px;object-fit:cover}.weekly-error{color:#a63215}
+@media(max-width:480px){nav #speakPage span{display:none}nav select{min-width:0;max-width:33%}nav strong{min-width:0}}
+nav .top-actions{display:flex;align-items:center;gap:5px;margin-left:auto;min-width:0}
+nav .top-actions select{width:auto;min-width:0;max-width:110px;margin:0;padding:9px 5px}
+#talkOpen{position:relative;width:44px;min-width:44px;height:44px;margin:0;padding:9px}
+#talkOpen svg{position:static;width:24px;opacity:1;stroke:currentColor;fill:none;stroke-width:1.8}
+.talk-tooltip{visibility:hidden;position:absolute;z-index:6;top:calc(100% + 5px);right:0;white-space:nowrap;background:#174737;color:white;border-radius:8px;padding:6px 9px;font-size:13px}
+#talkOpen:hover .talk-tooltip,#talkOpen:focus-visible .talk-tooltip{visibility:visible}
+@media(max-width:420px){nav strong{font-size:14px;gap:4px}nav strong svg{width:25px;flex:none}nav .top-actions select{max-width:86px}}
 </style>
 <style>
 #speakPage{width:44px;min-width:44px;height:44px;margin:0;padding:8px;display:grid;place-items:center}
 #speakPage svg{position:static;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
 #speakPage span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#help #speakPage{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;padding:8px 14px}
+#help #speakPage span{position:static;width:auto;height:auto;margin:0;clip:auto;white-space:normal}
 #historyKinds{display:flex;gap:8px;margin:10px 0}
 #historyKinds button{flex:1}
 #historyKinds button[aria-pressed=true]{background:#17634b;color:white}
@@ -77,9 +92,24 @@ article{border:none;box-shadow:0 10px 42px #1d54380c}
 .weekly-photo{margin:0;padding:6px}
 .weekly-photo img{width:100%;height:90px;object-fit:cover}
 #weeklyCaptureStatus{min-height:1.5em;text-align:center}
+#weeklyReminders{margin:0 12px 12px;padding:12px;border:1px solid #d5e8dc;border-radius:14px;background:#f1f8f3}
+#weeklyReminders button{width:100%;margin:6px 0}
 </style>
-<nav><strong><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#146648" d="M20 1 38 8v12Q37 34 20 43 3 34 2 20V8Z"/><path fill="#c4ed92" d="M12 26Q6 11 31 10 30 29 16 27L26 15 12 30Z"/></svg>CropShield AI</strong><button id="speakPage" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg><span data-t="readAloud"></span></button><select id="language" aria-label="Language"><option>English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>తెలుగు</option><option>മലയാളം</option><option>தமிழ்</option><option>ತುಳು · EN</option></select></nav>
-<main><p id="fallback" hidden></p><section><article id="scanner">
+<nav><strong><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#146648" d="M20 1 38 8v12Q37 34 20 43 3 34 2 20V8Z"/><path fill="#c4ed92" d="M12 26Q6 11 31 10 30 29 16 27L26 15 12 30Z"/></svg>CropShield AI</strong><div class="top-actions"><button id="talkOpen" type="button" aria-label="Talk to CropShield" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span class="talk-tooltip" data-t="talk">Talk to CropShield</span></button><button id="alertsBell" type="button" aria-label="Notifications" style="width:46px;flex:0 0 46px;margin:0;padding:9px"><svg viewBox="0 0 24 24" width="24" aria-hidden="true" style="position:static;width:24px;opacity:1;fill:none;stroke:currentColor;stroke-width:1.8"><path d="M5 18h14l-2-3V9a5 5 0 0 0-10 0v6zM10 21h4"/></svg></button><select id="language" aria-label="Language"><option>English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>తెలుగు</option><option>മലയാളം</option><option>தமிழ்</option><option>ತುಳು · EN</option></select></div></nav>
+<main><dialog id="alertsDialog" style="width:min(92%,460px);border:0;border-radius:20px;color:#153e34">
+<h2 data-t="notifications"></h2><div id="alertsList"></div><button id="alertsWeather" type="button" data-t="weather"></button><button id="alertsClose" type="button" class="secondary" data-t="close"></button></dialog>
+<dialog id="talkDialog" style="width:min(92%,480px);border:0;border-radius:22px;padding:20px;color:#153e34">
+<h2 data-t="talk"></h2>
+<div class="row" id="talkModes"><button id="talkRegister" type="button" data-t="talkRegister"></button><button id="talkAsk" type="button" data-t="talkAsk"></button></div>
+<label id="talkPlantLabel" hidden><span data-t="plant"></span><select id="talkPlant"></select></label>
+<p id="talkProgress"></p><h3 id="talkQuestion"></h3>
+<button id="talkMic" type="button" style="min-height:68px;font-size:20px">🎙</button>
+<p id="talkStatus" role="status"></p><input id="talkAnswer" maxlength="4000"><div id="talkChoices"></div>
+<div id="talkReview"></div>
+<button id="talkConfirm" type="button"></button>
+<div class="row"><button id="talkRepeat" type="button" class="secondary"></button><button id="talkBack" type="button" class="secondary"></button></div>
+<div class="row"><button id="talkSkip" type="button" class="secondary"></button><button id="talkPause" type="button" class="secondary"></button></div>
+</dialog><p id="fallback" hidden></p><aside id="weeklyReminders" aria-live="polite" hidden><strong data-t="weeklyReminderTitle"></strong><div id="weeklyReminderItems"></div></aside><section><article id="scanner">
 <form id="scan">
 <label id="cropChoice"><select id="crop"></select></label>
 <button id="start" type="button" disabled><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 23V8H23M57 8H73V23M73 57V72H57M23 72H7V57M17 29H28L33 22H47L52 29H63V57H17Z"/><circle cx="40" cy="42" r="10"/></svg><span data-t="scan"></span></button>
@@ -104,15 +134,15 @@ article{border:none;box-shadow:0 10px 42px #1d54380c}
 <div id="case" hidden><p id="review"></p><label><input type="checkbox" id="consent"> <span data-t="consent"></span></label><button type="button" id="update" data-t="update"></button></div>
 </form></article>
 <article id="sky" hidden><small id="status"></small><h2 data-t="weather"></h2>
-<div id="weather" aria-live="polite"></div><div class="row"><button id="gps" data-t="gps"></button><input id="city"><button id="refresh" class="secondary" data-t="refresh"></button></div>
+<label><input type="checkbox" id="weatherNotify"> <span data-t="weatherNotify"></span></label><div id="weatherAlerts" aria-live="polite"></div><div id="weather" aria-live="polite"></div><div class="row"><button id="gps" data-t="gps"></button><input id="city"><button id="refresh" class="secondary" data-t="refresh"></button></div>
 <a href="https://open-meteo.com/" rel="noreferrer" target="_blank">Open-Meteo ↗</a>
 </article><article id="past" hidden><h2 data-t="history"></h2><input type="search" id="search"><div id="matches"></div><div id="historyKinds" role="tablist"><button id="historyDisease" type="button" data-t="historyDisease" aria-pressed="true"></button><button id="historyHealth" type="button" data-t="historyHealth" aria-pressed="false"></button></div><div id="history"></div><div class="row"><button id="newer">←</button><button id="older">→</button></div></article>
 <article id="weekly" hidden><h2 data-t="weeklyTitle"></h2><label><span data-t="weeklyCrop"></span><select id="weeklyCrop"></select></label><button id="weeklyOpen" class="secondary" type="button" data-t="weeklyStart" disabled></button><form id="weeklyForm" class="weekly-panel" hidden><label><span data-t="weekStart"></span><input id="weekStart" type="date" required></label><p data-t="weeklyCaptureHint"></p><div id="weeklyCamera" class="weekly-camera" hidden><video id="weeklyVideo" playsinline muted></video><div class="weekly-viewfinder" aria-hidden="true"></div></div><p id="weeklyCaptureStatus" role="status"></p><button id="weeklyCaptureStart" type="button" data-t="weeklyCaptureStart"></button><label><span data-t="weeklyUploadFallback"></span><input id="weeklyFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="weeklyPhotoFields"></div><p id="weeklyError" class="weekly-error" role="alert"></p><button id="weeklyRetake" type="button" class="secondary" data-t="weeklyRetake" hidden></button><button id="weeklySubmit" type="submit" data-t="weeklySubmit" disabled></button><button id="weeklyClose" class="secondary" type="button" data-t="weeklyCancel"></button></form><div id="weeklyHistory"></div></article>
 <article id="chart" hidden><h2 data-t="chart"></h2><div id="chartCapture"></div><p data-t="calibrate"></p><p id="leafGuide"></p>
-<input id="chartStage"><canvas hidden id="samples"></canvas><p id="sampleStep"></p><button id="clearSamples" class="secondary" data-t="reset"></button><div id="shades"></div><p id="estimate" role="status"></p><p data-t="nutrition"></p><a href="https://www.ricetoday.irri.org/fertile-progress/" rel="noreferrer" target="_blank">IRRI ↗</a></article>
-<article id="help" hidden><h2 data-t="help"></h2><p data-t="tip"></p><p data-t="privacy"></p><p data-t="verify"></p><p data-t="soil"></p>
+<input id="chartStage"><p data-t="chartAlign"></p><canvas hidden id="samples"></canvas><button type="button" id="chartAuto" data-t="chartAuto"></button><p id="sampleStep"></p><button id="clearSamples" class="secondary" data-t="reset"></button><div id="shades"></div><p id="estimate" role="status"></p><p data-t="nutrition"></p><a href="https://www.ricetoday.irri.org/fertile-progress/" rel="noreferrer" target="_blank">IRRI ↗</a></article>
+<article id="help" hidden><h2 data-t="help"></h2><button id="speakPage" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg><span data-t="readAloud"></span></button><p data-t="tip"></p><p data-t="privacy"></p><p data-t="verify"></p><p data-t="soil"></p>
 </article></section>
 <div id="dock"><button id="home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg><span data-t="home"></span></button><button id="pastNav"><svg viewBox="0 0 24 24"><path d="M4 9A9 9 0 1 1 4 16M4 4V9H9M12 7V12L16 14"/></svg><span data-t="shortHistory"></span></button><button id="weeklyNav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span data-t="weeklyNav"></span></button><button id="skyNav"><svg viewBox="0 0 24 24"><path d="M2 17a5 5 0 0 1 6-5 6 6 0 0 1 11 1 4 4 0 0 1 0 8H6a4 4 0 0 1-4-4M4 9a4 4 0 1 1 7-3M2 3l1 1M8 1v1"/></svg><span data-t="shortWeather"></span></button>
 <button id="chartNav"><svg viewBox="0 0 24 24"><path d="M5 19Q0 5 21 3Q21 24 5 19L16 9M5 19l-3 3"/></svg><span data-t="leafNav"></span></button><button id="helpNav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1"/></svg><span data-t="help"></span></button></div>
 <footer hidden><span id="risk"></span> · <a href="/docs" target="_blank" rel="noopener">API ↗</a></footer></main>
-<script src="/ui/languages.js"></script><script src="/ui/field.js"></script><script src="/ui/dashboard.js"></script></html>
+<script src="/ui/languages.js"></script><script src="/ui/field.js"></script><script src="/ui/dashboard.js"></script><script src="/ui/assistant.js"></script></html>

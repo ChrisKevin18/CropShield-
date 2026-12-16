@@ -1,0 +1,936 @@
+{
+  "crop": "rice",
+  "name": "baseline",
+  "backbone": "ResNet50",
+  "stage": "fine",
+  "sha256": "83a6f71171bcd4f04d284927230fb9d06e2982aa14adaf2c74cd50658cc27986",
+  "bytes": 210746578,
+  "median_ms": 140.7459000001836,
+  "labels": [
+    "rice::bacterial leaf blight",
+    "rice::brown spot",
+    "rice::healthy",
+    "rice::leaf scald",
+    "rice::rice blast",
+    "rice::rice leaffolder",
+    "rice::rice skipper",
+    "rice::rice tungro",
+    "rice::sheath blight",
+    "rice::white stem borer",
+    "rice::yellow stem borer"
+  ],
+  "classification": {
+    "rice::bacterial leaf blight": {
+      "precision": 0.5,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.631578947368421,
+      "support": 7.0
+    },
+    "rice::brown spot": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.75,
+      "support": 7.0
+    },
+    "rice::healthy": {
+      "precision": 0.6565656565656566,
+      "recall": 0.8024691358024691,
+      "f1-score": 0.7222222222222222,
+      "support": 81.0
+    },
+    "rice::leaf scald": {
+      "precision": 0.6744186046511628,
+      "recall": 0.5686274509803921,
+      "f1-score": 0.6170212765957447,
+      "support": 51.0
+    },
+    "rice::rice blast": {
+      "precision": 0.625,
+      "recall": 0.5421686746987951,
+      "f1-score": 0.5806451612903226,
+      "support": 83.0
+    },
+    "rice::rice leaffolder": {
+      "precision": 0.7307692307692307,
+      "recall": 0.48717948717948717,
+      "f1-score": 0.5846153846153846,
+      "support": 39.0
+    },
+    "rice::rice skipper": {
+      "precision": 0.7777777777777778,
+      "recall": 1.0,
+      "f1-score": 0.875,
+      "support": 7.0
+    },
+    "rice::rice tungro": {
+      "precision": 0.48484848484848486,
+      "recall": 0.5925925925925926,
+      "f1-score": 0.5333333333333333,
+      "support": 27.0
+    },
+    "rice::sheath blight": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
+      "support": 7.0
+    },
+    "rice::white stem borer": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
+      "support": 7.0
+    },
+    "rice::yellow stem borer": {
+      "precision": 0.75,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8,
+      "support": 7.0
+    },
+    "accuracy": 0.653250773993808,
+    "macro avg": {
+      "precision": 0.7150951292071799,
+      "recall": 0.7526137842698201,
+      "f1-score": 0.7218700155981159,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.662242065699838,
+      "recall": 0.653250773993808,
+      "f1-score": 0.6491664490654353,
+      "support": 323.0
+    }
+  },
+  "confusion": [
+    [
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      65,
+      0,
+      9,
+      1,
+      0,
+      2,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      2,
+      29,
+      8,
+      4,
+      0,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      23,
+      8,
+      45,
+      2,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      4,
+      5,
+      5,
+      19,
+      1,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      1,
+      5,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      6
+    ]
+  ],
+  "temperature": 1.0635824763180666,
+  "score_floor": 0.7185584705876806,
+  "healthy_floor": 0.8224236661133121,
+  "unknown_rate": 0.5820433436532508,
+  "returned": 135,
+  "correct_returned": 113,
+  "false_healthy": {
+    "total": 34,
+    "returned": 2
+  },
+  "false_disease": {
+    "total": 16,
+    "returned": 3
+  },
+  "errors": [
+    {
+      "file": "Rice/Disease/01_Bacterial_leaf_blight/01_Bacterial_leaf_blight_186.jpg",
+      "truth": "rice::bacterial leaf blight",
+      "top": "rice::brown spot",
+      "accepted": true
+    },
+    {
+      "file": "Rice/Disease/02_Brown_spot/02_Brown_spot_003.jpg",
+      "truth": "rice::brown spot",
+      "top": "rice::bacterial leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_189.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_263.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_271.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice leaffolder",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_342.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_379.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_403.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_419.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_454.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_464.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_566.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_569.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Healthy/HL_61.jpg",
+      "truth": "rice::healthy",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Healthy/1bad2c5e-41d8-490c-843f-b66ba22f6faf.Jpg",
+      "truth": "rice::healthy",
+      "top": "rice::brown spot",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Healthy/1febdccf-a713-4b7e-925c-7fbbc0fa1855.Jpg",
+      "truth": "rice::healthy",
+      "top": "rice::bacterial leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Rice/Healthy/2a4c7c35-22ef-4da6-b16b-27d535e6d4a2.Jpg",
+      "truth": "rice::healthy",
+      "top": "rice::bacterial leaf blight",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Healthy/2c90dcf4-4ac4-4eac-b0a2-01f20f02847c.Jpg",
+      "truth": "rice::healthy",
+      "top": "rice::yellow stem borer",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_103.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_107.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_124.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice leaffolder",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_154.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_16.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_205.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_212.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_221.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_243.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice leaffolder",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_287.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice leaffolder",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_309.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_355.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_363.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_38.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_4.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_48.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_53.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_83.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_87.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_9.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_94.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice tungro",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Leaf Scald/LS_99.jpg",
+      "truth": "rice::leaf scald",
+      "top": "rice::rice leaffolder",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_107.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_113.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::rice leaffolder",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_166.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_181.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::rice tungro",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_188.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_193.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_204.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_212.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_230.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_254.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_258.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_262.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_269.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_274.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_302.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_309.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_333.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_348.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_375.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_42.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_425.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_445.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::rice leaffolder",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_459.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_463.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_466.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_504.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_51.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_536.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_549.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_553.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_559.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_563.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_572.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::rice tungro",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_601.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::rice tungro",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_631.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_670.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_689.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Blast/RB_93.jpg",
+      "truth": "rice::rice blast",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_121.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_141.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_143.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_148.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_15.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_157.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice tungro",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_177.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_181.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_187.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_195.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_235.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice tungro",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_24.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_33.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::leaf scald",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_46.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_87.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Insect-pests/05_Leaf_folder/09_Leaf_folder_insect_043.jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::rice skipper",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Insect-pests/05_Leaf_folder/3e881ad3-bad9-4916-a91a-26a0de011c38.Jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Insect-pests/05_Leaf_folder/4a1073fa-2f94-46f1-bfd4-7a5a39b5b5fe.Jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::brown spot",
+      "accepted": true
+    },
+    {
+      "file": "Rice/Insect-pests/05_Leaf_folder/4b555315-0371-4793-b4a1-a7ccacbbfc91.Jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::bacterial leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Rice/Insect-pests/05_Leaf_folder/4b9aa630-f0e2-41b7-aa50-78d1f6da1805.Jpg",
+      "truth": "rice::rice leaffolder",
+      "top": "rice::bacterial leaf blight",
+      "accepted": true
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_102.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_111.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_143.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_147.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_180.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_216.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_221.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::rice blast",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_50.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::leaf scald",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_82.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_89.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::healthy",
+      "accepted": false
+    },
+    {
+      "file": "Rice Dataset/Original Dataset/Rice Tungro/RT_94.jpg",
+      "truth": "rice::rice tungro",
+      "top": "rice::rice blast",
+      "accepted": true
+    },
+    {
+      "file": "Rice/Disease/04_leaf_sheath_blight/14eb58f1-a6e0-48f5-9ad9-7fff8d3c4721.Jpg",
+      "truth": "rice::sheath blight",
+      "top": "rice::bacterial leaf blight",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Insect-pests/07_White_stem_borer/4c0e933a-f531-4b10-ba77-938f9d849533.Jpg",
+      "truth": "rice::white stem borer",
+      "top": "rice::yellow stem borer",
+      "accepted": false
+    },
+    {
+      "file": "Rice/Insect-pests/08_Yellow_stem_borer/15_Yellow_stem_borer_156.jpg",
+      "truth": "rice::yellow stem borer",
+      "top": "rice::rice skipper",
+      "accepted": true
+    }
+  ]
+}

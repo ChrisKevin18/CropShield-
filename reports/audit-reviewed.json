@@ -1,0 +1,4556 @@
+[
+  {
+    "truth": "maize::aphid",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 189.jpg",
+    "index": 0,
+    "crop": "maize",
+    "primary": "maize::aphid",
+    "returned": "maize::aphid",
+    "before": "maize::aphid"
+  },
+  {
+    "truth": "maize::aphid",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 195.jpg",
+    "index": 1,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "maize::aphid",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 204.jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "maize::aphid",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 218.jpg",
+    "index": 2,
+    "crop": "maize",
+    "reason": "maize out_of_distribution"
+  },
+  {
+    "truth": "maize::aphid",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 222.jpg",
+    "index": 3,
+    "crop": "maize",
+    "primary": "maize::aphid",
+    "returned": "maize::aphid",
+    "before": "maize::aphid"
+  },
+  {
+    "truth": "maize::aphid",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 233.jpg",
+    "index": 4,
+    "crop": "maize",
+    "primary": "maize::aphid",
+    "returned": "maize::aphid",
+    "before": "maize::aphid"
+  },
+  {
+    "truth": "maize::aphid",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/01_aphid/Maize_Aphid 234.jpg",
+    "index": 5,
+    "crop": "maize",
+    "primary": "maize::aphid",
+    "returned": "maize::aphid",
+    "before": "maize::aphid"
+  },
+  {
+    "truth": "maize::curvularia leaf spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/2f950441-39c5-4b5b-8e43-eec8f25e45c2.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "maize::curvularia leaf spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/3a7c312c-e522-48e7-9cea-1489fe708e99.Jpg",
+    "index": 6,
+    "crop": "maize",
+    "primary": "maize::curvularia leaf spot",
+    "returned": "maize::curvularia leaf spot",
+    "before": "maize::curvularia leaf spot"
+  },
+  {
+    "truth": "maize::curvularia leaf spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/3a86b6f4-1f91-4149-9f47-cd38c827fb38.Jpg",
+    "index": 7,
+    "crop": "maize",
+    "reason": "maize out_of_distribution"
+  },
+  {
+    "truth": "maize::curvularia leaf spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/3d0d70a3-1d94-48f2-933d-056d2dc47601.Jpg",
+    "index": 8,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "maize::curvularia leaf spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/3f552511-89f8-4a99-9039-b8255cfb2db1.Jpg",
+    "index": 9,
+    "crop": "maize",
+    "primary": "maize::curvularia leaf spot",
+    "returned": "maize::curvularia leaf spot",
+    "before": "maize::curvularia leaf spot"
+  },
+  {
+    "truth": "maize::curvularia leaf spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/3fa07a88-a0b4-4582-8125-41a07bf7a550.Jpg",
+    "index": 10,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::curvularia leaf spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/03_curvularia_leaf_spot/4a7a904e-6241-4103-b9b4-d7f395cc6001.Jpg",
+    "index": 11,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::fall armyworm",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom399.jpg",
+    "reason": "upload"
+  },
+  {
+    "truth": "maize::fall armyworm",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom403.jpg",
+    "reason": "upload"
+  },
+  {
+    "truth": "maize::fall armyworm",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom405.jpg",
+    "reason": "upload"
+  },
+  {
+    "truth": "maize::fall armyworm",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom412.jpg",
+    "reason": "upload"
+  },
+  {
+    "truth": "maize::fall armyworm",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom417.jpg",
+    "reason": "upload"
+  },
+  {
+    "truth": "maize::fall armyworm",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom423.jpg",
+    "reason": "upload"
+  },
+  {
+    "truth": "maize::fall armyworm",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom428.jpg",
+    "reason": "upload"
+  },
+  {
+    "truth": "maize::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Healthy/4c017677-640e-4b10-83a7-6d67f41487a4.Jpg",
+    "index": 12,
+    "crop": "maize",
+    "reason": "maize out_of_distribution"
+  },
+  {
+    "truth": "maize::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Healthy/4ddefd93-4a79-4883-b274-66fd8268de27.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "maize::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Healthy/4f1a3dc1-fc77-40e2-828e-ee81fb62c6f1.Jpg",
+    "index": 13,
+    "crop": "maize",
+    "primary": "maize::healthy",
+    "returned": "maize::healthy",
+    "before": "maize::healthy"
+  },
+  {
+    "truth": "maize::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Healthy/4f4ed573-1860-4221-b5b1-049d6617edfb.Jpg",
+    "index": 14,
+    "crop": "maize",
+    "primary": "maize::healthy",
+    "returned": "maize::healthy",
+    "before": "maize::healthy"
+  },
+  {
+    "truth": "maize::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Healthy/4ff5b207-7eaa-42be-b67e-3823cb25c929.Jpg",
+    "index": 15,
+    "crop": "maize",
+    "primary": "maize::healthy",
+    "returned": "maize::healthy",
+    "before": "maize::healthy"
+  },
+  {
+    "truth": "maize::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Healthy/5a5c6f0f-1ea8-4c6e-abce-6f263a0a0029.Jpg",
+    "index": 16,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence"
+  },
+  {
+    "truth": "maize::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Healthy/5bdf8f4c-4b77-4473-869c-39ad249301d0.Jpg",
+    "index": 17,
+    "crop": "maize",
+    "primary": "maize::healthy",
+    "returned": "maize::healthy",
+    "before": "maize::healthy"
+  },
+  {
+    "truth": "maize::maydis leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/01_maydis_leaf_blight/01f33c15-b2ae-41fb-99a4-568e8e9ba3be.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "maize::maydis leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/01_maydis_leaf_blight/0f1c015b-2bcd-4d5a-af98-df90dcf7b950.Jpg",
+    "index": 18,
+    "crop": "maize",
+    "primary": "maize::turcicum leaf blight",
+    "returned": "maize::turcicum leaf blight",
+    "before": "maize::turcicum leaf blight"
+  },
+  {
+    "truth": "maize::maydis leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/01_maydis_leaf_blight/0f7cbf24-3187-45ec-8910-41aad6ff1140.Jpg",
+    "index": 19,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::maydis leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/01_maydis_leaf_blight/0fe36260-d56b-413c-b2e6-540ce458bf80.Jpg",
+    "index": 20,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "maize::maydis leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/01_maydis_leaf_blight/1a6d4676-3daf-4aaa-96e4-f0b79aa1b1c9.Jpg",
+    "index": 21,
+    "crop": "maize",
+    "reason": "maize out_of_distribution"
+  },
+  {
+    "truth": "maize::maydis leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/01_maydis_leaf_blight/1a805b37-0e30-4447-97c8-c581dd245bf2.Jpg",
+    "index": 22,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::maydis leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/01_maydis_leaf_blight/1b8ae1b6-0333-4846-9f8a-40c8c4067ddc.Jpg",
+    "index": 23,
+    "crop": "maize",
+    "primary": "maize::fall armyworm",
+    "returned": "maize::fall armyworm",
+    "before": "maize::fall armyworm"
+  },
+  {
+    "truth": "maize::sorghum downy mildew",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/04_sorghum_downy_mildew/10a06032-133d-435d-bd92-eae2bb640605.Jpg",
+    "index": 24,
+    "crop": "maize",
+    "primary": "maize::sorghum downy mildew",
+    "returned": "maize::sorghum downy mildew",
+    "before": "maize::sorghum downy mildew"
+  },
+  {
+    "truth": "maize::sorghum downy mildew",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/04_sorghum_downy_mildew/14b43d22-d36b-4c97-bd62-3d14b87cac15.Jpg",
+    "index": 25,
+    "crop": "maize",
+    "reason": "maize out_of_distribution"
+  },
+  {
+    "truth": "maize::sorghum downy mildew",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/04_sorghum_downy_mildew/17e95479-d689-431a-968c-dcc3ccc1bf6f.Jpg",
+    "index": 26,
+    "crop": "maize",
+    "primary": "maize::sorghum downy mildew",
+    "returned": "maize::sorghum downy mildew",
+    "before": "maize::sorghum downy mildew"
+  },
+  {
+    "truth": "maize::sorghum downy mildew",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/04_sorghum_downy_mildew/31ff6da4-9aa3-42b5-962d-4efbdbfcd154.Jpg",
+    "index": 27,
+    "crop": "maize",
+    "reason": "maize out_of_distribution"
+  },
+  {
+    "truth": "maize::sorghum downy mildew",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/04_sorghum_downy_mildew/41c60b72-230d-4be6-98ae-6c11b08a4fc8.Jpg",
+    "index": 28,
+    "crop": "maize",
+    "primary": "maize::sorghum downy mildew",
+    "returned": "maize::sorghum downy mildew",
+    "before": "maize::sorghum downy mildew"
+  },
+  {
+    "truth": "maize::sorghum downy mildew",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/04_sorghum_downy_mildew/9f56dcb4-9120-482c-ab35-3df43be50c61.Jpg",
+    "index": 29,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::sorghum downy mildew",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/04_sorghum_downy_mildew/9fe17f36-5c17-45fe-9f49-62809d4e5fdc.Jpg",
+    "index": 30,
+    "crop": "maize",
+    "primary": "maize::sorghum downy mildew",
+    "returned": "maize::sorghum downy mildew",
+    "before": "maize::sorghum downy mildew"
+  },
+  {
+    "truth": "maize::turcicum leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/02_turcicum_leaf_blight/2dc081f7-3ebd-4f63-9fcb-1e50d103bda9.Jpg",
+    "index": 31,
+    "crop": "maize",
+    "primary": "maize::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "maize::healthy"
+  },
+  {
+    "truth": "maize::turcicum leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/02_turcicum_leaf_blight/2e57aa47-d732-43b2-9854-d1d4503d7646.Jpg",
+    "index": 32,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::turcicum leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/02_turcicum_leaf_blight/2ff7480e-f89b-4d54-a03b-b8e7a4ccb91a.Jpg",
+    "index": 33,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::turcicum leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/02_turcicum_leaf_blight/2fff4e2a-3032-4cde-b6b5-b57343d6db85.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "maize::turcicum leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/02_turcicum_leaf_blight/3a075e65-f059-4b1a-b6d0-028da564e26e.Jpg",
+    "index": 34,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence"
+  },
+  {
+    "truth": "maize::turcicum leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/02_turcicum_leaf_blight/3a414ce9-19c9-4013-b069-636ee6b0d3e5.Jpg",
+    "index": 35,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "maize::turcicum leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Maize/Disease/02_turcicum_leaf_blight/3b5ab3c1-6bd8-4cda-b260-4d6a9d492c1c.Jpg",
+    "index": 36,
+    "crop": "maize",
+    "reason": "maize insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::bacterial leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/01_Bacterial_leaf_blight/01_Bacterial_leaf_blight_070.jpg",
+    "index": 37,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::bacterial leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/01_Bacterial_leaf_blight/01_Bacterial_leaf_blight_186.jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::bacterial leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/01_Bacterial_leaf_blight/08ae6321-1c72-4429-a841-c738c5609a77.Jpg",
+    "index": 38,
+    "crop": "rice",
+    "primary": "rice::bacterial leaf blight",
+    "returned": "rice::bacterial leaf blight",
+    "before": "rice::bacterial leaf blight"
+  },
+  {
+    "truth": "rice::bacterial leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/01_Bacterial_leaf_blight/7ecb0779-46d5-40b5-bf17-7cca893bb9d2.Jpg",
+    "index": 39,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::bacterial leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/01_Bacterial_leaf_blight/8d232687-318a-4d91-840e-163cdcfc706e.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::bacterial leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/01_Bacterial_leaf_blight/8e92b995-6e66-4934-9eb2-5252a7b239d3.Jpg",
+    "index": 40,
+    "crop": "rice",
+    "primary": "rice::bacterial leaf blight",
+    "returned": "rice::bacterial leaf blight",
+    "before": "rice::bacterial leaf blight"
+  },
+  {
+    "truth": "rice::bacterial leaf blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/01_Bacterial_leaf_blight/8f7af6a9-7488-4e99-8230-c139217b6f43.Jpg",
+    "index": 41,
+    "crop": "rice",
+    "primary": "rice::bacterial leaf blight",
+    "returned": "rice::bacterial leaf blight",
+    "before": "rice::bacterial leaf blight"
+  },
+  {
+    "truth": "rice::brown spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/02_Brown_spot/02_Brown_spot_003.jpg",
+    "index": 42,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::brown spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/02_Brown_spot/02_Brown_spot_032.jpg",
+    "index": 43,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::brown spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/02_Brown_spot/02_Brown_spot_054.jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::brown spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/02_Brown_spot/02_Brown_spot_089.jpg",
+    "index": 44,
+    "crop": "rice",
+    "primary": "rice::brown spot",
+    "returned": "rice::brown spot",
+    "before": "rice::brown spot"
+  },
+  {
+    "truth": "rice::brown spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/02_Brown_spot/3b426548-2b0f-4b6f-801d-d5500d942b43.Jpg",
+    "index": 45,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::brown spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/02_Brown_spot/3dce2e0d-a24c-4155-9cfc-cc33add3c41a.Jpg",
+    "index": 46,
+    "crop": "rice",
+    "primary": "rice::brown spot",
+    "returned": "rice::brown spot",
+    "before": "rice::brown spot"
+  },
+  {
+    "truth": "rice::brown spot",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/02_Brown_spot/3e1d5f5a-9830-4ae9-b4fe-c7f2b4830921.Jpg",
+    "index": 47,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_129.jpg",
+    "index": 48,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_132.jpg",
+    "index": 49,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_159.jpg",
+    "index": 50,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_16.jpg",
+    "index": 51,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_169.jpg",
+    "index": 52,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_172.jpg",
+    "index": 53,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_173.jpg",
+    "index": 54,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_18.jpg",
+    "index": 55,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_186.jpg",
+    "index": 56,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_189.jpg",
+    "index": 57,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_190.jpg",
+    "index": 58,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_192.jpg",
+    "index": 59,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_196.jpg",
+    "thin": true,
+    "index": 60,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_222.jpg",
+    "index": 61,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_23.jpg",
+    "index": 62,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_234.jpg",
+    "index": 63,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_238.jpg",
+    "thin": true,
+    "index": 64,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_251.jpg",
+    "index": 65,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_253.jpg",
+    "index": 66,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_263.jpg",
+    "index": 67,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_268.jpg",
+    "index": 68,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_271.jpg",
+    "index": 69,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_276.jpg",
+    "index": 70,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_278.jpg",
+    "index": 71,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_287.jpg",
+    "index": 72,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_29.jpg",
+    "index": 73,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_301.jpg",
+    "index": 74,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_318.jpg",
+    "index": 75,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_339.jpg",
+    "index": 76,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_341.jpg",
+    "index": 77,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_342.jpg",
+    "thin": true,
+    "index": 78,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_344.jpg",
+    "index": 79,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_355.jpg",
+    "index": 80,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_357.jpg",
+    "index": 81,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_379.jpg",
+    "index": 82,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_401.jpg",
+    "thin": true,
+    "index": 83,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_403.jpg",
+    "index": 84,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_412.jpg",
+    "index": 85,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_414.jpg",
+    "index": 86,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_419.jpg",
+    "index": 87,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_427.jpg",
+    "index": 88,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_434.jpg",
+    "index": 89,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_435.jpg",
+    "index": 90,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_437.jpg",
+    "index": 91,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_44.jpg",
+    "index": 92,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_447.jpg",
+    "index": 93,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_454.jpg",
+    "index": 94,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_464.jpg",
+    "index": 95,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_467.jpg",
+    "thin": true,
+    "index": 96,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_474.jpg",
+    "index": 97,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_475.jpg",
+    "index": 98,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_476.jpg",
+    "index": 99,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_480.jpg",
+    "index": 100,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_487.jpg",
+    "index": 101,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_499.jpg",
+    "index": 102,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_502.jpg",
+    "index": 103,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_503.jpg",
+    "index": 104,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_507.jpg",
+    "index": 105,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_512.jpg",
+    "index": 106,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_516.jpg",
+    "index": 107,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_543.jpg",
+    "index": 108,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_554.jpg",
+    "index": 109,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_559.jpg",
+    "index": 110,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_560.jpg",
+    "index": 111,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_565.jpg",
+    "index": 112,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_566.jpg",
+    "index": 113,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_569.jpg",
+    "thin": true,
+    "index": 114,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_575.jpg",
+    "index": 115,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_591.jpg",
+    "index": 116,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_598.jpg",
+    "index": 117,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_61.jpg",
+    "index": 118,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_63.jpg",
+    "index": 119,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_8.jpg",
+    "index": 120,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_93.jpg",
+    "index": 121,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Healthy/HL_99.jpg",
+    "index": 122,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Healthy/0f509ff2-f7c1-45ed-8d5c-3c292b303c7d.Jpg",
+    "index": 123,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Healthy/1bad2c5e-41d8-490c-843f-b66ba22f6faf.Jpg",
+    "index": 124,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Healthy/1e0bce36-7f71-4ccc-b0dd-ee961680d1c5.Jpg",
+    "index": 125,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Healthy/1febdccf-a713-4b7e-925c-7fbbc0fa1855.Jpg",
+    "index": 126,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Healthy/2a4c7c35-22ef-4da6-b16b-27d535e6d4a2.Jpg",
+    "index": 127,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::healthy",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Healthy/2c90dcf4-4ac4-4eac-b0a2-01f20f02847c.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_103.jpg",
+    "thin": true,
+    "index": 128,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_107.jpg",
+    "index": 129,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_124.jpg",
+    "thin": true,
+    "index": 130,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_147.jpg",
+    "thin": true,
+    "index": 131,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_149.jpg",
+    "index": 132,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_150.jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_151.jpg",
+    "index": 133,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_152.jpg",
+    "thin": true,
+    "index": 134,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_154.jpg",
+    "index": 135,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_16.jpg",
+    "index": 136,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_177.jpg",
+    "thin": true,
+    "index": 137,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_178.jpg",
+    "thin": true,
+    "index": 138,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_185.jpg",
+    "thin": true,
+    "index": 139,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_194.jpg",
+    "thin": true,
+    "index": 140,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_199.jpg",
+    "index": 141,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald",
+    "before": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_205.jpg",
+    "thin": true,
+    "index": 142,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "reason": "leaf_presence_uncertain"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_211.jpg",
+    "index": 143,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald",
+    "before": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_212.jpg",
+    "index": 144,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_221.jpg",
+    "thin": true,
+    "index": 145,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "reason": "leaf_presence_uncertain"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_223.jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_238.jpg",
+    "index": 146,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald",
+    "before": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_240.jpg",
+    "index": 147,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_243.jpg",
+    "index": 148,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_253.jpg",
+    "index": 149,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_254.jpg",
+    "thin": true,
+    "index": 150,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_287.jpg",
+    "thin": true,
+    "index": 151,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_292.jpg",
+    "thin": true,
+    "index": 152,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_305.jpg",
+    "index": 153,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald",
+    "before": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_308.jpg",
+    "thin": true,
+    "index": 154,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_309.jpg",
+    "index": 155,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_355.jpg",
+    "index": 156,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_358.jpg",
+    "thin": true,
+    "index": 157,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_360.jpg",
+    "index": 158,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_363.jpg",
+    "thin": true,
+    "index": 159,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_371.jpg",
+    "thin": true,
+    "index": 160,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_38.jpg",
+    "index": 161,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_39.jpg",
+    "thin": true,
+    "index": 162,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_4.jpg",
+    "index": 163,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_418.jpg",
+    "thin": true,
+    "index": 164,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_42.jpg",
+    "index": 165,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_48.jpg",
+    "thin": true,
+    "index": 166,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_53.jpg",
+    "index": 167,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_54.jpg",
+    "thin": true,
+    "index": 168,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_65.jpg",
+    "index": 169,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_73.jpg",
+    "index": 170,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald",
+    "before": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_81.jpg",
+    "index": 171,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_83.jpg",
+    "index": 172,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_87.jpg",
+    "thin": true,
+    "index": 173,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_9.jpg",
+    "index": 174,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_94.jpg",
+    "thin": true,
+    "index": 175,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::leaf scald",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Leaf Scald/LS_99.jpg",
+    "index": 176,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_107.jpg",
+    "thin": true,
+    "index": 177,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_113.jpg",
+    "index": 178,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_122.jpg",
+    "index": 179,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_145.jpg",
+    "index": 180,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_150.jpg",
+    "index": 181,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_160.jpg",
+    "index": 182,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_166.jpg",
+    "index": 183,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_169.jpg",
+    "index": 184,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_181.jpg",
+    "thin": true,
+    "index": 185,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_188.jpg",
+    "index": 186,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_193.jpg",
+    "index": 187,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_204.jpg",
+    "index": 188,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_212.jpg",
+    "index": 189,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_22.jpg",
+    "index": 190,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_230.jpg",
+    "thin": true,
+    "index": 191,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_240.jpg",
+    "index": 192,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_243.jpg",
+    "index": 193,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_253.jpg",
+    "index": 194,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_254.jpg",
+    "index": 195,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_256.jpg",
+    "index": 196,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_258.jpg",
+    "thin": true,
+    "index": 197,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "returned": "rice::leaf scald"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_262.jpg",
+    "index": 198,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_269.jpg",
+    "index": 199,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_274.jpg",
+    "index": 200,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_297.jpg",
+    "index": 201,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_298.jpg",
+    "thin": true,
+    "index": 202,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_302.jpg",
+    "index": 203,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_304.jpg",
+    "index": 204,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_308.jpg",
+    "index": 205,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_309.jpg",
+    "index": 206,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_314.jpg",
+    "index": 207,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_323.jpg",
+    "index": 208,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_333.jpg",
+    "thin": true,
+    "index": 209,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_338.jpg",
+    "index": 210,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_348.jpg",
+    "index": 211,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_354.jpg",
+    "index": 212,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_375.jpg",
+    "index": 213,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_378.jpg",
+    "index": 214,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_383.jpg",
+    "index": 215,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_4.jpg",
+    "index": 216,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_407.jpg",
+    "index": 217,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_42.jpg",
+    "index": 218,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_422.jpg",
+    "index": 219,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_425.jpg",
+    "thin": true,
+    "index": 220,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_445.jpg",
+    "thin": true,
+    "index": 221,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_459.jpg",
+    "index": 222,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_463.jpg",
+    "thin": true,
+    "index": 223,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_466.jpg",
+    "thin": true,
+    "index": 224,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_47.jpg",
+    "thin": true,
+    "index": 225,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_48.jpg",
+    "thin": true,
+    "index": 226,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_488.jpg",
+    "index": 227,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_497.jpg",
+    "index": 228,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_504.jpg",
+    "index": 229,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_51.jpg",
+    "thin": true,
+    "index": 230,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_511.jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_518.jpg",
+    "index": 231,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_528.jpg",
+    "index": 232,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_531.jpg",
+    "index": 233,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_536.jpg",
+    "index": 234,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_539.jpg",
+    "thin": true,
+    "index": 235,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_546.jpg",
+    "index": 236,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_549.jpg",
+    "index": 237,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_551.jpg",
+    "index": 238,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_553.jpg",
+    "index": 239,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_555.jpg",
+    "index": 240,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_559.jpg",
+    "index": 241,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_563.jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_572.jpg",
+    "thin": true,
+    "index": 242,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_589.jpg",
+    "index": 243,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_59.jpg",
+    "index": 244,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_591.jpg",
+    "index": 245,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_601.jpg",
+    "index": 246,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_618.jpg",
+    "index": 247,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_621.jpg",
+    "index": 248,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_631.jpg",
+    "index": 249,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_656.jpg",
+    "index": 250,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_661.jpg",
+    "index": 251,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_670.jpg",
+    "index": 252,
+    "crop": "rice",
+    "primary": "rice::healthy",
+    "returned": "rice::healthy",
+    "before": "rice::healthy"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_672.jpg",
+    "index": 253,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_683.jpg",
+    "index": 254,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_689.jpg",
+    "index": 255,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_86.jpg",
+    "index": 256,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::rice blast",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Blast/RB_93.jpg",
+    "index": 257,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_116.jpg",
+    "index": 258,
+    "crop": "rice",
+    "primary": "rice::rice leaffolder",
+    "returned": "rice::rice leaffolder",
+    "before": "rice::rice leaffolder"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_121.jpg",
+    "thin": true,
+    "index": 259,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_125.jpg",
+    "thin": true,
+    "index": 260,
+    "crop": "rice",
+    "primary": "rice::rice leaffolder",
+    "returned": "rice::rice leaffolder"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_129.jpg",
+    "thin": true,
+    "index": 261,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_141.jpg",
+    "thin": true,
+    "index": 262,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_143.jpg",
+    "index": 263,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_144.jpg",
+    "index": 264,
+    "crop": "rice",
+    "primary": "rice::rice leaffolder",
+    "returned": "rice::rice leaffolder",
+    "before": "rice::rice leaffolder"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_148.jpg",
+    "thin": true,
+    "index": 265,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_15.jpg",
+    "index": 266,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_157.jpg",
+    "thin": true,
+    "index": 267,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "reason": "leaf_presence_uncertain"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_16.jpg",
+    "index": 268,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_166.jpg",
+    "index": 269,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_177.jpg",
+    "index": 270,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_179.jpg",
+    "thin": true,
+    "index": 271,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_181.jpg",
+    "index": 272,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_187.jpg",
+    "index": 273,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_188.jpg",
+    "index": 274,
+    "crop": "rice",
+    "primary": "rice::rice leaffolder",
+    "returned": "rice::rice leaffolder",
+    "before": "rice::rice leaffolder"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_19.jpg",
+    "index": 275,
+    "crop": "rice",
+    "primary": "rice::rice leaffolder",
+    "returned": "rice::rice leaffolder",
+    "before": "rice::rice leaffolder"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_195.jpg",
+    "index": 276,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_197.jpg",
+    "index": 277,
+    "crop": "rice",
+    "primary": "rice::rice leaffolder",
+    "returned": "rice::rice leaffolder",
+    "before": "rice::rice leaffolder"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_225.jpg",
+    "thin": true,
+    "index": 278,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_235.jpg",
+    "thin": true,
+    "index": 279,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "reason": "leaf_presence_uncertain"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_24.jpg",
+    "index": 280,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_33.jpg",
+    "thin": true,
+    "index": 281,
+    "crop": "rice",
+    "primary": "rice::leaf scald",
+    "reason": "leaf_presence_uncertain"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_46.jpg",
+    "index": 282,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_63.jpg",
+    "index": 283,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_66.jpg",
+    "index": 284,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_69.jpg",
+    "thin": true,
+    "index": 285,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_71.jpg",
+    "index": 286,
+    "crop": "rice",
+    "primary": "rice::rice leaffolder",
+    "returned": "rice::rice leaffolder",
+    "before": "rice::rice leaffolder"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Leaffolder/RLF_87.jpg",
+    "index": 287,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/09_Leaf_folder_insect_043.jpg",
+    "index": 288,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/09_Leaf_folder_insect_047.jpg",
+    "index": 289,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/09_Leaf_folder_insect_093.jpg",
+    "index": 290,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/3e555bf1-7c37-4f0a-9095-90ca1527fbf1.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/3e881ad3-bad9-4916-a91a-26a0de011c38.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/3ff9e00e-520f-460e-b92f-ab0e146415e9.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/4a1073fa-2f94-46f1-bfd4-7a5a39b5b5fe.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/4b555315-0371-4793-b4a1-a7ccacbbfc91.Jpg",
+    "index": 291,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::rice leaffolder",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/05_Leaf_folder/4b9aa630-f0e2-41b7-aa50-78d1f6da1805.Jpg",
+    "index": 292,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::rice skipper",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/06_Rice_skipper/13_Rice_skipper_larvae_058.jpg",
+    "index": 293,
+    "crop": "rice",
+    "primary": "rice::rice skipper",
+    "returned": "rice::rice skipper",
+    "before": "rice::rice skipper"
+  },
+  {
+    "truth": "rice::rice skipper",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/06_Rice_skipper/7d117565-c4af-442d-b85e-89d0670506df.Jpg",
+    "index": 294,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::rice skipper",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/06_Rice_skipper/7d821301-3a2f-4741-ba0b-58db8a28e672.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice skipper",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/06_Rice_skipper/7ddafd6c-2b96-4246-8107-06a3987f8dce.Jpg",
+    "index": 295,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::rice skipper",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/06_Rice_skipper/7e28c7bb-e1d2-4a37-a263-c0687ba8ba57.Jpg",
+    "index": 296,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice skipper",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/06_Rice_skipper/8b9ef1ec-1af2-4468-904d-90d0b3fac73c.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice skipper",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/06_Rice_skipper/8bafd7df-5a73-4bef-9761-0adab9f32210.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_102.jpg",
+    "index": 297,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_103.jpg",
+    "thin": true,
+    "index": 298,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_111.jpg",
+    "index": 299,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_112.jpg",
+    "thin": true,
+    "index": 300,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_113.jpg",
+    "thin": true,
+    "index": 301,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_143.jpg",
+    "index": 302,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_147.jpg",
+    "index": 303,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_156.jpg",
+    "index": 304,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_174.jpg",
+    "thin": true,
+    "index": 305,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_180.jpg",
+    "index": 306,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_187.jpg",
+    "thin": true,
+    "index": 307,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_189.jpg",
+    "index": 308,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_198.jpg",
+    "index": 309,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_206.jpg",
+    "thin": true,
+    "index": 310,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_207.jpg",
+    "thin": true,
+    "index": 311,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_211.jpg",
+    "thin": true,
+    "index": 312,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_216.jpg",
+    "index": 313,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_221.jpg",
+    "index": 314,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_232.jpg",
+    "thin": true,
+    "index": 315,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "returned": "rice::rice tungro"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_25.jpg",
+    "thin": true,
+    "index": 316,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_39.jpg",
+    "thin": true,
+    "index": 317,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_49.jpg",
+    "thin": true,
+    "index": 318,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_50.jpg",
+    "thin": true,
+    "index": 319,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_54.jpg",
+    "thin": true,
+    "index": 320,
+    "crop": "rice",
+    "primary": "rice::rice tungro",
+    "reason": "leaf_presence_uncertain"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_82.jpg",
+    "thin": true,
+    "index": 321,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence,small_class_margin"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_89.jpg",
+    "index": 322,
+    "crop": "rice",
+    "reason": "rice insufficient_confidence"
+  },
+  {
+    "truth": "rice::rice tungro",
+    "source": "Rice Dataset",
+    "path": "Rice Dataset/Original Dataset/Rice Tungro/RT_94.jpg",
+    "index": 323,
+    "crop": "rice",
+    "primary": "rice::rice blast",
+    "returned": "rice::rice blast",
+    "before": "rice::rice blast"
+  },
+  {
+    "truth": "rice::sheath blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/04_leaf_sheath_blight/05_leaf_sheath_blight_028.jpg",
+    "index": 324,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::sheath blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/04_leaf_sheath_blight/05_leaf_sheath_blight_090.jpg",
+    "index": 325,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::sheath blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/04_leaf_sheath_blight/12a84a87-18bf-4366-92e1-90dcc7bddaa5.Jpg",
+    "index": 326,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::sheath blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/04_leaf_sheath_blight/13fbce68-1027-45ea-b2da-6944ddd530e2.Jpg",
+    "index": 327,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::sheath blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/04_leaf_sheath_blight/14eb58f1-a6e0-48f5-9ad9-7fff8d3c4721.Jpg",
+    "index": 328,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::sheath blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/04_leaf_sheath_blight/24b79f33-73e1-4a22-86f3-2cc81ab9b521.Jpg",
+    "index": 329,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::sheath blight",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Disease/04_leaf_sheath_blight/9e9c1303-4c9d-44df-aec2-98f4c8c475c4.Jpg",
+    "index": 330,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::white stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/2ecddf51-b004-41f5-b133-f2aa6160431e.Jpg",
+    "index": 331,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::white stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/2fed3ecb-8215-455c-8dea-7156350ccb56.Jpg",
+    "index": 332,
+    "crop": "rice",
+    "primary": "rice::white stem borer",
+    "returned": "rice::white stem borer",
+    "before": "rice::white stem borer"
+  },
+  {
+    "truth": "rice::white stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/3e6f6358-e8da-45ab-9aeb-676e3da9c09c.Jpg",
+    "index": 333,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "rice::white stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/4c0e933a-f531-4b10-ba77-938f9d849533.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::white stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/6da9699d-badb-4692-bf95-9427ad9845b8.Jpg",
+    "index": 334,
+    "crop": "rice",
+    "primary": "rice::white stem borer",
+    "returned": "rice::white stem borer",
+    "before": "rice::white stem borer"
+  },
+  {
+    "truth": "rice::white stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/8e3dae81-e52e-4b0c-83fd-e4f0f9c0050e.Jpg",
+    "index": 335,
+    "crop": "rice",
+    "primary": "rice::white stem borer",
+    "returned": "rice::white stem borer",
+    "before": "rice::white stem borer"
+  },
+  {
+    "truth": "rice::white stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/07_White_stem_borer/9c285494-0d6c-4f0c-beff-01a690dd40f1.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::yellow stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/15_Yellow_stem_borer_156.jpg",
+    "index": 336,
+    "crop": "rice",
+    "primary": "rice::rice skipper",
+    "returned": "rice::rice skipper",
+    "before": "rice::rice skipper"
+  },
+  {
+    "truth": "rice::yellow stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/8baa56c0-e0a0-4f2d-a951-c4e5754ba6c7.Jpg",
+    "index": 337,
+    "crop": "rice",
+    "reason": "rice out_of_distribution"
+  },
+  {
+    "truth": "rice::yellow stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/8c24201a-a658-4821-9443-119c5d82571d.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::yellow stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/8d46ca17-fa19-4beb-801c-597cd5736fb0.Jpg",
+    "index": 338,
+    "crop": "rice",
+    "primary": "rice::yellow stem borer",
+    "returned": "rice::yellow stem borer",
+    "before": "rice::yellow stem borer"
+  },
+  {
+    "truth": "rice::yellow stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/8ecf7a2d-d319-4111-bfa2-a4b622074af6.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "rice::yellow stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/9c0840a6-1e05-4316-914a-9153c220a628.Jpg",
+    "index": 339,
+    "crop": "rice",
+    "primary": "rice::yellow stem borer",
+    "returned": "rice::yellow stem borer",
+    "before": "rice::yellow stem borer"
+  },
+  {
+    "truth": "rice::yellow stem borer",
+    "source": "Rice_and_Maize_Dataset",
+    "path": "Rice/Insect-pests/08_Yellow_stem_borer/9c99e15d-71be-4919-997d-553bbb0beb25.Jpg",
+    "reason": "leaf"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/test/control/36.jpg",
+    "index": 340,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/test/control/41.jpg",
+    "index": 341,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/test/control/42.jpg",
+    "index": 342,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/126.jpg",
+    "index": 343,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/141.jpg",
+    "index": 344,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/155.jpg",
+    "index": 345,
+    "crop": "wheat",
+    "reason": "wheat insufficient_confidence,small_class_margin,out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/16.jpg",
+    "index": 346,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/181.jpg",
+    "index": 347,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/187.jpg",
+    "index": 348,
+    "crop": "wheat",
+    "reason": "wheat insufficient_confidence,out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/206.jpg",
+    "index": 349,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/207.jpg",
+    "index": 350,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/4.jpg",
+    "index": 351,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/44.jpg",
+    "index": 352,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/48.jpg",
+    "index": 353,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/64.jpg",
+    "index": 354,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/66.jpg",
+    "index": 355,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/67.jpg",
+    "index": 356,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/control/74.jpg",
+    "index": 357,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/val/control/27.jpg",
+    "index": 358,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/val/control/41.jpg",
+    "index": 359,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/val/control/5.jpg",
+    "index": 360,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/11.jpg",
+    "index": 361,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/17.jpg",
+    "index": 362,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/21.jpg",
+    "index": 363,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/27.jpg",
+    "index": 364,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/28.jpg",
+    "index": 365,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/3.jpg",
+    "index": 366,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/31.jpg",
+    "index": 367,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/33.jpg",
+    "index": 368,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/57.jpg",
+    "index": 369,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/62.jpg",
+    "index": 370,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/64.jpg",
+    "index": 371,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/7.jpg",
+    "index": 372,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/control/73.jpg",
+    "index": 373,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/102.jpg",
+    "index": 374,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/123.jpg",
+    "index": 375,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/135.jpg",
+    "index": 376,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/145.jpg",
+    "index": 377,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/158.jpg",
+    "index": 378,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/171.jpg",
+    "index": 379,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/175.jpg",
+    "index": 380,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/176.jpg",
+    "index": 381,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/183.jpg",
+    "index": 382,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/187.jpg",
+    "index": 383,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/194.jpg",
+    "index": 384,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/195.jpg",
+    "index": 385,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/197.jpg",
+    "index": 386,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/211.jpg",
+    "index": 387,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/236.jpg",
+    "index": 388,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/243.jpg",
+    "index": 389,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/246.jpg",
+    "index": 390,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/249.jpg",
+    "index": 391,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/250.jpg",
+    "index": 392,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/294.jpg",
+    "index": 393,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/296.jpg",
+    "index": 394,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/317.jpg",
+    "index": 395,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/323.jpg",
+    "index": 396,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/33.jpg",
+    "index": 397,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/333.jpg",
+    "index": 398,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/340.jpg",
+    "index": 399,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/39.jpg",
+    "index": 400,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/75.jpg",
+    "index": 401,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/79.jpg",
+    "index": 402,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/80.jpg",
+    "index": 403,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/85.jpg",
+    "index": 404,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/control/86.jpg",
+    "index": 405,
+    "crop": "wheat",
+    "reason": "wheat insufficient_confidence"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/1.jpg",
+    "index": 406,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/11.jpg",
+    "index": 407,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/12.jpg",
+    "index": 408,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/20.jpg",
+    "index": 409,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/21.jpg",
+    "index": 410,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/3.jpg",
+    "index": 411,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/32.jpg",
+    "index": 412,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/42.jpg",
+    "index": 413,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/53.jpg",
+    "index": 414,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/57.jpg",
+    "index": 415,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::healthy",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/control/65.jpg",
+    "index": 416,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "returned": "wheat::healthy",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased/45.jpg",
+    "index": 417,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased/46.jpg",
+    "index": 418,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased/47.jpg",
+    "index": 419,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased/50.jpg",
+    "index": 420,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased/52.jpg",
+    "index": 421,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/10.jpg",
+    "index": 422,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/102.jpg",
+    "index": 423,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/105.jpg",
+    "index": 424,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/117.jpg",
+    "index": 425,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/118.jpg",
+    "index": 426,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/127.jpg",
+    "index": 427,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/128.jpg",
+    "index": 428,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/137.jpg",
+    "index": 429,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/145.jpg",
+    "index": 430,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/147.jpg",
+    "index": 431,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/155.jpg",
+    "index": 432,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/164.jpg",
+    "index": 433,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/167.jpg",
+    "index": 434,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/175.jpg",
+    "index": 435,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/181.jpg",
+    "index": 436,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/205.jpg",
+    "index": 437,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/215.jpg",
+    "index": 438,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/221.jpg",
+    "index": 439,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/231.jpg",
+    "index": 440,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/244.jpg",
+    "index": 441,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/246.jpg",
+    "index": 442,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/253.jpg",
+    "index": 443,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/255.jpg",
+    "index": 444,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/28.jpg",
+    "index": 445,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/30.jpg",
+    "index": 446,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/37.jpg",
+    "index": 447,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/45.jpg",
+    "index": 448,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/49.jpg",
+    "index": 449,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/51.jpg",
+    "index": 450,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/59.jpg",
+    "index": 451,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/78.jpg",
+    "index": 452,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/8.jpg",
+    "index": 453,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased/90.jpg",
+    "index": 454,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/15.jpg",
+    "index": 455,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/20.jpg",
+    "index": 456,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/22.jpg",
+    "index": 457,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/24.jpg",
+    "index": 458,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/40.jpg",
+    "index": 459,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/47.jpg",
+    "index": 460,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/50.jpg",
+    "index": 461,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/54.jpg",
+    "index": 462,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::leaf rust",
+    "source": "th422bg4yd-1",
+    "path": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased/8.jpg",
+    "index": 463,
+    "crop": "wheat",
+    "primary": "wheat::leaf rust",
+    "returned": "wheat::leaf rust",
+    "before": "wheat::leaf rust"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/test/deficiency/28.jpg",
+    "index": 464,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/test/deficiency/6.jpg",
+    "index": 465,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/114.jpg",
+    "index": 466,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/12.jpg",
+    "index": 467,
+    "crop": "wheat",
+    "reason": "wheat out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/124.jpg",
+    "index": 468,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/141.jpg",
+    "index": 469,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/19.jpg",
+    "index": 470,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/190.jpg",
+    "index": 471,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/193.jpg",
+    "index": 472,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/197.jpg",
+    "index": 473,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/2.jpg",
+    "index": 474,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/209.jpg",
+    "index": 475,
+    "crop": "wheat",
+    "primary": "wheat::healthy",
+    "reason": "healthy_unconfirmed",
+    "before": "wheat::healthy"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/22.jpg",
+    "index": 476,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/33.jpg",
+    "index": 477,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/64.jpg",
+    "index": 478,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/93.jpg",
+    "index": 479,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/train/deficiency/97.jpg",
+    "index": 480,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/val/deficiency/20.jpg",
+    "index": 481,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/val/deficiency/39.jpg",
+    "index": 482,
+    "reason": "router out_of_distribution"
+  },
+  {
+    "truth": "wheat::nitrogen deficiency",
+    "source": "th422bg4yd-1",
+    "path": "Ndeficient.zip.contents/Ndeficient/val/deficiency/5.jpg",
+    "index": 483,
+    "crop": "wheat",
+    "primary": "wheat::nitrogen deficiency",
+    "returned": "wheat::nitrogen deficiency",
+    "before": "wheat::nitrogen deficiency"
+  }
+]

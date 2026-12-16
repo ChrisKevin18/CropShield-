@@ -1,0 +1,222 @@
+{
+  "baseline": {
+    "version": "wheat-cpu-001",
+    "scope": "wheat",
+    "labels": [
+      "wheat::healthy",
+      "wheat::leaf rust",
+      "wheat::nitrogen deficiency"
+    ],
+    "per_class_abstention": {
+      "wheat::healthy": {
+        "total": 77,
+        "accepted": 66,
+        "correct_accepted": 64
+      },
+      "wheat::leaf rust": {
+        "total": 47,
+        "accepted": 40,
+        "correct_accepted": 40
+      },
+      "wheat::nitrogen deficiency": {
+        "total": 20,
+        "accepted": 19,
+        "correct_accepted": 18
+      }
+    },
+    "test_fingerprint": "e7c4f633a677700d13332eadeec14a82f8f2d30ca84b491894dba1e44802c1c6",
+    "manifest_sha256": "3cf52401fcc42f5cea48e3fa3983a7d4a4239b5e1954b0305f2880aacf6698ed",
+    "observations": 144,
+    "model_sha256": "86b3670ebe025e7b6ef3c183c217b733ec97eaff4c55c5df61762d1cbc5c461f",
+    "accuracy": 0.9722222222222222,
+    "classification_report": {
+      "wheat::healthy": {
+        "precision": 0.974025974025974,
+        "recall": 0.974025974025974,
+        "f1-score": 0.974025974025974,
+        "support": 77.0
+      },
+      "wheat::leaf rust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 47.0
+      },
+      "wheat::nitrogen deficiency": {
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1-score": 0.9,
+        "support": 20.0
+      },
+      "accuracy": 0.9722222222222222,
+      "macro avg": {
+        "precision": 0.9580086580086581,
+        "recall": 0.9580086580086581,
+        "f1-score": 0.9580086580086581,
+        "support": 144.0
+      },
+      "weighted avg": {
+        "precision": 0.9722222222222222,
+        "recall": 0.9722222222222222,
+        "f1-score": 0.9722222222222222,
+        "support": 144.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        75,
+        0,
+        2
+      ],
+      [
+        0,
+        47,
+        0
+      ],
+      [
+        2,
+        0,
+        18
+      ]
+    ],
+    "accepted": 125,
+    "accepted_coverage": 0.8680555555555556,
+    "accepted_accuracy": 0.976,
+    "ood_test_fingerprint": null,
+    "ood_test_samples": 0,
+    "ood_test_false_acceptance": null
+  },
+  "selected": {
+    "version": "wheat-field-003",
+    "scope": "wheat",
+    "labels": [
+      "wheat::healthy",
+      "wheat::leaf rust",
+      "wheat::nitrogen deficiency"
+    ],
+    "per_class_abstention": {
+      "wheat::healthy": {
+        "total": 77,
+        "accepted": 69,
+        "correct_accepted": 67
+      },
+      "wheat::leaf rust": {
+        "total": 47,
+        "accepted": 40,
+        "correct_accepted": 40
+      },
+      "wheat::nitrogen deficiency": {
+        "total": 20,
+        "accepted": 19,
+        "correct_accepted": 18
+      }
+    },
+    "test_fingerprint": "e7c4f633a677700d13332eadeec14a82f8f2d30ca84b491894dba1e44802c1c6",
+    "manifest_sha256": "fc665eb8db4ee1b5a6497c7d5e5b6e66db2a8aef8170f24ec920a7a832f4b8b7",
+    "observations": 144,
+    "model_sha256": "be4f34e76f9cd19ce93280943067c8ef974a36eb7f5f94d84b937dd5c54f6709",
+    "accuracy": 0.9791666666666666,
+    "classification_report": {
+      "wheat::healthy": {
+        "precision": 0.9868421052631579,
+        "recall": 0.974025974025974,
+        "f1-score": 0.9803921568627451,
+        "support": 77.0
+      },
+      "wheat::leaf rust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 47.0
+      },
+      "wheat::nitrogen deficiency": {
+        "precision": 0.9047619047619048,
+        "recall": 0.95,
+        "f1-score": 0.926829268292683,
+        "support": 20.0
+      },
+      "accuracy": 0.9791666666666666,
+      "macro avg": {
+        "precision": 0.9638680033416875,
+        "recall": 0.9746753246753247,
+        "f1-score": 0.9690738083851427,
+        "support": 144.0
+      },
+      "weighted avg": {
+        "precision": 0.9797366680590365,
+        "recall": 0.9791666666666666,
+        "f1-score": 0.979352648918646,
+        "support": 144.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        75,
+        0,
+        2
+      ],
+      [
+        0,
+        47,
+        0
+      ],
+      [
+        1,
+        0,
+        19
+      ]
+    ],
+    "accepted": 128,
+    "accepted_coverage": 0.8888888888888888,
+    "accepted_accuracy": 0.9765625,
+    "ood_test_fingerprint": null,
+    "ood_test_samples": 0,
+    "ood_test_false_acceptance": null,
+    "batch_ms_per_image": 143.00788749999862,
+    "batch": 4,
+    "bytes": 210554532,
+    "rejection": 0.11111111111111116,
+    "false_healthy": 1,
+    "accepted_false_healthy": 1,
+    "false_disease": 2,
+    "accepted_false_disease": 2
+  },
+  "validation": {
+    "MobileNetV2": {
+      "head": {
+        "validation_macro_f1": 0.901899029488615,
+        "validation_loss": 0.21289247274398804,
+        "parameters": 2261827
+      },
+      "fine": {
+        "validation_macro_f1": 0.9134636672538431,
+        "validation_loss": 0.17120951414108276,
+        "parameters": 2261827
+      }
+    },
+    "EfficientNetB0": {
+      "head": {
+        "validation_macro_f1": 0.8619416758951642,
+        "validation_loss": 0.3514200747013092,
+        "parameters": 4053414
+      },
+      "fine": {
+        "validation_macro_f1": 0.8829455426714629,
+        "validation_loss": 0.2734566628932953,
+        "parameters": 4053414
+      }
+    },
+    "ResNet50": {
+      "head": {
+        "validation_macro_f1": 0.9291845967119056,
+        "validation_loss": 0.1376352161169052,
+        "parameters": 23593859
+      },
+      "fine": {
+        "validation_macro_f1": 0.9581196581196582,
+        "validation_loss": 0.08579400181770325,
+        "parameters": 23593859
+      }
+    }
+  }
+}
