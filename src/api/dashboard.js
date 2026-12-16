@@ -1,7 +1,7 @@
 const el=id=>document.getElementById(id), crop=el('crop'), plant=el('plant'), file=el('file'), result=el('result'), btn=el('submit');
 let token=localStorage.getItem('csFarmer'), plants=[], preview, revision=0;
 const weeklyForm=el('weeklyForm'), weeklyFiles=el('weeklyFiles'), weeklyPhotoFields=el('weeklyPhotoFields');
-let weeklyURLs=[];
+let weeklyURLs=[],weeklyPhotos=[],weeklyCaptureMode='manual',weeklyStream,weeklyCaptureRevision=0;
 function line(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n}
 async function api(path,options={}){
  const headers={'X-CropShield':'dashboard',...options.headers};
@@ -34,10 +34,12 @@ for(const key of ['irrigation','fertilizer','soil_notes','recent_weather']){
 for(const key of ['spreading','other_leaves_affected','waterlogged','wet_leaves','excess_nitrogen'])field('context',key,'yes no')
 field('match','leaf_tag');field('match','distance_cm');field('match','lighting','indirect_daylight direct_sun artificial')
 field('match','view','face_on oblique');field('match','leaf_side','upper lower')
+let photoCapturedAt=null,activeHistoryKind='disease';
 function capture(){
  const data=Object.fromEntries([...new FormData(form)].filter(([k,v])=>v.trim()))
  for(const k of ['spreading','other_leaves_affected','waterlogged','wet_leaves','excess_nitrogen'])if(data[k])data[k]=data[k]==='yes'
  for(const k of ['distance_cm','duration_days','age_days'])if(data[k])data[k]=Number(data[k])
+ if(photoCapturedAt)data.captured_at=photoCapturedAt
  return data
 }
 function label(p){return t(p.classification?.label.split('::')[1]||'unknown')}
@@ -58,6 +60,7 @@ function render(){
  result.dataset.state=p.status
  const add=(k,v)=>line(result,'p',t(k)+' · '+v)
  line(result,'small',t(state))
+ if(state==='saved'&&latest.captured_at)line(result,'p',t('capturedOn')+' · '+new Date(latest.captured_at).toLocaleString(locales[lang]))
  const detected=p.detected_crop||p.classification?.crop.toLowerCase()||crop.value
  if(detected!=='auto')add('crop',t(detected)+(p.crop_confidence!=null?' '+(p.crop_confidence>.999?' >99':(p.crop_confidence*100).toFixed(1))+'%':''))
  line(result,'h3',p.classification?t('ai')+' · '+label(p):t('unknown'))
@@ -112,7 +115,8 @@ function render(){
  }
  btn.disabled=crop.value==='auto'||!photo
 }
-const routes={home:'scanner',pastNav:'past',weeklyNav:'weekly',skyNav:'sky',chartNav:'chart',helpNav:'help'}
+const routes={home:'scanner',pastNav:'past',weeklyNav:'weekly',skyNav:'sky',helpNav:'help'}
+el('chartNav').onclick=()=>go('scanner')
 let page='scanner',historyURLs=[]
 const growthSets={rice:'seedling tillering elongation booting heading flowering filling maturity',maize:'emergence vegetative tasseling silking filling maturity',wheat:'germination tillering elongation booting heading flowering filling maturity'}
 const signals={maize:'tassel silk softGrain',rice:'shoots swollen headOut pollen softGrain',wheat:'shoots swollen headOut pollen softGrain'}
@@ -140,6 +144,7 @@ function stageText(g){
 }
 function go(view,openRecord=false){
  if(btn.dataset.saving)return
+ if(view!=='weekly')stopWeeklyCamera()
  stopAudio();recognition?.abort()
  if(stream||page!==view&&(page==='chart'||view==='chart')||page===view&&view==='scanner'&&!openRecord)reset()
  if(view==='scanner'&&!openRecord&&state==='saved')reset()
@@ -179,17 +184,32 @@ el('advise').onclick=async()=>{
   if(row===latest&&locale===lang)box.textContent=[data.source==='local'?t('local'):'OpenAI',...data.steps.map(k=>t(k))].join(' · ')
  }catch{if(row===latest)box.textContent=t('verify')}
 }
-async function historyImage(row,parent,id){
- const res=await fetch('/images/'+row.image_id,{headers:{Authorization:'Bearer '+token}})
- if(!res.ok||id!==revision)return
- const blob=await res.blob()
- if(id!==revision)return
- const img=document.createElement('img');img.alt=label(row.prediction)
- img.src=URL.createObjectURL(blob);historyURLs.push(img.src);parent.prepend(img)
-}
 function current(){
  return plants.find(p=>p.crop_type.toLowerCase()===crop.value&&p.name===plant.value.trim()
   &&(p.field_id||'')===form.elements.field_id.value.trim())
+}
+async function generatedPlantId(cropType,capturedAt){
+ const date=new Date(capturedAt),datePart=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('')
+ const prefix=(cropType.replace(/[^a-z0-9]/gi,'').slice(0,3)||'crop').toUpperCase()
+ let locationPart='NOGPS'
+ if(navigator.geolocation&&window.crypto?.subtle){
+  let position
+  try{
+   position=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{timeout:8000,maximumAge:60000}))
+  }catch{}
+  if(position){
+   const coarse=[position.coords.latitude,position.coords.longitude].map(value=>(Math.round(value*100)/100).toFixed(2)).join(',')
+   let salt=localStorage.getItem('csPlantIdSalt')
+   if(!salt){
+    salt=Array.from(crypto.getRandomValues(new Uint8Array(16)),value=>value.toString(16).padStart(2,'0')).join('')
+    localStorage.setItem('csPlantIdSalt',salt)
+   }
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+coarse))
+   locationPart=Array.from(new Uint8Array(digest).slice(0,4),value=>value.toString(16).padStart(2,'0')).join('').toUpperCase()
+  }
+ }
+ const suffix=Array.from(crypto.getRandomValues(new Uint8Array(2)),value=>value.toString(16).padStart(2,'0')).join('').toUpperCase()
+ return `${prefix}-${datePart}-${locationPart}-${suffix}`
 }
 function showReview(){
  el('case').hidden=!review
@@ -199,40 +219,38 @@ function showReview(){
  el('review').textContent=review.verified_label?t('expert')+' · '+t(review.verified_label.split('::')[1])+' '+(review.expert_comments||''):review.case_id
  }
 }
+for(const [id,kind] of [['historyDisease','disease'],['historyHealth','health']]){
+ el(id).onclick=()=>{
+  activeHistoryKind=kind
+  el('historyDisease').setAttribute('aria-pressed',String(kind==='disease'))
+  el('historyHealth').setAttribute('aria-pressed',String(kind==='health'))
+  historyView().catch(()=>fail())
+ }
+}
 let pageOffset=0
 async function historyView(offset=0){
  if(page!=='past')return
  pageOffset=offset
- const id=++revision,p=current(),h=el('history'),note=el('progress')
+ const id=++revision,p=current(),h=el('history')
  historyURLs.forEach(url=>URL.revokeObjectURL(url));historyURLs=[]
- el('comparison').replaceChildren()
- h.replaceChildren();note.textContent=''
+ h.replaceChildren()
  el('newer').hidden=el('older').hidden=true
  if(!p){h.textContent=t('empty');return}
  const base='/crop-monitoring/'
  const part=await api(base+'history/'+p.crop_id+'?newest=true&limit=10&offset='+offset),records=part.records
- const prog=await api(base+'progress/'+p.crop_id)
  if(id!==revision)return
- for(const [key,item] of [['previous',prog.previous_comparison],['baseline',prog.baseline_comparison]]){
-  if(!item)continue
-  const delta=item.change_percentage_points
-  line(note,'b',t(key)+' · '+t(item.status)+(delta==null?'':' ('+(delta>0?'+':'')+delta+' '+t('points')+')')+' ')
-  if(item.reasons?.length){
-   const info=line(note,'details','');line(info,'summary',t('details'))
-   line(info,'span',comparisonLabels(item.reasons).map(k=>t(k)).join(' · '))
-  }
- }
  el('newer').hidden=offset===0;el('older').hidden=offset+10>=part.total
- if(part.baseline&&offset===0&&records.length){
-  const first=part.baseline,last=records[0]
-  for(const [k,r] of [['baseline',first],['latest',last]]){
-   const fig=line(el('comparison'),'figure','')
-   line(fig,'figcaption',t(k)+' · '+new Date(r.captured_at).toLocaleDateString(locales[lang])+' · '+stageText(r.growth)+' · '+label(r.prediction))
-   if(prog.baseline_comparison?.status&&prog.baseline_comparison.status!=='Not comparable')historyImage(r,fig,id).catch(()=>{})
-  }
- }
- for(const row of records){
- const b=line(h,'button',t('plant')+' · '+p.name+' · '+new Date(row.captured_at).toLocaleDateString(locales[lang]))
+ const selectedRecords=records.filter(row=>{
+ const classification=row.prediction?.classification
+ const label=(classification?.label||'').toLowerCase()
+ const disease=row.prediction?.status==='identified'&&classification&&!label.endsWith('healthy')
+ return activeHistoryKind==='disease'?disease:!disease
+ })
+ if(!selectedRecords.length){h.textContent=t('historyEmpty');return}
+ for(const row of selectedRecords){
+ const date=row.captured_at?new Date(row.captured_at).toLocaleDateString(locales[lang]):''
+ const unresolved=row.prediction?.status!=='identified'||!row.prediction?.classification
+ const b=line(h,'button',t('plant')+' · '+p.name+' · '+date+(unresolved?' · '+t('unableToAssess'):''))
  b.className='secondary'
  b.onclick=async()=>{
  go('scanner',true);reset();latest=row;state='saved';render();result.scrollIntoView()
@@ -256,7 +274,7 @@ async function historyView(offset=0){
  const v=item[k];form.elements[k].value=typeof v==='boolean'?(v?'yes':'no'):v??''
  }
  }
- }catch{fail()}
+ }catch(error){el('error').textContent=error.message||t('error')}
  }
  }
 }
@@ -281,10 +299,13 @@ async function weeklyHistoryView(cropId){
  }
  for(const item of result.reports){
   const card=line(container,'details','');card.className='weekly-report'
-  line(card,'summary',t('plant')+' · '+(plant?.name||cropId)+' · '+
-   new Date(item.week_start+'T00:00:00').toLocaleDateString(locales[lang]))
+  const captureDate=item.captured_at?new Date(item.captured_at):new Date(item.week_start+'T00:00:00')
+  line(card,'summary',t('plant')+' · '+(plant?.name||cropId)+' · '+captureDate.toLocaleDateString(locales[lang]))
   const detail=line(card,'div','')
   const report=item.report
+  line(detail,'p',t('capturedOn')+' · '+captureDate.toLocaleString(locales[lang]))
+  line(detail,'p',t('weekStart')+' · '+new Date(item.week_start+'T00:00:00').toLocaleDateString(locales[lang]))
+  line(detail,'p',t('reportCreated')+' · '+new Date(item.created_at).toLocaleString(locales[lang]))
   for(const [field,key] of [
    ['crop_condition','weeklyCropCondition'],['disease','weeklyDisease'],['growth','weeklyGrowth']
   ]){
@@ -342,25 +363,68 @@ function weeklyField(parent,key,options,value){
 function renderWeeklyFields(){
  weeklyURLs.forEach(url=>URL.revokeObjectURL(url));weeklyURLs=[]
  weeklyPhotoFields.replaceChildren()
- const files=[...weeklyFiles.files]
- const valid=files.length>=2&&files.length<=4&&files.every(file=>file.size<=12582912)
+ const valid=weeklyPhotos.length===5&&weeklyPhotos.every(photo=>photo.file.size<=12582912)
  el('weeklySubmit').disabled=!valid
- el('weeklyError').textContent=files.length&&!valid?t('weeklyCountError'):''
+ el('weeklyError').textContent=weeklyPhotos.length&&!valid?t('weeklyCountError'):''
+ el('weeklyCaptureStatus').textContent=valid?t('weeklyCaptureDone'):''
+ el('weeklyRetake').hidden=!weeklyPhotos.length
  if(!valid)return
- files.forEach((file,index)=>{
+ weeklyPhotos.forEach((item,index)=>{
+  const file=item.file
   const card=line(weeklyPhotoFields,'fieldset','');card.className='weekly-photo'
   const legend=line(card,'legend',t('weeklyPhoto')+' '+(index+1))
   legend.dataset.t='weeklyPhoto';legend.dataset.number=index+1
   const preview=document.createElement('img');preview.alt=file.name
   preview.src=URL.createObjectURL(file);weeklyURLs.push(preview.src);card.append(preview)
-  weeklyField(card,'leaf_tag',null,'leaf-'+(index+1))
-  const row=line(card,'div','');row.className='row'
-  weeklyField(row,'view','face_on oblique','face_on')
-  weeklyField(row,'leaf_side','upper lower','upper')
-  weeklyField(card,'lighting','indirect_daylight direct_sun artificial','indirect_daylight')
-  weeklyField(card,'distance_cm',null,'30')
-  weeklyField(card,'symptoms',null,'')
+  if(weeklyCaptureMode==='manual'){
+   weeklyField(card,'leaf_tag',null,'frame-'+(index+1))
+   const row=line(card,'div','');row.className='row'
+   weeklyField(row,'view','face_on oblique','face_on')
+   weeklyField(row,'leaf_side','upper lower','upper')
+   weeklyField(card,'lighting','indirect_daylight direct_sun artificial','indirect_daylight')
+   weeklyField(card,'distance_cm',null,'30')
+   weeklyField(card,'symptoms',null,'')
+  }
  })
+}
+function stopWeeklyCamera(){
+ weeklyCaptureRevision++
+ weeklyStream?.getTracks().forEach(track=>track.stop());weeklyStream=null
+ const weeklyVideo=el('weeklyVideo');weeklyVideo.srcObject=null;el('weeklyCamera').hidden=true
+}
+function clearWeeklyCapture(){
+ stopWeeklyCamera()
+ weeklyFiles.value='';weeklyPhotos=[];weeklyCaptureMode='manual'
+ el('weeklyPhotoFields').replaceChildren();el('weeklyCaptureStatus').textContent=''
+ el('weeklyError').textContent='';el('weeklySubmit').disabled=true;el('weeklyRetake').hidden=true
+}
+function weeklyWait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function captureWeeklyBurst(){
+ const id=++weeklyCaptureRevision,button=el('weeklyCaptureStart'),weeklyVideo=el('weeklyVideo')
+ button.disabled=true;el('weeklyError').textContent='';weeklyPhotos=[];weeklyCaptureMode='fixed_burst';weeklyFiles.value=''
+ renderWeeklyFields()
+ try{
+  const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})
+  if(id!==weeklyCaptureRevision){media.getTracks().forEach(track=>track.stop());return}
+  weeklyStream=media;el('weeklyCamera').hidden=false;weeklyVideo.srcObject=media;await weeklyVideo.play()
+  const captured=[]
+  for(let index=0;index<5;index++){
+   await weeklyWait(1000)
+   if(id!==weeklyCaptureRevision)return
+   const blob=await frameFrom(weeklyVideo,1600)
+   const capturedAt=new Date().toISOString()
+   captured.push({file:new File([blob],`weekly-frame-${index+1}.jpg`,{type:'image/jpeg'}),capturedAt})
+   el('weeklyCaptureStatus').textContent=t('weeklyCaptureStep').replace('{current}',String(index+1)).replace('{total}','5')
+  }
+  if(id!==weeklyCaptureRevision)return
+  weeklyPhotos=captured;stopWeeklyCamera();renderWeeklyFields()
+ }catch(error){
+  if(id===weeklyCaptureRevision){
+   stopWeeklyCamera();weeklyCaptureMode='manual'
+   el('weeklyError').textContent=error.message||t('camera')
+   el('weeklyCaptureStatus').textContent=''
+  }
+ }finally{button.disabled=false}
 }
 function thisWeekMonday(){
  const monday=new Date();monday.setHours(0,0,0,0)
@@ -373,6 +437,7 @@ el('weeklyOpen').onclick=()=>{
  if(selected)el('weeklyCrop').value=selected.crop_id
  el('weekStart').value=thisWeekMonday()
  el('weeklyError').textContent=''
+ clearWeeklyCapture()
  weeklyForm.hidden=false
  weeklyForm.scrollIntoView({behavior:'smooth',block:'start'})
 }
@@ -380,17 +445,27 @@ el('weeklyCrop').onchange=()=>{
  if(page==='weekly')weeklyHistoryView(el('weeklyCrop').value).catch(()=>fail())
 }
 el('weeklyClose').onclick=()=>{
- weeklyForm.hidden=true;weeklyFiles.value='';renderWeeklyFields()
+ weeklyForm.hidden=true;clearWeeklyCapture()
 }
-weeklyFiles.onchange=renderWeeklyFields
+el('weeklyCaptureStart').onclick=captureWeeklyBurst
+el('weeklyRetake').onclick=clearWeeklyCapture
+weeklyFiles.onchange=()=>{
+ stopWeeklyCamera();weeklyCaptureMode='manual'
+ weeklyPhotos=[...weeklyFiles.files].map(file=>({file,capturedAt:new Date().toISOString()}))
+ renderWeeklyFields()
+}
 weeklyForm.onsubmit=async event=>{
  event.preventDefault()
- const files=[...weeklyFiles.files],cards=[...weeklyPhotoFields.querySelectorAll('.weekly-photo')]
- if(files.length<2||files.length>4||files.length!==cards.length)return renderWeeklyFields()
+ const cards=[...weeklyPhotoFields.querySelectorAll('.weekly-photo')]
+ if(weeklyPhotos.length!==5||cards.length!==5)return renderWeeklyFields()
  if(!weeklyForm.reportValidity())return
- const captures=cards.map(card=>{
-  const capture=Object.fromEntries([...card.querySelectorAll('[name]')].map(input=>[input.name,input.value.trim()]))
-  capture.distance_cm=Number(capture.distance_cm)
+ const captures=weeklyPhotos.map((item,index)=>{
+  const card=cards[index]
+  const capture=weeklyCaptureMode==='fixed_burst'
+   ?{leaf_tag:'frame-'+(index+1),view:'face_on',leaf_side:'upper',lighting:'indirect_daylight',distance_cm:30}
+   :Object.fromEntries([...card.querySelectorAll('[name]')].map(input=>[input.name,input.value.trim()]))
+  if(weeklyCaptureMode==='manual')capture.distance_cm=Number(capture.distance_cm)
+  capture.captured_at=item.capturedAt
   return capture
  })
  if(new Set(captures.map(capture=>capture.leaf_tag.toLowerCase())).size!==captures.length){
@@ -398,8 +473,8 @@ weeklyForm.onsubmit=async event=>{
  }
  const payload=new FormData()
  payload.set('crop_id',el('weeklyCrop').value)
- payload.set('metadata',JSON.stringify({week_start:el('weekStart').value,captures}))
- files.forEach(file=>payload.append('files',file,file.name))
+ payload.set('metadata',JSON.stringify({week_start:el('weekStart').value,capture_mode:weeklyCaptureMode,captures}))
+ weeklyPhotos.forEach((item,index)=>payload.append('files',item.file,item.file.name||`weekly-frame-${index+1}.jpg`))
  el('weeklySubmit').disabled=true;el('weeklyError').textContent=t('weeklyWorking')
  try{
   await api('/crop-monitoring/weekly',{method:'POST',body:payload})
@@ -408,13 +483,13 @@ weeklyForm.onsubmit=async event=>{
    crop.value=selected.crop_type.toLowerCase();plant.value=selected.name
    form.elements.field_id.value=selected.field_id||''
   }
-  weeklyFiles.value='';renderWeeklyFields();weeklyForm.hidden=true
+  clearWeeklyCapture();weeklyForm.hidden=true
   if(page!=='weekly')go('weekly')
   else await weeklyHistoryView(el('weeklyCrop').value)
  }catch(error){
   el('weeklyError').textContent=error.message||t('error')
  }finally{
-  el('weeklySubmit').disabled=false
+  el('weeklySubmit').disabled=!weeklyPhotos.length
  }
 }
 function translate(){
@@ -429,6 +504,7 @@ function translate(){
  el('status').textContent='● '+[...crop.options].filter(o=>o.value!=='auto').map(o=>o.text).join(' · ')
  el('notice').textContent=el('error').textContent=''
  el('search').placeholder=t('search');el('search').oninput()
+ plant.placeholder=t('plantIdAuto')
  populateWeeklyCrops()
  chartText();render();showReview();showWeather()
  if(page==='past')historyView().catch(()=>fail())
@@ -442,7 +518,7 @@ function stop(){
 }
 function reset(){
  state=null;el('photo').hidden=true;el('samples').hidden=true;resetChart()
- stop();stopAudio();latest=photo=review=null;showReview();render()
+ stop();stopAudio();latest=photo=review=null;photoCapturedAt=null;showReview();render()
  el('photo').hidden=el('store').hidden=true;el('error').textContent=''
  if(preview)URL.revokeObjectURL(preview)
  file.value=''
@@ -452,13 +528,14 @@ function display(blob){
  if(preview)URL.revokeObjectURL(preview)
  el('photo').src=preview=URL.createObjectURL(blob);el('photo').hidden=false
 }
-function frame(width){
+function frameFrom(source,width){
  const c=document.createElement('canvas')
- if(!video.videoWidth)throw Error()
- c.width=Math.min(width,video.videoWidth);c.height=Math.round(c.width*video.videoHeight/video.videoWidth)
- c.getContext('2d').drawImage(video,0,0,c.width,c.height)
+ if(!source.videoWidth)throw Error()
+ c.width=Math.min(width,source.videoWidth);c.height=Math.round(c.width*source.videoHeight/source.videoWidth)
+ c.getContext('2d').drawImage(source,0,0,c.width,c.height)
  return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error()),'image/jpeg',.93))
 }
+const frame=width=>frameFrom(video,width)
 async function analyze(blob,id,live=false){
  const body=new FormData();body.set('file',blob,'scan.jpg');body.set('crop_type',crop.value);body.set('capture',JSON.stringify(capture()))
  const row=await api('/scan/preview',{method:'POST',body})
@@ -496,11 +573,13 @@ start.onclick=async()=>{
 el('retake').onclick=()=>{if(state==='saved')go('scanner');start.click()}
 el('close').onclick=reset
 window.addEventListener('pagehide',stop)
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)reset()})
-async function select(blob){
+window.addEventListener('pagehide',stopWeeklyCamera)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)reset();if(document.hidden&&weeklyStream)stopWeeklyCamera()})
+async function select(blob,capturedAt=photoCapturedAt||new Date().toISOString()){
  const stamp=generation+1
  reset()
  if(!blob||blob.size>12582912)return fail()
+ photoCapturedAt=capturedAt
  display(blob)
  if(page==='chart')return
  photo=blob;btn.disabled=true;el('store').hidden=false;result.textContent=t('wait')
@@ -509,9 +588,9 @@ async function select(blob){
 file.onchange=()=>{
  const picked=file.files[0]
  if(state==='saved')go('scanner')
- select(picked)
+ select(picked,new Date().toISOString())
 }
-el('snap').onclick=async()=>{try{const id=generation,b=await frame(1600);if(id===generation)select(b)}catch{fail('camera')}}
+el('snap').onclick=async()=>{try{const id=generation,b=await frame(1600);if(id===generation)select(b,new Date().toISOString())}catch{fail('camera')}}
 crop.onchange=()=>{
  if(page==='chart')el('chartStage').value=''
  stages()
@@ -529,8 +608,9 @@ form.onchange=e=>{
 
 form.onsubmit=async e=>{
  e.preventDefault()
- if(page==='chart'||!photo||!plant.value.trim()||crop.value==='auto'||btn.disabled)return fail('choose')
+ if(page==='chart'||!photo||crop.value==='auto'||btn.disabled)return fail('choose')
  if(weather&&Date.now()-Date.parse(weather.retrieved)>1800000){weather=null;showWeather();render()}
+ if(!photoCapturedAt)photoCapturedAt=new Date().toISOString()
  const body=new FormData()
  const details=capture()
  btn.dataset.saving='1'
@@ -542,7 +622,8 @@ form.onsubmit=async e=>{
  try{
  let p=current()
  if(!p){
- p=await api('/crops',json({name:plant.value.trim(),crop_type:crop.value}))
+ plant.value=await generatedPlantId(crop.value,photoCapturedAt)
+ p=await api('/crops',json({name:plant.value,crop_type:crop.value}))
  p.field_id=details.field_id?.trim()||null
  plants.push(p);el('plants').append(new Option(p.name,p.name))
  }
@@ -595,6 +676,7 @@ function voiceError(){el('notice').textContent=t('nospeech')}
 let audio, speechId=0
 function stopAudio(){
  el('speech').classList.remove('playing')
+ el('speakPage').classList.remove('playing')
  speechId++;window.speechSynthesis?.cancel()
  if(audio){audio.pause();URL.revokeObjectURL(audio.src);audio=null}
 }
@@ -611,11 +693,15 @@ async function localAudio(text,id){
 function speak(){
  stopAudio()
  const id=speechId
- el('speech').classList.add('playing')
+ el('speech').classList.add('playing');el('speakPage').classList.add('playing')
  const synth=window.speechSynthesis
  synth?.resume()
  if(lang===6){stopAudio();return voiceError()}
- const text=[el('error').textContent||result.innerText||t('tip'),el('priority').textContent,el('review').innerText].join('. ')
+ let pageText=el(page)?.innerText||''
+ if(page==='scanner')pageText=[el('error').textContent,result.innerText,el('priority').textContent,el('review').innerText].filter(Boolean).join('. ')
+ if(page==='weekly')pageText=el('weeklyHistory').querySelector('.weekly-report[open]')?.innerText||el('weeklyHistory').innerText||t('weeklyTitle')
+ if(page==='past')pageText=el('history').innerText||t('history')
+ const text=(pageText||t('tip')).slice(0,3000)
  const voices=synth?.getVoices()||[],voice=voices.find(v=>v.lang.replace('_','-')===locales[lang])||voices.find(v=>v.lang.startsWith(locales[lang].slice(0,2)))
  if(!voice)return localAudio(text,id)
  const parts=text.split(/\n|(?<=[.।])\s+/).filter(Boolean)
@@ -626,7 +712,7 @@ function speak(){
  synth.speak(u)
  }
 }
-el('listen').onclick=el('replay').onclick=speak
+el('listen').onclick=el('replay').onclick=el('speakPage').onclick=speak
 el('pause').onclick=()=>audio?audio.pause():window.speechSynthesis?.pause()
 el('resume').onclick=()=>audio?audio.play().catch(voiceError):window.speechSynthesis?.resume()
 el('voice').onclick=()=>{

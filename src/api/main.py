@@ -197,7 +197,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         """Evaluate a frame without adding a monitoring record or expert case."""
         _, image, _ = upload_content(file)
         outcome, _ = predictor.predict(image, crop_type)
-        details = form_json(CaptureInput, capture).model_dump()
+        details = form_json(CaptureInput, capture).model_dump(mode="json")
         outcome["analysis"] = explain(outcome, details)
         return {"prediction": outcome, "severity": analyze_severity(image), "capture":details,
                 "growth":stage_of(outcome.get("detected_crop") or crop_type, details)}
@@ -262,7 +262,8 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         parameters = form_json(CaptureInput, capture)
         data, image, fmt = upload_content(file)
         outcome, candidates = predictor.predict(image, crop.crop_type)
-        outcome["analysis"] = explain(outcome, parameters.model_dump())
+        details = parameters.model_dump(mode="json")
+        outcome["analysis"] = explain(outcome, details)
         if parameters.weather_celsius is not None:
             outcome["reported_weather"] = {"celsius":parameters.weather_celsius,"time":parameters.weather_time}
         severity_info = analyze_severity(image)
@@ -270,13 +271,14 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         with write_transaction(session, upload_dir) as store:
             saved = store.save(owner.id, data, fmt)
             store_analysis(session, saved, outcome, candidates, severity_info)
-            day = DailyMonitoring(crop_id=crop.id, image_id=saved.id, captured_at=saved.uploaded_at,
-                                  capture={**parameters.model_dump(),"growth_crop":crop.crop_type})
+            day = DailyMonitoring(crop_id=crop.id, image_id=saved.id,
+                                  captured_at=parameters.captured_at or saved.uploaded_at,
+                                  capture={**details,"growth_crop":crop.crop_type})
             session.add(day)
             session.execute(update(Crop).where(Crop.id == crop.id, Crop.baseline_image_id.is_(None))
                             .values(baseline_image_id=saved.id))
             if outcome["status"] == "unknown":
-                details = parameters.model_dump(include=set(CaseInput.model_fields), exclude_none=True)
+                details = parameters.model_dump(include=set(CaseInput.model_fields), exclude_none=True, mode="json")
                 case_id = record_case(session, saved, crop.crop_type, details).id
         return {**observation((day, outcome, severity_info)), "case_id": case_id}
 
@@ -285,8 +287,8 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                       metadata: str = Form("{}"), owner=Depends(farmer), session=Depends(db_session)):
         crop = farmer_crop(session, crop_id, owner)
         request = form_json(WeeklyCheckInput, metadata)
-        if not 2 <= len(files) <= 4 or len(files) != len(request.captures):
-            raise HTTPException(422, "Submit two to four photos with matching leaf details.")
+        if len(files) != 5 or len(files) != len(request.captures):
+            raise HTTPException(422, "Submit exactly five photos with matching capture details.")
         if session.scalar(select(WeeklyCheck.id).where(
                 WeeklyCheck.crop_id == crop.id, WeeklyCheck.week_start == request.week_start.isoformat())):
             raise HTTPException(409, "A weekly check already exists for this crop and week.")
@@ -295,11 +297,11 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         for upload, capture in zip(files, request.captures):
             data, image, fmt = upload_content(upload)
             digest = sha256(data).hexdigest()
-            if digest in hashes:
+            if digest in hashes and request.capture_mode != "fixed_burst":
                 raise HTTPException(422, "Each weekly photo must be different.")
             hashes.add(digest)
             outcome, candidates = predictor.predict(image, crop.crop_type)
-            details = capture.model_dump(exclude_none=True)
+            details = capture.model_dump(exclude_none=True, mode="json")
             outcome["analysis"] = explain(outcome, details)
             severity_info = analyze_severity(image)
             prepared.append({
@@ -307,6 +309,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                 "format": fmt,
                 "sha256": digest,
                 "capture": details,
+                "captured_at": capture.captured_at,
                 "prediction": outcome,
                 "candidates": candidates,
                 "severity": severity_info,
@@ -332,7 +335,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         current_photos = [
             {
                 "id": f"weekly-{index}",
-                "captured_at": now,
+                "captured_at": photo["capture"].get("captured_at") or now,
                 "capture": {**photo["capture"], "field_id": photo["capture"].get("field_id")},
                 "prediction": photo["prediction"],
                 "severity": photo["severity"],
@@ -355,7 +358,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                     session.add(DailyMonitoring(
                         crop_id=crop.id,
                         image_id=saved.id,
-                        captured_at=saved.uploaded_at,
+                        captured_at=photo["captured_at"] or saved.uploaded_at,
                         capture={**photo["capture"], "growth_crop": crop.crop_type,
                                  "weekly_check_id": weekly.id},
                     ))
@@ -372,19 +375,33 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
             raise HTTPException(409, "A weekly check already exists for this crop and week.") from exc
 
         return {"id": weekly.id, "crop_id": crop.id, "week_start": weekly.week_start,
+                "captured_at": min((photo["captured_at"] for photo in prepared if photo["captured_at"]),
+                                   default=now),
                 "created_at": weekly.created_at, "photo_count": len(weekly.photo_ids), "report": report}
 
     @app.get("/crop-monitoring/weekly/{crop_id}")
     def weekly_history(crop_id: str, limit: int = Query(52, ge=1, le=200),
                        owner=Depends(farmer), session=Depends(db_session)):
         farmer_crop(session, crop_id, owner)
-        reports = session.scalars(select(WeeklyCheck).where(WeeklyCheck.crop_id == crop_id)
-                                  .order_by(WeeklyCheck.week_start.desc()).limit(limit))
-        return {"crop_id": crop_id, "reports": [
-            {"id": row.id, "week_start": row.week_start, "created_at": row.created_at,
-             "photo_ids": row.photo_ids, "report": row.report}
-            for row in reports
-        ]}
+        reports = list(session.scalars(select(WeeklyCheck).where(WeeklyCheck.crop_id == crop_id)
+                                       .order_by(WeeklyCheck.week_start.desc()).limit(limit)))
+        result = []
+        for row in reports:
+            captured_at = session.scalar(
+                select(DailyMonitoring.captured_at)
+                .where(DailyMonitoring.image_id.in_(row.photo_ids))
+                .order_by(DailyMonitoring.captured_at)
+                .limit(1)
+            ) if row.photo_ids else None
+            result.append({
+                "id": row.id,
+                "week_start": row.week_start,
+                "captured_at": captured_at or row.created_at,
+                "created_at": row.created_at,
+                "photo_ids": row.photo_ids,
+                "report": row.report,
+            })
+        return {"crop_id": crop_id, "reports": result}
 
     @app.post("/crop-monitoring/{crop_id}/advice/{scan_id}")
     def advice(crop_id:str, scan_id:str, payload:AdviceRequest, owner=Depends(farmer), session=Depends(db_session)):

@@ -74,16 +74,25 @@ class CaptureInput(Payload):
     other_leaves_affected: bool | None = None
     wet_leaves: bool | None = None
     waterlogged: bool | None = None
+    captured_at: datetime | None = None
     leaf_tag: str | None = Field(default=None, max_length=100)
     view: Literal["face_on", "oblique"] | None = None
     leaf_side: Literal["upper", "lower"] | None = None
     lighting: Literal["indirect_daylight", "direct_sun", "artificial"] | None = None
     distance_cm: float | None = Field(default=None, gt=0, le=10000)
 
+    @field_validator("captured_at")
+    @classmethod
+    def timezone_aware_capture_time(cls, value):
+        if value is not None and (value.tzinfo is None or value > datetime.now(timezone.utc) + timedelta(minutes=5)):
+            raise ValueError("Capture time must include a timezone and cannot be in the future.")
+        return value
+
 
 class WeeklyCheckInput(Payload):
     week_start: date
-    captures: list[CaptureInput] = Field(min_length=2, max_length=4)
+    capture_mode: Literal["fixed_burst", "manual"] = "manual"
+    captures: list[CaptureInput] = Field(min_length=5, max_length=5)
 
     @field_validator("week_start")
     @classmethod

@@ -63,7 +63,22 @@ article{border:none;box-shadow:0 10px 42px #1d54380c}
 @media(min-width:1000px){#dock{top:120px;bottom:auto;left:2%;transform:none;width:clamp(130px,14vw,200px);flex-direction:column;gap:8px;border-radius:20px;padding:12px}#dock button{padding:15px}main,nav{max-width:min(61vw,700px)}}
 .weekly-panel{margin:14px 0;padding:14px;border:1px solid #dce8dd;border-radius:16px;background:#fbfdf9}.weekly-photo{margin:12px 0;padding:12px;border:1px solid #dce8dd;border-radius:14px}.weekly-photo img{width:100%;max-height:180px;object-fit:contain}.weekly-report{margin:12px 0;padding:14px;border:1px solid #dce8dd;border-radius:14px;background:white}.weekly-report h3{font:650 17px/1.35 system-ui}.weekly-report p{margin:6px 0}.weekly-thumbnails{display:flex;gap:8px;overflow:auto}.weekly-thumbnails img{width:72px;height:72px;object-fit:cover}.weekly-error{color:#a63215}
 </style>
-<nav><strong><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#146648" d="M20 1 38 8v12Q37 34 20 43 3 34 2 20V8Z"/><path fill="#c4ed92" d="M12 26Q6 11 31 10 30 29 16 27L26 15 12 30Z"/></svg>CropShield AI</strong><select id="language" aria-label="Language"><option>English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>తెలుగు</option><option>മലയാളം</option><option>தமிழ்</option><option>ತುಳು · EN</option></select></nav>
+<style>
+#speakPage{width:44px;min-width:44px;height:44px;margin:0;padding:8px;display:grid;place-items:center}
+#speakPage svg{position:static;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+#speakPage span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#historyKinds{display:flex;gap:8px;margin:10px 0}
+#historyKinds button{flex:1}
+#historyKinds button[aria-pressed=true]{background:#17634b;color:white}
+.weekly-camera{position:relative;max-width:480px;margin:12px auto;overflow:hidden;border-radius:16px;background:#132f25}
+#weeklyVideo{display:block;width:100%;max-height:58vh;object-fit:cover}
+.weekly-viewfinder{position:absolute;inset:18% 12% 30%;border:3px dashed white;border-radius:20px;box-shadow:0 0 0 999px #0004;pointer-events:none}
+#weeklyPhotoFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.weekly-photo{margin:0;padding:6px}
+.weekly-photo img{width:100%;height:90px;object-fit:cover}
+#weeklyCaptureStatus{min-height:1.5em;text-align:center}
+</style>
+<nav><strong><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#146648" d="M20 1 38 8v12Q37 34 20 43 3 34 2 20V8Z"/><path fill="#c4ed92" d="M12 26Q6 11 31 10 30 29 16 27L26 15 12 30Z"/></svg>CropShield AI</strong><button id="speakPage" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg><span data-t="readAloud"></span></button><select id="language" aria-label="Language"><option>English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>తెలుగు</option><option>മലയാളം</option><option>தமிழ்</option><option>ತುಳು · EN</option></select></nav>
 <main><p id="fallback" hidden></p><section><article id="scanner">
 <form id="scan">
 <label id="cropChoice"><select id="crop"></select></label>
@@ -78,7 +93,7 @@ article{border:none;box-shadow:0 10px 42px #1d54380c}
 <div id="result" aria-live="polite"></div>
 <div id="cloudAdvice" hidden><label><input id="share" type="checkbox"><span data-t="share"></span></label><button type="button" class="secondary" id="advise" data-t="advise"></button><p id="priority"></p></div>
 <details id="growth"><summary data-t="stage"></summary><div id="growthFields"></div></details>
-<label id="plantInfo" hidden><span data-t="plant"></span><input id="plant" list="plants" value="1" maxlength="100" required></label><datalist id="plants"></datalist>
+<label id="plantInfo" hidden><span data-t="plant"></span><input id="plant" list="plants" maxlength="100"></label><datalist id="plants"></datalist>
 <details id="notes"><summary data-t="symptoms"></summary>
 <label><span data-t="symptoms"></span><input name="symptoms" maxlength="4000"></label>
 <button type="button" class="secondary" id="voice">🎙 <span data-t="voice"></span></button><small data-t="mic"></small>
@@ -91,8 +106,8 @@ article{border:none;box-shadow:0 10px 42px #1d54380c}
 <article id="sky" hidden><small id="status"></small><h2 data-t="weather"></h2>
 <div id="weather" aria-live="polite"></div><div class="row"><button id="gps" data-t="gps"></button><input id="city"><button id="refresh" class="secondary" data-t="refresh"></button></div>
 <a href="https://open-meteo.com/" rel="noreferrer" target="_blank">Open-Meteo ↗</a>
-</article><article id="past" hidden><h2 data-t="history"></h2><input type="search" id="search"><div id="matches"></div><div id="progress"></div><div id="comparison"></div><div id="history"></div><div class="row"><button id="newer">←</button><button id="older">→</button></div></article>
-<article id="weekly" hidden><h2 data-t="weeklyTitle"></h2><label><span data-t="weeklyCrop"></span><select id="weeklyCrop"></select></label><button id="weeklyOpen" class="secondary" type="button" data-t="weeklyStart" disabled></button><form id="weeklyForm" class="weekly-panel" hidden><label><span data-t="weekStart"></span><input id="weekStart" type="date" required></label><label><span data-t="weeklyPhotos"></span><input id="weeklyFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label><p data-t="weeklyPhotoHelp"></p><div id="weeklyPhotoFields"></div><p id="weeklyError" class="weekly-error" role="alert"></p><button id="weeklySubmit" type="submit" data-t="weeklySubmit" disabled></button><button id="weeklyClose" class="secondary" type="button" data-t="weeklyCancel"></button></form><div id="weeklyHistory"></div></article>
+</article><article id="past" hidden><h2 data-t="history"></h2><input type="search" id="search"><div id="matches"></div><div id="historyKinds" role="tablist"><button id="historyDisease" type="button" data-t="historyDisease" aria-pressed="true"></button><button id="historyHealth" type="button" data-t="historyHealth" aria-pressed="false"></button></div><div id="history"></div><div class="row"><button id="newer">←</button><button id="older">→</button></div></article>
+<article id="weekly" hidden><h2 data-t="weeklyTitle"></h2><label><span data-t="weeklyCrop"></span><select id="weeklyCrop"></select></label><button id="weeklyOpen" class="secondary" type="button" data-t="weeklyStart" disabled></button><form id="weeklyForm" class="weekly-panel" hidden><label><span data-t="weekStart"></span><input id="weekStart" type="date" required></label><p data-t="weeklyCaptureHint"></p><div id="weeklyCamera" class="weekly-camera" hidden><video id="weeklyVideo" playsinline muted></video><div class="weekly-viewfinder" aria-hidden="true"></div></div><p id="weeklyCaptureStatus" role="status"></p><button id="weeklyCaptureStart" type="button" data-t="weeklyCaptureStart"></button><label><span data-t="weeklyUploadFallback"></span><input id="weeklyFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="weeklyPhotoFields"></div><p id="weeklyError" class="weekly-error" role="alert"></p><button id="weeklyRetake" type="button" class="secondary" data-t="weeklyRetake" hidden></button><button id="weeklySubmit" type="submit" data-t="weeklySubmit" disabled></button><button id="weeklyClose" class="secondary" type="button" data-t="weeklyCancel"></button></form><div id="weeklyHistory"></div></article>
 <article id="chart" hidden><h2 data-t="chart"></h2><div id="chartCapture"></div><p data-t="calibrate"></p><p id="leafGuide"></p>
 <input id="chartStage"><canvas hidden id="samples"></canvas><p id="sampleStep"></p><button id="clearSamples" class="secondary" data-t="reset"></button><div id="shades"></div><p id="estimate" role="status"></p><p data-t="nutrition"></p><a href="https://www.ricetoday.irri.org/fertile-progress/" rel="noreferrer" target="_blank">IRRI ↗</a></article>
 <article id="help" hidden><h2 data-t="help"></h2><p data-t="tip"></p><p data-t="privacy"></p><p data-t="verify"></p><p data-t="soil"></p>

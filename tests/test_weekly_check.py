@@ -105,13 +105,21 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
     def metadata_for(week_start):
         return json.dumps({
             "week_start": week_start.isoformat(),
+            "capture_mode": "fixed_burst",
             "captures": [
-                {"leaf_tag": "leaf-1", "view": "face_on", "leaf_side": "upper",
-                 "lighting": "indirect_daylight", "distance_cm": 30},
-                {"leaf_tag": "leaf-2", "view": "face_on", "leaf_side": "upper",
-                 "lighting": "indirect_daylight", "distance_cm": 30},
+                {"leaf_tag": f"frame-{index + 1}", "view": "face_on", "leaf_side": "upper",
+                 "lighting": "indirect_daylight", "distance_cm": 30,
+                 "captured_at": (datetime.combine(week_start, datetime.min.time(), tzinfo=timezone.utc)
+                                 + timedelta(seconds=index)).isoformat()}
+                for index in range(5)
             ],
         })
+
+    def files_for(first, second):
+        return [
+            ("files", (f"frame-{index + 1}.png", first if index % 2 == 0 else second, "image/png"))
+            for index in range(5)
+        ]
 
     with TestClient(create_app(factory, tmp_path / "uploads", UnknownPredictor())) as client:
         crop = client.post("/crops", headers=auth,
@@ -123,18 +131,17 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
             files=[("files", ("leaf-1.png", first_buffer.getvalue(), "image/png"))],
         )
         assert rejected.status_code == 422
+        previous_week = current_monday - timedelta(days=7)
         response = client.post(
             "/crop-monitoring/weekly",
             headers=auth,
-            data={"crop_id": crop, "metadata": metadata_for(current_monday - timedelta(days=7))},
-            files=[
-                ("files", ("leaf-1.png", first_buffer.getvalue(), "image/png")),
-                ("files", ("leaf-2.png", second_buffer.getvalue(), "image/png")),
-            ],
+            data={"crop_id": crop, "metadata": metadata_for(previous_week)},
+            files=files_for(first_buffer.getvalue(), second_buffer.getvalue()),
         )
         assert response.status_code == 201, response.text
         result = response.json()
-        assert result["photo_count"] == 2
+        assert result["photo_count"] == 5
+        assert result["captured_at"].startswith(previous_week.isoformat())
         assert result["report"]["crop_condition"] == "Unable to assess"
         assert result["report"]["disease"] == "Possible disease detected"
 
@@ -142,10 +149,7 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
             "/crop-monitoring/weekly",
             headers=auth,
             data={"crop_id": crop, "metadata": metadata_for(current_monday)},
-            files=[
-                ("files", ("leaf-1.png", first_buffer.getvalue(), "image/png")),
-                ("files", ("leaf-2.png", second_buffer.getvalue(), "image/png")),
-            ],
+            files=files_for(first_buffer.getvalue(), second_buffer.getvalue()),
         )
         assert latest.status_code == 201, latest.text
         assert latest.json()["report"]["growth"] == "Insufficient data"
@@ -153,7 +157,8 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
         history = client.get(f"/crop-monitoring/weekly/{crop}", headers=auth)
         assert len(history.json()["reports"]) == 2
         assert history.json()["reports"][0]["week_start"] == current_monday.isoformat()
-        assert len(history.json()["reports"][0]["photo_ids"]) == 2
+        assert len(history.json()["reports"][0]["photo_ids"]) == 5
+        assert history.json()["reports"][0]["captured_at"].startswith(current_monday.isoformat())
         daily = client.get(f"/crop-monitoring/history/{crop}", headers=auth).json()
         assert daily["total"] == 0
         assert daily["records"] == []
@@ -164,9 +169,16 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
             "/crop-monitoring/weekly",
             headers=auth,
             data={"crop_id": crop, "metadata": metadata_for(current_monday)},
-            files=[
-                ("files", ("leaf-1.png", first_buffer.getvalue(), "image/png")),
-                ("files", ("leaf-2.png", second_buffer.getvalue(), "image/png")),
-            ],
+            files=files_for(first_buffer.getvalue(), second_buffer.getvalue()),
         )
         assert duplicate.status_code == 409
+
+        manual_metadata = json.loads(metadata_for(current_monday - timedelta(days=14)))
+        manual_metadata["capture_mode"] = "manual"
+        manual = client.post(
+            "/crop-monitoring/weekly",
+            headers=auth,
+            data={"crop_id": crop, "metadata": json.dumps(manual_metadata)},
+            files=[("files", ("same.png", first_buffer.getvalue(), "image/png")) for _ in range(5)],
+        )
+        assert manual.status_code == 422
