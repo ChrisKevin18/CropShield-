@@ -905,6 +905,20 @@ const messages = {
  ]
 };
 Object.assign(messages,{
+ "weeklyNav": [
+  "Weekly",
+  "साप्ताहिक",
+  "ವಾರದ",
+  "వారపు",
+  "ആഴ്ചയിലെ"
+ ],
+ "weeklyTitle": [
+  "Weekly crop check",
+  "साप्ताहिक फसल जाँच",
+  "ವಾರದ ಬೆಳೆ ಪರಿಶೀಲನೆ",
+  "వారపు పంట తనిఖీ",
+  "ആഴ്ചയിലെ വിള പരിശോധന"
+ ],
  "weeklyStart": [
   "Start weekly crop check",
   "साप्ताहिक फसल जाँच शुरू करें",
