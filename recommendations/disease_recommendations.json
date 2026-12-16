@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "maize::maydis leaf blight": {
+      "crop": "Maize",
+      "disease_name": "Maydis Leaf Blight",
+      "symptoms": [
+        "Tan to brown elongated lesions can merge and damage broad areas of the leaf."
+      ],
+      "possible_causes": [
+        "Southern corn leaf blight is a fungal disease caused by Bipolaris maydis."
+      ],
+      "management": [
+        "Scout affected leaves across the plot and record how far lesions have advanced."
+      ],
+      "prevention": [
+        "Choose locally adapted resistant hybrids and rotate away from maize where practical."
+      ],
+      "precautions": [
+        "Confirm the leaf blight type with local extension before selecting treatment."
+      ],
+      "sources": [
+        "https://ask.ifas.ufl.edu/publication/PP391",
+        "https://plantdiseasehandbook.tamu.edu/food-crops/cereal-crops/corn/"
+      ]
+    },
+    "maize::turcicum leaf blight": {
+      "crop": "Maize",
+      "disease_name": "Turcicum Leaf Blight",
+      "symptoms": [
+        "Long gray-green or tan lesions can first appear on lower leaves and later reach the upper canopy."
+      ],
+      "possible_causes": [
+        "Northern corn leaf blight is caused by Exserohilum turcicum."
+      ],
+      "management": [
+        "Scout lower and upper leaves and track disease around the ear leaf."
+      ],
+      "prevention": [
+        "Use resistant cultivars and rotate out of maize in fields with a history of the disease."
+      ],
+      "precautions": [
+        "Confirm diagnosis when lesions resemble other maize leaf blights."
+      ],
+      "sources": [
+        "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/corn-northern-corn-leaf-blight",
+        "https://plantdiseasehandbook.tamu.edu/food-crops/cereal-crops/corn/"
+      ]
+    },
+    "maize::curvularia leaf spot": {
+      "crop": "Maize",
+      "disease_name": "Curvularia Leaf Spot",
+      "symptoms": [
+        "Numerous very small tan spots can develop on the leaf surface."
+      ],
+      "possible_causes": [
+        "A Curvularia fungal infection can develop from contaminated maize residue."
+      ],
+      "management": [
+        "Inspect several leaves and ask extension to confirm the cause if the spots spread."
+      ],
+      "prevention": [
+        "Use crop rotation and appropriate residue management where the disease recurs."
+      ],
+      "precautions": [
+        "Small spots can also come from unrelated disease or material on the leaf surface."
+      ],
+      "sources": [
+        "https://guide.utcrops.com/corn/foliar-disease/curvularia-leaf-spot/",
+        "https://crops.extension.iastate.edu/post/curvularia-leaf-spot-or-something-else",
+        "https://publications.mgcafe.uky.edu/sites/publications.ca.uky.edu/files/id139.pdf#page=68"
+      ]
+    },
+    "maize::sorghum downy mildew": {
+      "crop": "Maize",
+      "disease_name": "Sorghum Downy Mildew",
+      "symptoms": [
+        "Maize leaves may show pale stripes and a whitish downy appearance under humid conditions."
+      ],
+      "possible_causes": [
+        "The disease can be caused by Peronosclerospora sorghi in maize."
+      ],
+      "management": [
+        "Ask local extension to confirm systemic infection and advise on removal of confirmed affected plants."
+      ],
+      "prevention": [
+        "Use locally recommended resistant hybrids in fields with a history of downy mildew."
+      ],
+      "precautions": [
+        "Symptoms can resemble other causes of leaf striping, so confirm the cause before action."
+      ],
+      "sources": [
+        "https://tnagriculture.in/common_portal/assets/uploads/desk/crop-production-guide-2020.pdf#page=126",
+        "https://www.sciencedirect.com/science/article/pii/S0261219412002384"
+      ]
+    },
+    "maize::aphid": {
+      "crop": "Maize",
+      "disease_name": "Aphid",
+      "symptoms": [
+        "Clusters of small sap-feeding insects can occur in whorls or near tassels. Heavy infestations can leave sticky honeydew."
+      ],
+      "possible_causes": [
+        "Aphids colonize maize and feed on plant sap."
+      ],
+      "management": [
+        "Scout multiple plants and record colony size and whether natural enemies are present."
+      ],
+      "prevention": [
+        "Preserve natural enemies and monitor at-risk fields around tasseling."
+      ],
+      "precautions": [
+        "Treatment decisions depend on local thresholds, crop stage, and field stress."
+      ],
+      "sources": [
+        "https://extension.usu.edu/vegetableguide/sweet-corn/corn-leaf-aphid",
+        "https://farmdoc.illinois.edu/field-crop-production/corn-leaf-aphids-when-to-scout-and-what-to-expect.html"
+      ]
+    },
+    "maize::fall armyworm": {
+      "crop": "Maize",
+      "disease_name": "Fall Armyworm",
+      "symptoms": [
+        "Fresh feeding holes and debris in the whorl can accompany active caterpillars."
+      ],
+      "possible_causes": [
+        "Fall armyworm larvae feed in maize whorls and on developing leaves."
+      ],
+      "management": [
+        "Scout across the field and check damaged whorls for live larvae and fresh feeding."
+      ],
+      "prevention": [
+        "Monitor early, use locally recommended planting practices, and conserve natural enemies."
+      ],
+      "precautions": [
+        "Check for active feeding before selecting management. Consult local extension about thresholds and options."
+      ],
+      "sources": [
+        "https://www.fao.org/fileadmin/templates/fcc/Fall_Armyworm/web_guidance-note-2.pdf#page=1",
+        "https://www.fao.org/pest-and-pesticide-management/integrated-pest-management/fall-armyworm/en"
+      ]
+    },
+    "rice::bacterial leaf blight": {
+      "crop": "Rice",
+      "disease_name": "Bacterial Leaf Blight",
+      "symptoms": [
+        "Water-soaked areas can start along leaf margins and progress into yellow or straw-colored lesions."
+      ],
+      "possible_causes": [
+        "Bacterial leaf blight is caused by Xanthomonas oryzae pv. oryzae."
+      ],
+      "management": [
+        "Scout leaf margins on several plants and seek local confirmation if the damage is spreading."
+      ],
+      "prevention": [
+        "Use locally suitable resistant varieties and avoid excessive nitrogen."
+      ],
+      "precautions": [
+        "Different rice diseases can produce streaking or leaf drying. Request a field diagnosis before treatment."
+      ],
+      "sources": [
+        "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_3.html",
+        "https://agritech.tnau.ac.in/ta/crop_protection/crop_pdf/rice.pdf#page=12"
+      ]
+    },
+    "rice::brown spot": {
+      "crop": "Rice",
+      "disease_name": "Brown Spot",
+      "symptoms": [
+        "Brown round to oval lesions can form on leaves. Some have a lighter center."
+      ],
+      "possible_causes": [
+        "A fungal infection causes brown spot, and nutrient stress can increase risk."
+      ],
+      "management": [
+        "Scout several plants and review soil fertility and field stress with a local adviser."
+      ],
+      "prevention": [
+        "Use certified healthy seed, maintain balanced fertility, and consider locally recommended resistant varieties."
+      ],
+      "precautions": [
+        "Confirm brown spot before assuming leaf discoloration is due to a fertilizer deficiency."
+      ],
+      "sources": [
+        "https://doa.gov.lk/rrdi_ricediseases_brownspot/",
+        "https://apps.lucidcentral.org/ppp_v9/text/web_full/entities/rice_brown_leaf_spot_427.htm"
+      ]
+    },
+    "rice::false smut": {
+      "crop": "Rice",
+      "disease_name": "False Smut",
+      "symptoms": [
+        "Affected grains on a panicle can turn into velvety yellow, green, or dark spore masses."
+      ],
+      "possible_causes": [
+        "False smut is a fungal infection associated with flowering and grain development."
+      ],
+      "management": [
+        "Inspect panicles across the plot and consult locally recommended sanitation practices for infected grain."
+      ],
+      "prevention": [
+        "Use healthy seed, manage nitrogen inputs, and follow locally recommended planting timing."
+      ],
+      "precautions": [
+        "Provide clear panicle photographs for diagnosis. Plan field work to avoid disturbing wet, infected plants."
+      ],
+      "sources": [
+        "https://agritech.tnau.ac.in/expert_system/paddy/cpdisfalsegraindis.html",
+        "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2020/Press%20note%20-%20Rice%20False%20smut%20-%20English.pdf#page=1"
+      ]
+    },
+    "rice::sheath blight": {
+      "crop": "Rice",
+      "disease_name": "Sheath Blight",
+      "symptoms": [
+        "Water-soaked or gray lesions commonly start on lower sheaths near the water line. Lesions can spread upward."
+      ],
+      "possible_causes": [
+        "The fungus Rhizoctonia solani causes sheath blight. Dense stands and excessive nitrogen can increase risk."
+      ],
+      "management": [
+        "Scout lower sheaths and check how far lesions have risen in the canopy."
+      ],
+      "prevention": [
+        "Use locally appropriate plant spacing and balanced nitrogen management."
+      ],
+      "precautions": [
+        "Provide a view of the lower sheath for confirmation before selecting a management action."
+      ],
+      "sources": [
+        "https://agritech.tnau.ac.in/expert_system/paddy/cpdissheathblight.html",
+        "https://agritech.tnau.ac.in/ta/crop_protection/crop_pdf/rice.pdf#page=12"
+      ]
+    },
+    "rice::rice skipper": {
+      "crop": "Rice",
+      "disease_name": "Rice Skipper",
+      "symptoms": [
+        "Caterpillar feeding removes strips of leaf tissue. Larvae or pupae may be present on damaged leaves."
+      ],
+      "possible_causes": [
+        "Rice skipper larvae feed on rice leaf blades."
+      ],
+      "management": [
+        "Inspect several leaves for larvae, active feeding, and natural enemies."
+      ],
+      "prevention": [
+        "Conserve predators and parasitoids that help control skipper populations."
+      ],
+      "precautions": [
+        "Confirm that skipper larvae are present and assess actual feeding before choosing treatment."
+      ],
+      "sources": [
+        "https://www.agritech.tnau.ac.in/expert_system/paddy/cppests_skipper.html",
+        "https://www.agritech.tnau.ac.in/pdf/6.pdf#page=6"
+      ]
+    },
+    "rice::white stem borer": {
+      "crop": "Rice",
+      "disease_name": "White Stem Borer",
+      "symptoms": [
+        "Stem borer damage can produce dry central shoots early and pale empty panicles later."
+      ],
+      "possible_causes": [
+        "White stem borer larvae tunnel into rice plants."
+      ],
+      "management": [
+        "Look for tunneling, larvae, or egg masses and seek confirmation of the borer species."
+      ],
+      "prevention": [
+        "Manage infested stubble and conserve resident natural enemies."
+      ],
+      "precautions": [
+        "White panicles alone are insufficient to identify the stem borer species."
+      ],
+      "sources": [
+        "https://apps.lucidcentral.org/pppw_v11/text/web_full/entities/rice_white_stem_borer_411.htm",
+        "https://keyserver.lucidcentral.org/key-server/data/0e090d01-0209-460e-810c-0d060708030c/media/Html/Stem_borer.htm"
+      ]
+    },
+    "rice::yellow stem borer": {
+      "crop": "Rice",
+      "disease_name": "Yellow Stem Borer",
+      "symptoms": [
+        "Dry central shoots can appear during vegetative growth. Later injury can produce pale panicles with empty grains."
+      ],
+      "possible_causes": [
+        "Yellow stem borer larvae tunnel into rice stems and feed on internal tissues."
+      ],
+      "management": [
+        "Check affected tillers and scout for egg masses. Ask local extension about locally recommended monitoring."
+      ],
+      "prevention": [
+        "Conserve natural enemies and use locally suitable resistant varieties where available."
+      ],
+      "precautions": [
+        "Confirm the species before selecting species-specific monitoring or control."
+      ],
+      "sources": [
+        "https://www.agritech.tnau.ac.in/expert_system/paddy/cppests_SB.html",
+        "https://keyserver.lucidcentral.org/key-server/data/0e090d01-0209-460e-810c-0d060708030c/media/Html/Stem_borer.htm"
+      ]
+    },
+    "rice::rice blast": {
+      "crop": "Rice",
+      "disease_name": "Rice Blast",
+      "symptoms": ["Leaf spots can elongate into tapered lesions with pale gray centers and darker edges. Nearby lesions can merge."],
+      "possible_causes": ["Rice blast is caused by a fungal infection. Wet conditions and high nitrogen can favor outbreaks."],
+      "management": ["Check leaves and panicle necks across the field.", "Review nitrogen inputs with local extension staff and avoid excess nitrogen."],
+      "prevention": ["Choose locally recommended blast-resistant cultivars."],
+      "precautions": ["Confirm the diagnosis in the field before any crop-protection treatment. Symptoms and resistance vary by variety."],
+      "sources": [
+        "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_1.html",
+        "https://www.agritech.tnau.ac.in/crop_protection/rice_diseases/another%20methods_rice_1.html"
+      ]
+    },
+    "rice::leaf scald": {
+      "crop": "Rice",
+      "disease_name": "Leaf Scald",
+      "symptoms": ["Banded tan and brown lesions commonly begin at the tips or edges of leaves.", "Damaged tissue can merge and dry out."],
+      "possible_causes": ["A fungal infection associated with infected seed or crop residue. Extended leaf wetness can favor disease."],
+      "management": ["Confirm the cause of tip and edge injury with a local crop adviser.", "Review fertilizer use and irrigation management."],
+      "prevention": ["Start with healthy seed, avoid excessive nitrogen, and consider locally appropriate rotation."],
+      "precautions": ["Similar tip injury can have different causes. Use field symptoms and local advice to guide treatment choices."],
+      "sources": [
+        "https://www.agritech.tnau.ac.in/crop_protection/rice_diseases/rice_10.html",
+        "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/878074/1/doc255.pdf#page=83"
+      ]
+    },
+    "rice::rice leaffolder": {
+      "crop": "Rice",
+      "disease_name": "Rice Leaffolder",
+      "symptoms": ["Leaves fold lengthwise and can show whitish feeding patches. Larvae or their droppings can be found inside folds."],
+      "possible_causes": ["Leaffolder caterpillars feed from inside folded rice leaves. Excess nitrogen can favor higher pest populations."],
+      "management": ["Open folded leaves to check for live caterpillars and scout several locations.", "Conserve natural enemies and discuss the observed damage with local extension staff."],
+      "prevention": ["Use locally suited cultivars and avoid excess nitrogen. Maintain practices that conserve beneficial organisms."],
+      "precautions": ["Confirm active feeding and assess crop growth stage before deciding on treatment."],
+      "sources": [
+        "https://www.agritech.tnau.ac.in/org_farm/orgfarm_agripest_rice.html",
+        "https://www.philrice.gov.ph/wp-content/uploads/2023/02/Field-Guide_-Harmful-and-useful-organisms-in-Philippine-rice-fields-Insects-and-Non-insects.pdf#page=12"
+      ]
+    },
+    "rice::rice tungro": {
+      "crop": "Rice",
+      "disease_name": "Rice Tungro",
+      "symptoms": ["Plants can be stunted with fewer tillers and yellow to orange leaf discoloration."],
+      "possible_causes": ["Tungro-associated rice viruses are carried between plants by green leafhoppers."],
+      "management": ["Scout affected patches and nearby plants for green leafhoppers.", "Ask local extension staff to confirm the diagnosis and advise on preventing further spread."],
+      "prevention": ["Choose locally recommended tolerant or resistant varieties, coordinate planting dates with neighboring farms, and manage infected stubble after harvest."],
+      "precautions": ["Leaf yellowing has several causes. Seek confirmation before acting, especially when symptoms are widespread."],
+      "sources": [
+        "https://www.pinoyrice.com/tungro/",
+        "https://keyserver.lucidcentral.org/key-server/data/0e090d01-0209-460e-810c-0d060708030c/media/Html/Tungro.htm"
+      ]
+    },
+    "wheat::leaf rust": {
+      "crop": "Wheat",
+      "disease_name": "Leaf Rust",
+      "symptoms": ["Scattered or clustered raised orange-brown pustules on leaves, often on the upper surface."],
+      "possible_causes": ["Infection by the wheat leaf rust fungus. Spores spread by wind and can originate in volunteer wheat."],
+      "management": ["Scout multiple field locations and check the upper leaves.", "Request local crop protection advice if rust is spreading."],
+      "prevention": ["Select locally recommended resistant wheat cultivars.", "Manage susceptible volunteer wheat between crops."],
+      "precautions": ["Confirm the rust species and consult local extension guidance before choosing any treatment."],
+      "sources": [
+        "https://agriculture.vic.gov.au/biosecurity/plant-diseases/grain-pulses-and-cereal-diseases/leaf-rust-of-wheat",
+        "https://ipm.ucanr.edu/agriculture/small-grains/leaf-rusts-of-wheat-and-barley-crown-rust-of-oats/"
+      ]
+    },
+    "wheat::nitrogen deficiency": {
+      "crop": "Wheat",
+      "disease_name": "Nitrogen Deficiency",
+      "symptoms": ["Older leaves become pale green or yellow, often from the tip toward the base. Growth can be stunted."],
+      "possible_causes": ["Insufficient available nitrogen. Saturated soil can contribute to nitrogen losses."],
+      "management": ["Use crop tissue testing and field history to investigate the symptoms.", "Discuss timing and crop nitrogen needs with a local agronomist."],
+      "prevention": ["Plan nitrogen inputs for the local field conditions and crop growth stage.", "Review drainage and nitrogen management after waterlogging."],
+      "precautions": ["Check for other causes of yellowing before changing fertilizer inputs."],
+      "sources": [
+        "https://cropwatch.unl.edu/management/soil-fertility/nutrient-deficiencies-wheat/",
+        "https://extension.umn.edu/agriculture/crop-production/small-grains/yellow-wheat",
+        "https://extension.psu.edu/mid-season-crop-tissue-testing"
+      ]
+    }
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "architecture": "crop_specific",
+  "rationale": "Require the known crop at inference. Rice has two acquisition sources with distinct backgrounds; maize comes from the much smaller field collection, and wheat comes from two labeled leaf studies. Separate within-crop classifiers avoid imposing a shared crop decision based on those collection differences and keep rare conditions from competing across crops.",
+  "folders": [
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Healthy",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Insect",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Leaf scald",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/rice",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Blast",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Leaffolder",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Stripes",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Tungro",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-2/After Augmentation/Healthy",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-2/After Augmentation/Leaf scald",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Augmented Dataset/Part-2/After Augmentation/Rice Blast",
+      "exclude_reason": "Offline augmented copies are reserved for inspection to keep their image lineage out of validation and test. Training uses online augmentation."
+    },
+    {
+      "crop": "Rice",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Healthy",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Insect",
+      "exclude_reason": "Broad damage folder without a verified pest identity, kept for source inspection."
+    },
+    {
+      "crop": "Rice",
+      "condition": "Leaf Scald",
+      "category": "disease",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Leaf Scald",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Rice",
+      "exclude_reason": "Folder identifies the crop only and provides no health or condition label."
+    },
+    {
+      "crop": "Rice",
+      "condition": "Rice Blast",
+      "category": "disease",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Rice Blast",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "Rice Leaffolder",
+      "category": "pest",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Rice Leaffolder",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Rice Stripes",
+      "exclude_reason": "Source folder provides a visual description without a verified cause or disease identity."
+    },
+    {
+      "crop": "Rice",
+      "condition": "Rice Tungro",
+      "category": "disease",
+      "dataset": "Rice Dataset",
+      "folder": "Rice Dataset/Original Dataset/Rice Tungro",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Maize",
+      "condition": "Maydis Leaf Blight",
+      "category": "disease",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Disease/01_maydis_leaf_blight",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Maize",
+      "condition": "Turcicum Leaf Blight",
+      "category": "disease",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Disease/02_turcicum_leaf_blight",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Maize",
+      "condition": "Curvularia Leaf Spot",
+      "category": "disease",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Disease/03_curvularia_leaf_spot",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Maize",
+      "condition": "Sorghum Downy Mildew",
+      "category": "disease",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Disease/04_sorghum_downy_mildew",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Maize",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Healthy",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Maize",
+      "condition": "Aphid",
+      "category": "pest",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Insect-pests/01_aphid",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Insect-pests/02_fall_armyworm",
+      "exclude_reason": "Archive reference images center on ears, silks, and larvae. Leaf-feeding symptoms are mapped from the separate FAW symptoms folder."
+    },
+    {
+      "crop": "Maize",
+      "condition": "Fall Armyworm",
+      "category": "pest",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Maize/Insect-pests/03_FAW_symptoms",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "Bacterial Leaf Blight",
+      "category": "disease",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Disease/01_Bacterial_leaf_blight",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "Brown Spot",
+      "category": "disease",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Disease/02_Brown_spot",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Disease/03_False_smut",
+      "exclude_reason": "Archive examples show panicle and grain symptoms. The initial model scope is leaf photography."
+    },
+    {
+      "crop": "Rice",
+      "condition": "Sheath Blight",
+      "category": "disease",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Disease/04_leaf_sheath_blight",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Healthy",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "Rice Leaffolder",
+      "category": "pest",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Insect-pests/05_Leaf_folder",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "Rice Skipper",
+      "category": "pest",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Insect-pests/06_Rice_skipper",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "White Stem Borer",
+      "category": "pest",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Insect-pests/07_White_stem_borer",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Rice",
+      "condition": "Yellow Stem Borer",
+      "category": "pest",
+      "dataset": "Rice_and_Maize_Dataset",
+      "folder": "Rice/Insect-pests/08_Yellow_stem_borer",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "th422bg4yd-1",
+      "folder": "Ndeficient.zip.contents/Ndeficient/test/control",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Nitrogen Deficiency",
+      "category": "nutrient_deficiency",
+      "dataset": "th422bg4yd-1",
+      "folder": "Ndeficient.zip.contents/Ndeficient/test/deficiency",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "th422bg4yd-1",
+      "folder": "Ndeficient.zip.contents/Ndeficient/train/control",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Nitrogen Deficiency",
+      "category": "nutrient_deficiency",
+      "dataset": "th422bg4yd-1",
+      "folder": "Ndeficient.zip.contents/Ndeficient/train/deficiency",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "th422bg4yd-1",
+      "folder": "Ndeficient.zip.contents/Ndeficient/val/control",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Nitrogen Deficiency",
+      "category": "nutrient_deficiency",
+      "dataset": "th422bg4yd-1",
+      "folder": "Ndeficient.zip.contents/Ndeficient/val/deficiency",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "th422bg4yd-1",
+      "folder": "WheatLeafRust.zip.contents/WheatLeafRust/test/control",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Leaf Rust",
+      "category": "disease",
+      "dataset": "th422bg4yd-1",
+      "folder": "WheatLeafRust.zip.contents/WheatLeafRust/test/diseased",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "th422bg4yd-1",
+      "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/control",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Leaf Rust",
+      "category": "disease",
+      "dataset": "th422bg4yd-1",
+      "folder": "WheatLeafRust.zip.contents/WheatLeafRust/train/diseased",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Healthy",
+      "category": "healthy",
+      "dataset": "th422bg4yd-1",
+      "folder": "WheatLeafRust.zip.contents/WheatLeafRust/val/control",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "Wheat",
+      "condition": "Leaf Rust",
+      "category": "disease",
+      "dataset": "th422bg4yd-1",
+      "folder": "WheatLeafRust.zip.contents/WheatLeafRust/val/diseased",
+      "exclude_reason": ""
+    },
+    {
+      "crop": "",
+      "condition": "",
+      "category": "",
+      "dataset": "Winter Wheat Leaf Images Dataset",
+      "folder": "Winter Wheat Leaf Images Dataset/Wheat Dataset",
+      "exclude_reason": "Unlabeled archive reserved for inspection at the user's direction."
+    }
+  ],
+  "paths": []
+}

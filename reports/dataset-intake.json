@@ -1,0 +1,119 @@
+{
+  "method": "ZIP directory entries",
+  "verification_scope": "Archive structure, stored entry sizes and filenames",
+  "free_bytes": 65568636928,
+  "archives": [
+    {
+      "archive": "Rice Dataset.zip",
+      "bytes_on_disk": 2328978900,
+      "status": "central_directory_readable",
+      "file_entries": 21305,
+      "uncompressed_bytes": 3377286773,
+      "image_extension_entries": 21305,
+      "extension_counts": {
+        ".jpeg": 18536,
+        ".jpg": 2769
+      },
+      "image_directory_count": 19,
+      "largest_image_directories": {
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Healthy": 3000,
+        "Rice Dataset/Augmented Dataset/Part-2/After Augmentation/Rice Blast": 2312,
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Blast": 2138,
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Insect": 2084,
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Stripes": 1818,
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Tungro": 1784,
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Leaf scald": 1759,
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/Rice Leaffolder": 1658,
+        "Rice Dataset/Augmented Dataset/Part-2/After Augmentation/Healthy": 995,
+        "Rice Dataset/Augmented Dataset/Part-2/After Augmentation/Leaf scald": 860,
+        "Rice Dataset/Original Dataset/Rice Blast": 696,
+        "Rice Dataset/Original Dataset/Healthy": 603,
+        "Rice Dataset/Original Dataset/Leaf Scald": 421,
+        "Rice Dataset/Original Dataset/Insect": 281,
+        "Rice Dataset/Original Dataset/Rice Stripes": 266,
+        "Rice Dataset/Original Dataset/Rice Leaffolder": 247,
+        "Rice Dataset/Original Dataset/Rice Tungro": 239,
+        "Rice Dataset/Augmented Dataset/Part-1/After Augmentation/rice": 128,
+        "Rice Dataset/Original Dataset/Rice": 16
+      },
+      "top_level_entries": {
+        "Rice Dataset": 21305
+      },
+      "potential_annotations_or_nested_archives": []
+    },
+    {
+      "archive": "Rice_and_Maize_Dataset.zip",
+      "bytes_on_disk": 970886204,
+      "status": "central_directory_readable",
+      "file_entries": 852,
+      "uncompressed_bytes": 976363613,
+      "image_extension_entries": 852,
+      "extension_counts": {
+        ".jpg": 852
+      },
+      "image_directory_count": 17,
+      "largest_image_directories": {
+        "Rice/Insect-pests/07_White_stem_borer": 52,
+        "Maize/Disease/01_maydis_leaf_blight": 50,
+        "Maize/Disease/02_turcicum_leaf_blight": 50,
+        "Maize/Disease/03_curvularia_leaf_spot": 50,
+        "Maize/Disease/04_sorghum_downy_mildew": 50,
+        "Maize/Healthy": 50,
+        "Maize/Insect-pests/01_aphid": 50,
+        "Maize/Insect-pests/02_fall_armyworm": 50,
+        "Maize/Insect-pests/03_FAW_symptoms": 50,
+        "Rice/Disease/01_Bacterial_leaf_blight": 50,
+        "Rice/Disease/02_Brown_spot": 50,
+        "Rice/Disease/03_False_smut": 50,
+        "Rice/Disease/04_leaf_sheath_blight": 50,
+        "Rice/Healthy": 50,
+        "Rice/Insect-pests/05_Leaf_folder": 50,
+        "Rice/Insect-pests/06_Rice_skipper": 50,
+        "Rice/Insect-pests/08_Yellow_stem_borer": 50
+      },
+      "top_level_entries": {
+        "Rice": 452,
+        "Maize": 400
+      },
+      "potential_annotations_or_nested_archives": []
+    },
+    {
+      "archive": "th422bg4yd-1.zip",
+      "bytes_on_disk": 535483742,
+      "status": "central_directory_readable",
+      "file_entries": 2,
+      "uncompressed_bytes": 535468826,
+      "image_extension_entries": 0,
+      "extension_counts": {},
+      "image_directory_count": 0,
+      "largest_image_directories": {},
+      "top_level_entries": {
+        "WheatLeafRust.zip": 1,
+        "Ndeficient.zip": 1
+      },
+      "potential_annotations_or_nested_archives": [
+        "WheatLeafRust.zip",
+        "Ndeficient.zip"
+      ]
+    },
+    {
+      "archive": "Winter Wheat Leaf Images Dataset.zip",
+      "bytes_on_disk": 8081190031,
+      "status": "central_directory_readable",
+      "file_entries": 1081,
+      "uncompressed_bytes": 8346980998,
+      "image_extension_entries": 1081,
+      "extension_counts": {
+        ".jpg": 1081
+      },
+      "image_directory_count": 1,
+      "largest_image_directories": {
+        "Winter Wheat Leaf Images Dataset/Wheat Dataset": 1081
+      },
+      "top_level_entries": {
+        "Winter Wheat Leaf Images Dataset": 1081
+      },
+      "potential_annotations_or_nested_archives": []
+    }
+  ]
+}

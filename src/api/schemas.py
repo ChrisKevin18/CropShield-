@@ -1,0 +1,66 @@
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+class Payload(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
+
+
+class CropInput(Payload):
+    name: str = Field(min_length=1, max_length=100)
+    crop_type: str = Field(min_length=1, max_length=80)
+
+
+class CaseInput(Payload):
+    crop_type: str | None = Field(default=None, min_length=1, max_length=80)
+    symptoms: str | None = Field(default=None, max_length=4000)
+    duration_days: int | None = Field(default=None, ge=0, le=36500)
+    spreading: bool | None = None
+    other_leaves_affected: bool | None = None
+    previous_treatment: str | None = Field(default=None, max_length=4000)
+    observations: str | None = Field(default=None, max_length=4000)
+    consent_for_training: bool = False
+
+    @field_validator("consent_for_training", mode="before")
+    @classmethod
+    def explicit_consent(cls, value):
+        if type(value) is not bool:
+            raise ValueError("Use an explicit Boolean value for training consent.")
+        return value
+
+
+class CaseUpdate(CaseInput):
+    revision: int = Field(ge=1)
+
+
+class ReviewInput(Payload):
+    revision: int = Field(ge=1)
+    status: Literal["Under Expert Review", "Verified", "Unusable Image", "Insufficient Information"]
+    comments: str = Field(min_length=1, max_length=4000)
+    label: str | None = Field(default=None, max_length=164)
+    training_suitable: bool = False
+
+
+class CaptureInput(Payload):
+    weather_celsius: float | None = Field(None,ge=-100,le=70)
+    weather_time: str | None = Field(None,max_length=50)
+    stage: str | None = Field(None,max_length=120)
+    irrigation: str | None = Field(None,max_length=400)
+    fertilizer: str | None = Field(None,max_length=400)
+    soil_notes: str | None = Field(None,max_length=400)
+    recent_weather: str | None = Field(None,max_length=400)
+    excess_nitrogen: bool | None = None
+    symptoms: str | None = Field(None, max_length=4000)
+    previous_treatment: str | None = Field(None, max_length=4000)
+    observations: str | None = Field(None, max_length=4000)
+    duration_days: int | None = Field(None, ge=0, le=36500)
+    spreading: bool | None = None
+    other_leaves_affected: bool | None = None
+    wet_leaves: bool | None = None
+    waterlogged: bool | None = None
+    leaf_tag: str | None = Field(default=None, max_length=100)
+    view: Literal["face_on", "oblique"] | None = None
+    leaf_side: Literal["upper", "lower"] | None = None
+    lighting: Literal["indirect_daylight", "direct_sun", "artificial"] | None = None
+    distance_cm: float | None = Field(default=None, gt=0, le=10000)

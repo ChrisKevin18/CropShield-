@@ -1,0 +1,75 @@
+from hashlib import sha256
+from pathlib import Path
+
+import numpy as np
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+from config.config import REPORTS, VERSIONS, configure_tensorflow
+from config.io import read_json, safe_id, write_json
+from src.prediction.confidence_handler import assess, image_batch, inspect_ood, validate_ood_separation
+from src.training.data import dataset, records_for
+from src.training.model_builder import inference_model
+from src.training.train import predict_batches
+
+
+def evaluate_model(manifest_path, version, batch=16, ood_test=None):
+    version = safe_id(version)
+    output = VERSIONS / version
+    metadata = read_json(output / "model.json")
+    if sha256(Path(manifest_path).read_bytes()).hexdigest() != metadata["manifest_sha256"]:
+        raise ValueError("Evaluation requires the same immutable dataset manifest used for training.")
+    manifest = read_json(manifest_path)
+    labels, records = records_for(manifest, "test", metadata["scope"])
+    if labels != metadata["labels"]:
+        raise ValueError("Test classes do not match model classes.")
+    tf = configure_tensorflow()
+    inference = inference_model(tf, tf.keras.models.load_model(output / "classifier.keras", compile=False))
+    logits, embeddings, truth = predict_batches(inference, dataset(tf, manifest_path, records, labels, batch))
+    predicted = logits.argmax(axis=1)
+    indexes = list(range(len(labels)))
+    report = classification_report(truth, predicted, labels=indexes, target_names=labels,
+                                   output_dict=True, zero_division=0)
+    matrix = confusion_matrix(truth, predicted, labels=indexes)
+    assessments = [assess(logit, embedding, metadata["calibration"]) for logit, embedding in zip(logits, embeddings)]
+    accepted = np.array([not result[3] for result in assessments])
+    test_keys = sorted((row["sha256"], row.get("processed_sha256"), row["label"]) for row in records)
+    paths = inspect_ood(ood_test)
+    if ood_test and not paths:
+        raise ValueError("The OOD test directory has no quality-passing images.")
+    ood_hashes = sorted(sha256(path.read_bytes()).hexdigest() for path in paths)
+    reference = [*manifest["duplicate_reference"], *manifest["records"],
+                 *metadata["training_settings"]["ood_signatures"]]
+    validate_ood_separation(paths, reference, manifest["duplicate_radius"])
+    ood_accepts = 0
+    for offset in range(0, len(paths), batch):
+        raw, feature = inference(image_batch(paths[offset:offset + batch]), training=False)
+        ood_accepts += sum(not assess(x, y, metadata["calibration"])[3] for x, y in zip(raw.numpy(), feature.numpy()))
+    per_class = {label: {"total": int((truth == i).sum()), "accepted": int(((truth == i) & accepted).sum()),
+                         "correct_accepted": int(((truth == i) & (predicted == i) & accepted).sum())}
+                 for i, label in enumerate(labels)}
+    summary = {"version": version, "scope": metadata["scope"], "labels": labels,
+               "per_class_abstention": per_class,
+               "test_fingerprint": sha256(repr(test_keys).encode()).hexdigest(),
+               "manifest_sha256": metadata["manifest_sha256"], "observations": len(records),
+               "model_sha256": sha256((output / "classifier.keras").read_bytes()).hexdigest(),
+               "accuracy": float(accuracy_score(truth, predicted)), "classification_report": report,
+               "confusion_matrix": matrix.tolist(), "accepted": int(accepted.sum()),
+               "accepted_coverage": float(accepted.mean()),
+               "accepted_accuracy": float((truth[accepted] == predicted[accepted]).mean()) if accepted.any() else None,
+               "ood_test_fingerprint": sha256(repr(ood_hashes).encode()).hexdigest() if paths else None,
+               "ood_test_samples": len(paths), "ood_test_false_acceptance": ood_accepts / len(paths) if paths else None}
+    report_folder = REPORTS / "runs" / version
+    write_json(report_folder / "evaluation.json", summary)
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+    from sklearn.metrics import ConfusionMatrixDisplay
+
+    size = max(6, min(25, len(labels) * 0.8))
+    figure, axis = plt.subplots(figsize=(size, size))
+    ConfusionMatrixDisplay(matrix, display_labels=labels).plot(ax=axis, xticks_rotation=90, colorbar=False)
+    figure.tight_layout()
+    figure.savefig(report_folder / "confusion_matrix.png")
+    plt.close(figure)
+    write_json(output / "evaluation.json", summary)
+    return summary

@@ -1,0 +1,324 @@
+source,file,true,top_candidate,confidence,rejection_reasons
+Rice_and_Maize_Dataset,Rice/Disease/01_Bacterial_leaf_blight/01_Bacterial_leaf_blight_070.jpg,bacterial leaf blight,bacterial leaf blight,0.9980258263516708,
+Rice_and_Maize_Dataset,Rice/Disease/01_Bacterial_leaf_blight/01_Bacterial_leaf_blight_186.jpg,bacterial leaf blight,brown spot,0.8744964254451827,
+Rice_and_Maize_Dataset,Rice/Disease/01_Bacterial_leaf_blight/08ae6321-1c72-4429-a841-c738c5609a77.Jpg,bacterial leaf blight,bacterial leaf blight,0.8692792090967467,
+Rice_and_Maize_Dataset,Rice/Disease/01_Bacterial_leaf_blight/7ecb0779-46d5-40b5-bf17-7cca893bb9d2.Jpg,bacterial leaf blight,bacterial leaf blight,0.6903804923131799,out_of_distribution
+Rice_and_Maize_Dataset,Rice/Disease/01_Bacterial_leaf_blight/8d232687-318a-4d91-840e-163cdcfc706e.Jpg,bacterial leaf blight,bacterial leaf blight,0.39217687700940485,insufficient_confidence small_class_margin
+Rice_and_Maize_Dataset,Rice/Disease/01_Bacterial_leaf_blight/8e92b995-6e66-4934-9eb2-5252a7b239d3.Jpg,bacterial leaf blight,bacterial leaf blight,0.8647610537174698,photo_gate
+Rice_and_Maize_Dataset,Rice/Disease/01_Bacterial_leaf_blight/8f7af6a9-7488-4e99-8230-c139217b6f43.Jpg,bacterial leaf blight,bacterial leaf blight,0.9985520634421411,
+Rice_and_Maize_Dataset,Rice/Disease/02_Brown_spot/02_Brown_spot_003.jpg,brown spot,bacterial leaf blight,0.5296974419729585,insufficient_confidence photo_gate
+Rice_and_Maize_Dataset,Rice/Disease/02_Brown_spot/02_Brown_spot_032.jpg,brown spot,brown spot,0.9784614592887808,
+Rice_and_Maize_Dataset,Rice/Disease/02_Brown_spot/02_Brown_spot_054.jpg,brown spot,brown spot,0.5034838725896155,insufficient_confidence small_class_margin photo_gate
+Rice_and_Maize_Dataset,Rice/Disease/02_Brown_spot/02_Brown_spot_089.jpg,brown spot,brown spot,0.9885929838324734,
+Rice_and_Maize_Dataset,Rice/Disease/02_Brown_spot/3b426548-2b0f-4b6f-801d-d5500d942b43.Jpg,brown spot,brown spot,0.9642986317123328,
+Rice_and_Maize_Dataset,Rice/Disease/02_Brown_spot/3dce2e0d-a24c-4155-9cfc-cc33add3c41a.Jpg,brown spot,brown spot,0.9234652754849423,
+Rice_and_Maize_Dataset,Rice/Disease/02_Brown_spot/3e1d5f5a-9830-4ae9-b4fe-c7f2b4830921.Jpg,brown spot,brown spot,0.9942896402054233,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_129.jpg,healthy,healthy,0.5375318977069649,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_132.jpg,healthy,healthy,0.9689255918127709,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_159.jpg,healthy,healthy,0.7931850963095203,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_16.jpg,healthy,healthy,0.8152390704225986,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_169.jpg,healthy,healthy,0.8815232040405302,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_172.jpg,healthy,healthy,0.9863593742281174,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_173.jpg,healthy,healthy,0.9408120092916942,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_18.jpg,healthy,healthy,0.7684521374612869,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_186.jpg,healthy,rice blast,0.47321114381493673,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_189.jpg,healthy,rice blast,0.5434174532543941,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_190.jpg,healthy,healthy,0.8408517592618823,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_192.jpg,healthy,healthy,0.6808977442425094,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_196.jpg,healthy,healthy,0.8294815307658443,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_222.jpg,healthy,rice blast,0.6011465044930672,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_23.jpg,healthy,healthy,0.8618916541226888,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_234.jpg,healthy,healthy,0.4668128136418603,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_238.jpg,healthy,healthy,0.5901379758995192,insufficient_confidence out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_251.jpg,healthy,healthy,0.9848612387253308,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_253.jpg,healthy,rice blast,0.5329114211557499,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_263.jpg,healthy,healthy,0.870672779088442,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_268.jpg,healthy,healthy,0.9639767285304024,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_271.jpg,healthy,rice leaffolder,0.37238476318491026,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_276.jpg,healthy,healthy,0.7932703928581969,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_278.jpg,healthy,healthy,0.6589767084592068,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_287.jpg,healthy,healthy,0.9233943822470355,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_29.jpg,healthy,healthy,0.7974474052716286,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_301.jpg,healthy,healthy,0.9490950702861972,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_318.jpg,healthy,healthy,0.8949655880922035,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_339.jpg,healthy,healthy,0.9522496182981339,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_341.jpg,healthy,healthy,0.9830856141462039,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_342.jpg,healthy,rice tungro,0.9211741327218863,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_344.jpg,healthy,healthy,0.9702793862916812,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_355.jpg,healthy,healthy,0.9879284846633984,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_357.jpg,healthy,healthy,0.6473972164259434,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_379.jpg,healthy,rice tungro,0.3867646400287875,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_401.jpg,healthy,healthy,0.8910620817671767,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_403.jpg,healthy,healthy,0.9218276883944451,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_412.jpg,healthy,healthy,0.8094818745032256,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_414.jpg,healthy,healthy,0.6428767179326536,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_419.jpg,healthy,healthy,0.49216803369319423,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_427.jpg,healthy,rice blast,0.5109739201833348,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_434.jpg,healthy,healthy,0.8765164517387861,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_435.jpg,healthy,healthy,0.9810110128780858,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_437.jpg,healthy,healthy,0.9862043124880236,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_44.jpg,healthy,healthy,0.9502158023318679,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_447.jpg,healthy,healthy,0.9478823293366782,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_454.jpg,healthy,healthy,0.6529471397095351,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_464.jpg,healthy,healthy,0.463462581936037,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_467.jpg,healthy,healthy,0.7901194403426554,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_474.jpg,healthy,healthy,0.9851548571447561,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_475.jpg,healthy,healthy,0.9828805545536078,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_476.jpg,healthy,healthy,0.7194497591375673,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_480.jpg,healthy,healthy,0.5381794476843911,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_487.jpg,healthy,healthy,0.9025288082059402,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_499.jpg,healthy,healthy,0.7429479504751557,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_502.jpg,healthy,healthy,0.657254457259373,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_503.jpg,healthy,healthy,0.9928203245739279,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_507.jpg,healthy,healthy,0.9902887058531059,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_512.jpg,healthy,healthy,0.4386530817831886,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_516.jpg,healthy,healthy,0.9141039625104042,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_543.jpg,healthy,healthy,0.9303575644196426,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_554.jpg,healthy,healthy,0.6232792686590393,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_559.jpg,healthy,healthy,0.9771504934567014,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_560.jpg,healthy,healthy,0.9762050837066343,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_565.jpg,healthy,healthy,0.9010584691851431,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_566.jpg,healthy,rice blast,0.6615734639511114,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_569.jpg,healthy,rice blast,0.5620496974982582,insufficient_confidence photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_575.jpg,healthy,healthy,0.778838531986861,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_591.jpg,healthy,healthy,0.8461219312990336,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_598.jpg,healthy,healthy,0.4588217093200261,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_61.jpg,healthy,healthy,0.6070721837936974,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_63.jpg,healthy,healthy,0.9614184714837789,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_8.jpg,healthy,healthy,0.9380453870289096,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_93.jpg,healthy,healthy,0.9642440511428976,
+Rice Dataset,Rice Dataset/Original Dataset/Healthy/HL_99.jpg,healthy,healthy,0.9522819447510121,
+Rice_and_Maize_Dataset,Rice/Healthy/0f509ff2-f7c1-45ed-8d5c-3c292b303c7d.Jpg,healthy,healthy,0.8921361156821577,out_of_distribution
+Rice_and_Maize_Dataset,Rice/Healthy/1bad2c5e-41d8-490c-843f-b66ba22f6faf.Jpg,healthy,brown spot,0.39765094995320477,insufficient_confidence small_class_margin photo_gate
+Rice_and_Maize_Dataset,Rice/Healthy/1e0bce36-7f71-4ccc-b0dd-ee961680d1c5.Jpg,healthy,healthy,0.9455658945364118,out_of_distribution
+Rice_and_Maize_Dataset,Rice/Healthy/1febdccf-a713-4b7e-925c-7fbbc0fa1855.Jpg,healthy,healthy,0.5635605744333819,insufficient_confidence out_of_distribution
+Rice_and_Maize_Dataset,Rice/Healthy/2a4c7c35-22ef-4da6-b16b-27d535e6d4a2.Jpg,healthy,white stem borer,0.24884958063625068,insufficient_confidence small_class_margin out_of_distribution
+Rice_and_Maize_Dataset,Rice/Healthy/2c90dcf4-4ac4-4eac-b0a2-01f20f02847c.Jpg,healthy,healthy,0.8161705138515102,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_103.jpg,leaf scald,leaf scald,0.9469243930206352,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_107.jpg,leaf scald,leaf scald,0.45246884336200643,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_124.jpg,leaf scald,rice tungro,0.8223697770402079,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_147.jpg,leaf scald,leaf scald,0.878771689779916,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_149.jpg,leaf scald,leaf scald,0.3745446941409487,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_150.jpg,leaf scald,leaf scald,0.9831602356487951,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_151.jpg,leaf scald,rice tungro,0.4188581517225077,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_152.jpg,leaf scald,leaf scald,0.9112666512202635,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_154.jpg,leaf scald,leaf scald,0.9858815157360498,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_16.jpg,leaf scald,rice blast,0.44173602907677506,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_177.jpg,leaf scald,leaf scald,0.9959009713417127,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_178.jpg,leaf scald,leaf scald,0.8672878146671369,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_185.jpg,leaf scald,leaf scald,0.818432124231479,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_194.jpg,leaf scald,leaf scald,0.899429692559452,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_199.jpg,leaf scald,leaf scald,0.952584573242199,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_205.jpg,leaf scald,rice blast,0.5057911374969551,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_211.jpg,leaf scald,leaf scald,0.5165052459575522,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_212.jpg,leaf scald,rice blast,0.8074982442065143,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_221.jpg,leaf scald,rice tungro,0.5823981022011292,insufficient_confidence photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_223.jpg,leaf scald,leaf scald,0.7437452514964732,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_238.jpg,leaf scald,leaf scald,0.9988928848412921,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_240.jpg,leaf scald,leaf scald,0.9909574372379034,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_243.jpg,leaf scald,rice blast,0.4976823127781755,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_253.jpg,leaf scald,leaf scald,0.9534156658152956,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_254.jpg,leaf scald,leaf scald,0.9115801441358438,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_287.jpg,leaf scald,leaf scald,0.9074139008869996,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_292.jpg,leaf scald,leaf scald,0.8383191320749297,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_305.jpg,leaf scald,leaf scald,0.9707295777844732,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_308.jpg,leaf scald,leaf scald,0.9366301568580844,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_309.jpg,leaf scald,leaf scald,0.49658344977621877,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_355.jpg,leaf scald,rice blast,0.4824670287048517,insufficient_confidence out_of_distribution
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_358.jpg,leaf scald,rice leaffolder,0.5060232702557458,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_360.jpg,leaf scald,leaf scald,0.854692407429219,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_363.jpg,leaf scald,leaf scald,0.5157806468702976,insufficient_confidence small_class_margin out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_371.jpg,leaf scald,leaf scald,0.8840048569021631,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_38.jpg,leaf scald,healthy,0.3274032104085289,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_39.jpg,leaf scald,leaf scald,0.738236205446689,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_4.jpg,leaf scald,rice blast,0.9612034874049551,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_418.jpg,leaf scald,leaf scald,0.9983159678636876,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_42.jpg,leaf scald,leaf scald,0.7516459427967742,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_48.jpg,leaf scald,rice tungro,0.6903875986274249,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_53.jpg,leaf scald,rice blast,0.5758229701622994,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_54.jpg,leaf scald,leaf scald,0.9413806823941325,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_65.jpg,leaf scald,leaf scald,0.7891853398018137,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_73.jpg,leaf scald,leaf scald,0.6558589668023593,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_81.jpg,leaf scald,leaf scald,0.6114909506417522,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_83.jpg,leaf scald,rice blast,0.7702447367351978,
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_87.jpg,leaf scald,leaf scald,0.6648093852815318,insufficient_confidence photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_9.jpg,leaf scald,rice blast,0.6470322667822753,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_94.jpg,leaf scald,rice tungro,0.8911514853514921,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Leaf Scald/LS_99.jpg,leaf scald,rice leaffolder,0.7420858602115663,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_107.jpg,rice blast,leaf scald,0.9733281656932536,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_113.jpg,rice blast,rice leaffolder,0.6824383947087429,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_122.jpg,rice blast,rice blast,0.9327385401728142,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_145.jpg,rice blast,rice blast,0.973611034620392,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_150.jpg,rice blast,rice blast,0.7853152144754459,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_160.jpg,rice blast,rice blast,0.7785105039720074,out_of_distribution
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_166.jpg,rice blast,healthy,0.5696028254201837,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_169.jpg,rice blast,rice blast,0.9938125354445817,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_181.jpg,rice blast,rice tungro,0.9867320879781608,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_188.jpg,rice blast,healthy,0.8340173930000997,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_193.jpg,rice blast,rice blast,0.789907731065307,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_204.jpg,rice blast,healthy,0.4519249280188129,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_212.jpg,rice blast,healthy,0.8505797519973743,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_22.jpg,rice blast,rice blast,0.6756575377937589,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_230.jpg,rice blast,healthy,0.5155581817499033,insufficient_confidence small_class_margin out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_240.jpg,rice blast,rice blast,0.7210181393715588,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_243.jpg,rice blast,rice blast,0.7251517330506686,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_253.jpg,rice blast,rice blast,0.9424373699061014,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_254.jpg,rice blast,rice blast,0.4716272928806605,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_256.jpg,rice blast,healthy,0.5149897241487127,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_258.jpg,rice blast,leaf scald,0.9912672099559888,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_262.jpg,rice blast,leaf scald,0.34190843300381174,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_269.jpg,rice blast,rice blast,0.42449058013420066,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_274.jpg,rice blast,healthy,0.6203139852118801,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_297.jpg,rice blast,rice blast,0.9384585390395191,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_298.jpg,rice blast,rice blast,0.789856911212266,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_302.jpg,rice blast,leaf scald,0.7391864114607429,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_304.jpg,rice blast,rice blast,0.9351554260608611,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_308.jpg,rice blast,rice blast,0.82670982842543,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_309.jpg,rice blast,rice tungro,0.4608074335948843,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_314.jpg,rice blast,rice blast,0.9971623887982726,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_323.jpg,rice blast,leaf scald,0.4722331984341472,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_333.jpg,rice blast,leaf scald,0.5345769685061467,insufficient_confidence photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_338.jpg,rice blast,rice blast,0.6115326530791505,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_348.jpg,rice blast,leaf scald,0.4024120160986271,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_354.jpg,rice blast,rice blast,0.7376498842858563,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_375.jpg,rice blast,rice blast,0.7834585398489763,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_378.jpg,rice blast,healthy,0.5086803883968145,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_383.jpg,rice blast,rice blast,0.6722804125653843,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_4.jpg,rice blast,rice blast,0.9984808284898762,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_407.jpg,rice blast,rice blast,0.3543304132853681,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_42.jpg,rice blast,healthy,0.6768742361682378,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_422.jpg,rice blast,rice blast,0.8904984989574563,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_425.jpg,rice blast,rice blast,0.5108059954527705,insufficient_confidence out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_445.jpg,rice blast,rice leaffolder,0.7265823993628959,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_459.jpg,rice blast,healthy,0.4307834375135597,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_463.jpg,rice blast,leaf scald,0.38117783754601653,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_466.jpg,rice blast,rice blast,0.478107517240429,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_47.jpg,rice blast,rice blast,0.34457944678888736,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_48.jpg,rice blast,rice blast,0.9564281392888944,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_488.jpg,rice blast,rice blast,0.8815042239439003,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_497.jpg,rice blast,rice blast,0.983508236680325,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_504.jpg,rice blast,rice blast,0.6186711571894825,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_51.jpg,rice blast,rice tungro,0.7206873598498681,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_511.jpg,rice blast,rice blast,0.779354116599882,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_518.jpg,rice blast,rice leaffolder,0.6345198681676729,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_528.jpg,rice blast,rice blast,0.9930361054495229,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_531.jpg,rice blast,rice blast,0.8036869458160587,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_536.jpg,rice blast,rice tungro,0.4070426389778245,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_539.jpg,rice blast,rice blast,0.8985963594713153,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_546.jpg,rice blast,healthy,0.4537919868045119,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_549.jpg,rice blast,healthy,0.588346040607767,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_551.jpg,rice blast,rice blast,0.8827164025154783,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_553.jpg,rice blast,healthy,0.8887184248044165,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_555.jpg,rice blast,rice blast,0.9514383098472676,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_559.jpg,rice blast,rice blast,0.8287538406141741,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_563.jpg,rice blast,healthy,0.4363221523565973,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_572.jpg,rice blast,rice tungro,0.9087386073178674,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_589.jpg,rice blast,rice blast,0.9910707920294124,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_59.jpg,rice blast,rice blast,0.8526407939920295,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_591.jpg,rice blast,rice blast,0.8718255091339409,out_of_distribution
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_601.jpg,rice blast,healthy,0.5779778409399854,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_618.jpg,rice blast,rice blast,0.5632122200956738,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_621.jpg,rice blast,rice blast,0.8956894594080971,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_631.jpg,rice blast,healthy,0.6702751852796691,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_656.jpg,rice blast,rice blast,0.9976294873359016,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_661.jpg,rice blast,rice blast,0.9922689027740481,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_670.jpg,rice blast,healthy,0.9377804094881895,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_672.jpg,rice blast,rice blast,0.858270056427635,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_683.jpg,rice blast,rice blast,0.7282680892862206,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_689.jpg,rice blast,rice blast,0.6762402167564671,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_86.jpg,rice blast,rice blast,0.8506205409532598,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Blast/RB_93.jpg,rice blast,rice blast,0.693938177156852,out_of_distribution
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_116.jpg,rice leaffolder,rice leaffolder,0.9922512720488875,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_121.jpg,rice leaffolder,leaf scald,0.42214526127413715,insufficient_confidence photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_125.jpg,rice leaffolder,rice leaffolder,0.9083476059586629,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_129.jpg,rice leaffolder,leaf scald,0.7377236828382524,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_141.jpg,rice leaffolder,leaf scald,0.5660490522013704,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_143.jpg,rice leaffolder,leaf scald,0.9359047418493012,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_144.jpg,rice leaffolder,rice leaffolder,0.9454763390932327,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_148.jpg,rice leaffolder,rice leaffolder,0.5797174517308686,insufficient_confidence photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_15.jpg,rice leaffolder,rice leaffolder,0.9371497059214239,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_157.jpg,rice leaffolder,rice tungro,0.4579957734011146,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_16.jpg,rice leaffolder,rice leaffolder,0.8892897156361814,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_166.jpg,rice leaffolder,rice leaffolder,0.8940318759045554,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_177.jpg,rice leaffolder,rice leaffolder,0.4099140023440422,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_179.jpg,rice leaffolder,rice leaffolder,0.8991415294100764,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_181.jpg,rice leaffolder,rice tungro,0.41369388928161144,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_187.jpg,rice leaffolder,rice tungro,0.5205306409689968,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_188.jpg,rice leaffolder,rice leaffolder,0.998452186487886,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_19.jpg,rice leaffolder,rice leaffolder,0.9991509859318634,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_195.jpg,rice leaffolder,rice blast,0.6349199862671968,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_197.jpg,rice leaffolder,rice leaffolder,0.9459602841279912,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_225.jpg,rice leaffolder,rice leaffolder,0.8452576353945341,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_235.jpg,rice leaffolder,rice tungro,0.5037051180334664,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_24.jpg,rice leaffolder,rice leaffolder,0.6583744363798463,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_33.jpg,rice leaffolder,leaf scald,0.9081785470016983,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_46.jpg,rice leaffolder,rice blast,0.5573495379556451,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_63.jpg,rice leaffolder,rice leaffolder,0.5635046054926297,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_66.jpg,rice leaffolder,rice blast,0.44207507013217945,insufficient_confidence small_class_margin
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_69.jpg,rice leaffolder,rice leaffolder,0.6973068226310887,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_71.jpg,rice leaffolder,rice leaffolder,0.7846145390465123,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Leaffolder/RLF_87.jpg,rice leaffolder,leaf scald,0.8984934708640113,
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/09_Leaf_folder_insect_043.jpg,rice leaffolder,rice leaffolder,0.434744440310406,insufficient_confidence
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/09_Leaf_folder_insect_047.jpg,rice leaffolder,rice leaffolder,0.9017055061541207,
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/09_Leaf_folder_insect_093.jpg,rice leaffolder,rice leaffolder,0.9737351032835154,
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/3e555bf1-7c37-4f0a-9095-90ca1527fbf1.Jpg,rice leaffolder,rice leaffolder,0.6949843025532799,out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/3e881ad3-bad9-4916-a91a-26a0de011c38.Jpg,rice leaffolder,healthy,0.8343675344150988,out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/3ff9e00e-520f-460e-b92f-ab0e146415e9.Jpg,rice leaffolder,rice leaffolder,0.9808489519694101,out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/4a1073fa-2f94-46f1-bfd4-7a5a39b5b5fe.Jpg,rice leaffolder,brown spot,0.9412666728082386,photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/4b555315-0371-4793-b4a1-a7ccacbbfc91.Jpg,rice leaffolder,rice leaffolder,0.9221239647189754,
+Rice_and_Maize_Dataset,Rice/Insect-pests/05_Leaf_folder/4b9aa630-f0e2-41b7-aa50-78d1f6da1805.Jpg,rice leaffolder,sheath blight,0.5296511832607036,insufficient_confidence out_of_distribution
+Rice_and_Maize_Dataset,Rice/Insect-pests/06_Rice_skipper/13_Rice_skipper_larvae_058.jpg,rice skipper,rice skipper,0.9915132536084763,
+Rice_and_Maize_Dataset,Rice/Insect-pests/06_Rice_skipper/7d117565-c4af-442d-b85e-89d0670506df.Jpg,rice skipper,rice skipper,0.9984419836860341,
+Rice_and_Maize_Dataset,Rice/Insect-pests/06_Rice_skipper/7d821301-3a2f-4741-ba0b-58db8a28e672.Jpg,rice skipper,rice skipper,0.994762411447944,out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/06_Rice_skipper/7ddafd6c-2b96-4246-8107-06a3987f8dce.Jpg,rice skipper,rice skipper,0.9912683971195655,
+Rice_and_Maize_Dataset,Rice/Insect-pests/06_Rice_skipper/7e28c7bb-e1d2-4a37-a263-c0687ba8ba57.Jpg,rice skipper,healthy,0.9140490262950577,out_of_distribution
+Rice_and_Maize_Dataset,Rice/Insect-pests/06_Rice_skipper/8b9ef1ec-1af2-4468-904d-90d0b3fac73c.Jpg,rice skipper,rice skipper,0.896847533683966,photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/06_Rice_skipper/8bafd7df-5a73-4bef-9761-0adab9f32210.Jpg,rice skipper,rice skipper,0.9926666853113579,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_102.jpg,rice tungro,healthy,0.5749092161907258,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_103.jpg,rice tungro,rice tungro,0.9775505935154848,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_111.jpg,rice tungro,healthy,0.6242653653096621,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_112.jpg,rice tungro,rice tungro,0.9291462212237688,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_113.jpg,rice tungro,leaf scald,0.4964196360762751,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_143.jpg,rice tungro,leaf scald,0.8573331137878828,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_147.jpg,rice tungro,healthy,0.67245402650626,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_156.jpg,rice tungro,rice tungro,0.7695451420067645,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_174.jpg,rice tungro,rice tungro,0.8897725877810314,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_180.jpg,rice tungro,rice blast,0.45075337843916446,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_187.jpg,rice tungro,rice tungro,0.8684336212668274,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_189.jpg,rice tungro,rice tungro,0.4717009275190793,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_198.jpg,rice tungro,rice tungro,0.8502797986534752,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_206.jpg,rice tungro,rice tungro,0.8046048241080512,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_207.jpg,rice tungro,rice tungro,0.9934428416295928,out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_211.jpg,rice tungro,rice tungro,0.9900627410138091,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_216.jpg,rice tungro,rice blast,0.48631233051748407,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_221.jpg,rice tungro,healthy,0.7268569417266483,
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_232.jpg,rice tungro,rice tungro,0.9988636186916857,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_25.jpg,rice tungro,rice tungro,0.9794397353206498,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_39.jpg,rice tungro,rice tungro,0.9251386724619256,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_49.jpg,rice tungro,rice tungro,0.9748814895194435,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_50.jpg,rice tungro,leaf scald,0.8082129703062223,photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_54.jpg,rice tungro,leaf scald,0.45262401952184783,insufficient_confidence small_class_margin photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_82.jpg,rice tungro,rice tungro,0.6616066264633619,insufficient_confidence out_of_distribution photo_gate
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_89.jpg,rice tungro,rice tungro,0.5630195583122909,insufficient_confidence
+Rice Dataset,Rice Dataset/Original Dataset/Rice Tungro/RT_94.jpg,rice tungro,rice blast,0.4518185662934617,insufficient_confidence small_class_margin
+Rice_and_Maize_Dataset,Rice/Disease/04_leaf_sheath_blight/05_leaf_sheath_blight_028.jpg,sheath blight,sheath blight,0.9712109306414459,
+Rice_and_Maize_Dataset,Rice/Disease/04_leaf_sheath_blight/05_leaf_sheath_blight_090.jpg,sheath blight,sheath blight,0.9693381494226991,
+Rice_and_Maize_Dataset,Rice/Disease/04_leaf_sheath_blight/12a84a87-18bf-4366-92e1-90dcc7bddaa5.Jpg,sheath blight,sheath blight,0.9842770379583892,
+Rice_and_Maize_Dataset,Rice/Disease/04_leaf_sheath_blight/13fbce68-1027-45ea-b2da-6944ddd530e2.Jpg,sheath blight,sheath blight,0.9719921177061233,
+Rice_and_Maize_Dataset,Rice/Disease/04_leaf_sheath_blight/14eb58f1-a6e0-48f5-9ad9-7fff8d3c4721.Jpg,sheath blight,sheath blight,0.9298814435948914,
+Rice_and_Maize_Dataset,Rice/Disease/04_leaf_sheath_blight/24b79f33-73e1-4a22-86f3-2cc81ab9b521.Jpg,sheath blight,sheath blight,0.9413233270807759,
+Rice_and_Maize_Dataset,Rice/Disease/04_leaf_sheath_blight/9e9c1303-4c9d-44df-aec2-98f4c8c475c4.Jpg,sheath blight,sheath blight,0.8761138847669568,out_of_distribution
+Rice_and_Maize_Dataset,Rice/Insect-pests/07_White_stem_borer/2ecddf51-b004-41f5-b133-f2aa6160431e.Jpg,white stem borer,white stem borer,0.9909577223557621,photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/07_White_stem_borer/2fed3ecb-8215-455c-8dea-7156350ccb56.Jpg,white stem borer,white stem borer,0.9988067232175114,
+Rice_and_Maize_Dataset,Rice/Insect-pests/07_White_stem_borer/3e6f6358-e8da-45ab-9aeb-676e3da9c09c.Jpg,white stem borer,white stem borer,0.9929470900323297,
+Rice_and_Maize_Dataset,Rice/Insect-pests/07_White_stem_borer/4c0e933a-f531-4b10-ba77-938f9d849533.Jpg,white stem borer,rice leaffolder,0.9707376376080007,out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/07_White_stem_borer/6da9699d-badb-4692-bf95-9427ad9845b8.Jpg,white stem borer,white stem borer,0.9156328900796828,
+Rice_and_Maize_Dataset,Rice/Insect-pests/07_White_stem_borer/8e3dae81-e52e-4b0c-83fd-e4f0f9c0050e.Jpg,white stem borer,white stem borer,0.9986038664711638,
+Rice_and_Maize_Dataset,Rice/Insect-pests/07_White_stem_borer/9c285494-0d6c-4f0c-beff-01a690dd40f1.Jpg,white stem borer,white stem borer,0.9753394059276536,photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/08_Yellow_stem_borer/15_Yellow_stem_borer_156.jpg,yellow stem borer,rice skipper,0.8267031439555338,
+Rice_and_Maize_Dataset,Rice/Insect-pests/08_Yellow_stem_borer/8baa56c0-e0a0-4f2d-a951-c4e5754ba6c7.Jpg,yellow stem borer,yellow stem borer,0.833926716437386,out_of_distribution
+Rice_and_Maize_Dataset,Rice/Insect-pests/08_Yellow_stem_borer/8c24201a-a658-4821-9443-119c5d82571d.Jpg,yellow stem borer,white stem borer,0.5529525181681897,insufficient_confidence out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/08_Yellow_stem_borer/8d46ca17-fa19-4beb-801c-597cd5736fb0.Jpg,yellow stem borer,yellow stem borer,0.9961838769417948,photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/08_Yellow_stem_borer/8ecf7a2d-d319-4111-bfa2-a4b622074af6.Jpg,yellow stem borer,yellow stem borer,0.985520280226357,out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Rice/Insect-pests/08_Yellow_stem_borer/9c0840a6-1e05-4316-914a-9153c220a628.Jpg,yellow stem borer,yellow stem borer,0.9871231293178288,
+Rice_and_Maize_Dataset,Rice/Insect-pests/08_Yellow_stem_borer/9c99e15d-71be-4919-997d-553bbb0beb25.Jpg,yellow stem borer,yellow stem borer,0.977596249729158,out_of_distribution

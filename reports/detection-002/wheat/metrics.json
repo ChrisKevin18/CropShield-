@@ -1,0 +1,758 @@
+{
+  "winner": "linear-balanced-0.1",
+  "held_out_photo_pass": 144,
+  "train": {
+    "baseline": {
+      "macro_f1": 0.9339302866981684,
+      "accuracy": 0.9528023598820059,
+      "loss": 0.13377553299929845,
+      "n": 678,
+      "labels": [
+        "wheat::healthy",
+        "wheat::leaf rust",
+        "wheat::nitrogen deficiency"
+      ],
+      "classification": {
+        "wheat::healthy": {
+          "precision": 0.9389920424403183,
+          "recall": 0.9806094182825484,
+          "f1-score": 0.959349593495935,
+          "support": 361.0
+        },
+        "wheat::leaf rust": {
+          "precision": 0.9817351598173516,
+          "recall": 0.9728506787330317,
+          "f1-score": 0.9772727272727273,
+          "support": 221.0
+        },
+        "wheat::nitrogen deficiency": {
+          "precision": 0.9390243902439024,
+          "recall": 0.8020833333333334,
+          "f1-score": 0.8651685393258427,
+          "support": 96.0
+        },
+        "accuracy": 0.9528023598820059,
+        "macro avg": {
+          "precision": 0.9532505308338575,
+          "recall": 0.9185144767829713,
+          "f1-score": 0.9339302866981684,
+          "support": 678.0
+        },
+        "weighted avg": {
+          "precision": 0.95292911372272,
+          "recall": 0.9528023598820059,
+          "f1-score": 0.9518564244167937,
+          "support": 678.0
+        }
+      },
+      "confusion": [
+        [
+          354,
+          2,
+          5
+        ],
+        [
+          6,
+          215,
+          0
+        ],
+        [
+          17,
+          2,
+          77
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 30,
+          "count": 1,
+          "confidence": 0.37737759093585194,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 40,
+          "count": 4,
+          "confidence": 0.47119228893375203,
+          "accuracy": 0.25
+        },
+        {
+          "lower": 50,
+          "count": 17,
+          "confidence": 0.5552561522193467,
+          "accuracy": 0.5294117647058824
+        },
+        {
+          "lower": 60,
+          "count": 20,
+          "confidence": 0.6562075875104633,
+          "accuracy": 0.7
+        },
+        {
+          "lower": 70,
+          "count": 35,
+          "confidence": 0.7492303182375937,
+          "accuracy": 0.8
+        },
+        {
+          "lower": 80,
+          "count": 42,
+          "confidence": 0.8585837579934635,
+          "accuracy": 0.9047619047619048
+        },
+        {
+          "lower": 90,
+          "count": 559,
+          "confidence": 0.9859614442526506,
+          "accuracy": 0.9928443649373881
+        }
+      ],
+      "ece": 0.015319421963194399,
+      "model_gate": {
+        "accepted": 557,
+        "rejection": 0.1784660766961652,
+        "accuracy": 0.9820466786355476,
+        "correct_returned": 547,
+        "errors_returned": 10,
+        "unhealthy_as_healthy": 8,
+        "healthy_as_unhealthy": 2,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 297,
+            "correct": 295
+          },
+          "wheat::leaf rust": {
+            "accepted": 198,
+            "correct": 195
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 62,
+            "correct": 57
+          }
+        }
+      }
+    },
+    "candidate": {
+      "macro_f1": 0.9978105634325766,
+      "accuracy": 0.9985250737463127,
+      "loss": 0.026985528183317828,
+      "n": 678,
+      "labels": [
+        "wheat::healthy",
+        "wheat::leaf rust",
+        "wheat::nitrogen deficiency"
+      ],
+      "classification": {
+        "wheat::healthy": {
+          "precision": 1.0,
+          "recall": 0.997229916897507,
+          "f1-score": 0.9986130374479889,
+          "support": 361.0
+        },
+        "wheat::leaf rust": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 221.0
+        },
+        "wheat::nitrogen deficiency": {
+          "precision": 0.9896907216494846,
+          "recall": 1.0,
+          "f1-score": 0.9948186528497409,
+          "support": 96.0
+        },
+        "accuracy": 0.9985250737463127,
+        "macro avg": {
+          "precision": 0.9965635738831615,
+          "recall": 0.9990766389658358,
+          "f1-score": 0.9978105634325766,
+          "support": 678.0
+        },
+        "weighted avg": {
+          "precision": 0.9985402791716085,
+          "recall": 0.9985250737463127,
+          "f1-score": 0.9985278719650429,
+          "support": 678.0
+        }
+      },
+      "confusion": [
+        [
+          360,
+          0,
+          1
+        ],
+        [
+          0,
+          221,
+          0
+        ],
+        [
+          0,
+          0,
+          96
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 60,
+          "count": 5,
+          "confidence": 0.6473566341874986,
+          "accuracy": 0.8
+        },
+        {
+          "lower": 70,
+          "count": 17,
+          "confidence": 0.7556308292031897,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 80,
+          "count": 13,
+          "confidence": 0.8628300729856341,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 90,
+          "count": 643,
+          "confidence": 0.9908709365570572,
+          "accuracy": 1.0
+        }
+      ],
+      "ece": 0.0185408400849665,
+      "model_gate": {
+        "accepted": 590,
+        "rejection": 0.12979351032448383,
+        "accuracy": 0.9983050847457627,
+        "correct_returned": 589,
+        "errors_returned": 1,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 1,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 303,
+            "correct": 302
+          },
+          "wheat::leaf rust": {
+            "accepted": 201,
+            "correct": 201
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 86,
+            "correct": 86
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "baseline": {
+      "macro_f1": 0.9466492460123034,
+      "accuracy": 0.9657534246575342,
+      "loss": 0.14079117888680556,
+      "n": 146,
+      "labels": [
+        "wheat::healthy",
+        "wheat::leaf rust",
+        "wheat::nitrogen deficiency"
+      ],
+      "classification": {
+        "wheat::healthy": {
+          "precision": 0.95,
+          "recall": 0.987012987012987,
+          "f1-score": 0.9681528662420382,
+          "support": 77.0
+        },
+        "wheat::leaf rust": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 48.0
+        },
+        "wheat::nitrogen deficiency": {
+          "precision": 0.9444444444444444,
+          "recall": 0.8095238095238095,
+          "f1-score": 0.8717948717948718,
+          "support": 21.0
+        },
+        "accuracy": 0.9657534246575342,
+        "macro avg": {
+          "precision": 0.9648148148148148,
+          "recall": 0.9321789321789321,
+          "f1-score": 0.9466492460123034,
+          "support": 146.0
+        },
+        "weighted avg": {
+          "precision": 0.9656392694063926,
+          "recall": 0.9657534246575342,
+          "f1-score": 0.9647634452625291,
+          "support": 146.0
+        }
+      },
+      "confusion": [
+        [
+          76,
+          0,
+          1
+        ],
+        [
+          0,
+          48,
+          0
+        ],
+        [
+          4,
+          0,
+          17
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 50,
+          "count": 4,
+          "confidence": 0.5284083708161984,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 70,
+          "count": 6,
+          "confidence": 0.7573428184323437,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 80,
+          "count": 10,
+          "confidence": 0.842754317538672,
+          "accuracy": 0.8
+        },
+        {
+          "lower": 90,
+          "count": 126,
+          "confidence": 0.9853916112673581,
+          "accuracy": 0.9761904761904762
+        }
+      ],
+      "ece": 0.033761615076814966,
+      "model_gate": {
+        "accepted": 128,
+        "rejection": 0.12328767123287676,
+        "accuracy": 0.9609375,
+        "correct_returned": 123,
+        "errors_returned": 5,
+        "unhealthy_as_healthy": 4,
+        "healthy_as_unhealthy": 1,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 69,
+            "correct": 68
+          },
+          "wheat::leaf rust": {
+            "accepted": 42,
+            "correct": 42
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 17,
+            "correct": 13
+          }
+        }
+      }
+    },
+    "candidate": {
+      "macro_f1": 0.9579018462633467,
+      "accuracy": 0.9657534246575342,
+      "loss": 0.08295979731418064,
+      "n": 146,
+      "labels": [
+        "wheat::healthy",
+        "wheat::leaf rust",
+        "wheat::nitrogen deficiency"
+      ],
+      "classification": {
+        "wheat::healthy": {
+          "precision": 0.95,
+          "recall": 0.987012987012987,
+          "f1-score": 0.9681528662420382,
+          "support": 77.0
+        },
+        "wheat::leaf rust": {
+          "precision": 1.0,
+          "recall": 0.9583333333333334,
+          "f1-score": 0.9787234042553191,
+          "support": 48.0
+        },
+        "wheat::nitrogen deficiency": {
+          "precision": 0.95,
+          "recall": 0.9047619047619048,
+          "f1-score": 0.926829268292683,
+          "support": 21.0
+        },
+        "accuracy": 0.9657534246575342,
+        "macro avg": {
+          "precision": 0.9666666666666667,
+          "recall": 0.950036075036075,
+          "f1-score": 0.9579018462633467,
+          "support": 146.0
+        },
+        "weighted avg": {
+          "precision": 0.9664383561643836,
+          "recall": 0.9657534246575342,
+          "f1-score": 0.9656843064317713,
+          "support": 146.0
+        }
+      },
+      "confusion": [
+        [
+          76,
+          0,
+          1
+        ],
+        [
+          2,
+          46,
+          0
+        ],
+        [
+          2,
+          0,
+          19
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 50,
+          "count": 1,
+          "confidence": 0.5279286398206274,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 60,
+          "count": 2,
+          "confidence": 0.6489163765775496,
+          "accuracy": 0.5
+        },
+        {
+          "lower": 70,
+          "count": 4,
+          "confidence": 0.7694607109659346,
+          "accuracy": 0.75
+        },
+        {
+          "lower": 80,
+          "count": 8,
+          "confidence": 0.8604877772665633,
+          "accuracy": 0.875
+        },
+        {
+          "lower": 90,
+          "count": 131,
+          "confidence": 0.9933009703208777,
+          "accuracy": 0.9923664122137404
+        }
+      ],
+      "ece": 0.007822802265355762,
+      "model_gate": {
+        "accepted": 130,
+        "rejection": 0.1095890410958904,
+        "accuracy": 0.9692307692307692,
+        "correct_returned": 126,
+        "errors_returned": 4,
+        "unhealthy_as_healthy": 3,
+        "healthy_as_unhealthy": 1,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 69,
+            "correct": 68
+          },
+          "wheat::leaf rust": {
+            "accepted": 42,
+            "correct": 41
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 19,
+            "correct": 17
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "baseline": {
+      "macro_f1": 0.9580086580086581,
+      "accuracy": 0.9722222222222222,
+      "loss": 0.11081948553379219,
+      "n": 144,
+      "labels": [
+        "wheat::healthy",
+        "wheat::leaf rust",
+        "wheat::nitrogen deficiency"
+      ],
+      "classification": {
+        "wheat::healthy": {
+          "precision": 0.974025974025974,
+          "recall": 0.974025974025974,
+          "f1-score": 0.974025974025974,
+          "support": 77.0
+        },
+        "wheat::leaf rust": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 47.0
+        },
+        "wheat::nitrogen deficiency": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 20.0
+        },
+        "accuracy": 0.9722222222222222,
+        "macro avg": {
+          "precision": 0.9580086580086581,
+          "recall": 0.9580086580086581,
+          "f1-score": 0.9580086580086581,
+          "support": 144.0
+        },
+        "weighted avg": {
+          "precision": 0.9722222222222222,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.9722222222222222,
+          "support": 144.0
+        }
+      },
+      "confusion": [
+        [
+          75,
+          0,
+          2
+        ],
+        [
+          0,
+          47,
+          0
+        ],
+        [
+          2,
+          0,
+          18
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 40,
+          "count": 1,
+          "confidence": 0.49494169117224224,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 60,
+          "count": 1,
+          "confidence": 0.6841500325724544,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 70,
+          "count": 10,
+          "confidence": 0.7327076306253499,
+          "accuracy": 0.8
+        },
+        {
+          "lower": 80,
+          "count": 4,
+          "confidence": 0.8298445764474778,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 90,
+          "count": 128,
+          "confidence": 0.9871707315297658,
+          "accuracy": 0.984375
+        }
+      ],
+      "ece": 0.017585467361263263,
+      "model_gate": {
+        "accepted": 125,
+        "rejection": 0.13194444444444442,
+        "accuracy": 0.976,
+        "correct_returned": 122,
+        "errors_returned": 3,
+        "unhealthy_as_healthy": 1,
+        "healthy_as_unhealthy": 2,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 66,
+            "correct": 64
+          },
+          "wheat::leaf rust": {
+            "accepted": 40,
+            "correct": 40
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 19,
+            "correct": 18
+          }
+        }
+      },
+      "photo_and_model": {
+        "accepted": 125,
+        "rejection": 0.13194444444444442,
+        "accuracy": 0.976,
+        "correct_returned": 122,
+        "errors_returned": 3,
+        "unhealthy_as_healthy": 1,
+        "healthy_as_unhealthy": 2,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 66,
+            "correct": 64
+          },
+          "wheat::leaf rust": {
+            "accepted": 40,
+            "correct": 40
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 19,
+            "correct": 18
+          }
+        }
+      }
+    },
+    "candidate": {
+      "macro_f1": 0.9690738083851427,
+      "accuracy": 0.9791666666666666,
+      "loss": 0.08742438853445253,
+      "n": 144,
+      "labels": [
+        "wheat::healthy",
+        "wheat::leaf rust",
+        "wheat::nitrogen deficiency"
+      ],
+      "classification": {
+        "wheat::healthy": {
+          "precision": 0.9868421052631579,
+          "recall": 0.974025974025974,
+          "f1-score": 0.9803921568627451,
+          "support": 77.0
+        },
+        "wheat::leaf rust": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 47.0
+        },
+        "wheat::nitrogen deficiency": {
+          "precision": 0.9047619047619048,
+          "recall": 0.95,
+          "f1-score": 0.926829268292683,
+          "support": 20.0
+        },
+        "accuracy": 0.9791666666666666,
+        "macro avg": {
+          "precision": 0.9638680033416875,
+          "recall": 0.9746753246753247,
+          "f1-score": 0.9690738083851427,
+          "support": 144.0
+        },
+        "weighted avg": {
+          "precision": 0.9797366680590365,
+          "recall": 0.9791666666666666,
+          "f1-score": 0.979352648918646,
+          "support": 144.0
+        }
+      },
+      "confusion": [
+        [
+          75,
+          0,
+          2
+        ],
+        [
+          0,
+          47,
+          0
+        ],
+        [
+          1,
+          0,
+          19
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 50,
+          "count": 1,
+          "confidence": 0.5337156694037041,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 60,
+          "count": 1,
+          "confidence": 0.6612718466854871,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 70,
+          "count": 3,
+          "confidence": 0.7602614567385527,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "lower": 80,
+          "count": 5,
+          "confidence": 0.843988850662255,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 90,
+          "count": 134,
+          "confidence": 0.9926855125633547,
+          "accuracy": 0.9925373134328358
+        }
+      ],
+      "ece": 0.020039661696560577,
+      "model_gate": {
+        "accepted": 125,
+        "rejection": 0.13194444444444442,
+        "accuracy": 0.984,
+        "correct_returned": 123,
+        "errors_returned": 2,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 2,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 67,
+            "correct": 65
+          },
+          "wheat::leaf rust": {
+            "accepted": 40,
+            "correct": 40
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 18,
+            "correct": 18
+          }
+        }
+      },
+      "photo_and_model": {
+        "accepted": 125,
+        "rejection": 0.13194444444444442,
+        "accuracy": 0.984,
+        "correct_returned": 123,
+        "errors_returned": 2,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 2,
+        "per_class": {
+          "wheat::healthy": {
+            "accepted": 67,
+            "correct": 65
+          },
+          "wheat::leaf rust": {
+            "accepted": 40,
+            "correct": 40
+          },
+          "wheat::nitrogen deficiency": {
+            "accepted": 18,
+            "correct": 18
+          }
+        }
+      }
+    }
+  }
+}

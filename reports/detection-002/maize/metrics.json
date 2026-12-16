@@ -1,0 +1,1408 @@
+{
+  "winner": "linear-balanced-0.01",
+  "held_out_photo_pass": 43,
+  "train": {
+    "baseline": {
+      "macro_f1": 0.8298061958253395,
+      "accuracy": 0.8319672131147541,
+      "loss": 0.4255140671709882,
+      "n": 244,
+      "labels": [
+        "maize::aphid",
+        "maize::curvularia leaf spot",
+        "maize::fall armyworm",
+        "maize::healthy",
+        "maize::maydis leaf blight",
+        "maize::sorghum downy mildew",
+        "maize::turcicum leaf blight"
+      ],
+      "classification": {
+        "maize::aphid": {
+          "precision": 0.918918918918919,
+          "recall": 1.0,
+          "f1-score": 0.9577464788732394,
+          "support": 34.0
+        },
+        "maize::curvularia leaf spot": {
+          "precision": 0.8157894736842105,
+          "recall": 0.8857142857142857,
+          "f1-score": 0.8493150684931506,
+          "support": 35.0
+        },
+        "maize::fall armyworm": {
+          "precision": 0.8108108108108109,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.8333333333333334,
+          "support": 35.0
+        },
+        "maize::healthy": {
+          "precision": 0.7560975609756098,
+          "recall": 0.8857142857142857,
+          "f1-score": 0.8157894736842105,
+          "support": 35.0
+        },
+        "maize::maydis leaf blight": {
+          "precision": 0.84,
+          "recall": 0.6,
+          "f1-score": 0.7,
+          "support": 35.0
+        },
+        "maize::sorghum downy mildew": {
+          "precision": 1.0,
+          "recall": 0.7428571428571429,
+          "f1-score": 0.8524590163934426,
+          "support": 35.0
+        },
+        "maize::turcicum leaf blight": {
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.8,
+          "support": 35.0
+        },
+        "accuracy": 0.8319672131147541,
+        "macro avg": {
+          "precision": 0.8416595377699357,
+          "recall": 0.8326530612244898,
+          "f1-score": 0.8298061958253395,
+          "support": 244.0
+        },
+        "weighted avg": {
+          "precision": 0.8413429009619481,
+          "recall": 0.8319672131147541,
+          "f1-score": 0.829281850403012,
+          "support": 244.0
+        }
+      },
+      "confusion": [
+        [
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          30,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          31,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          2,
+          21,
+          0,
+          6
+        ],
+        [
+          2,
+          0,
+          3,
+          3,
+          0,
+          26,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          30
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 30,
+          "count": 7,
+          "confidence": 0.37264671560277157,
+          "accuracy": 0.14285714285714285
+        },
+        {
+          "lower": 40,
+          "count": 14,
+          "confidence": 0.4573181347216256,
+          "accuracy": 0.35714285714285715
+        },
+        {
+          "lower": 50,
+          "count": 19,
+          "confidence": 0.547855934358456,
+          "accuracy": 0.42105263157894735
+        },
+        {
+          "lower": 60,
+          "count": 21,
+          "confidence": 0.6537182924385294,
+          "accuracy": 0.7619047619047619
+        },
+        {
+          "lower": 70,
+          "count": 33,
+          "confidence": 0.7562211262088253,
+          "accuracy": 0.8181818181818182
+        },
+        {
+          "lower": 80,
+          "count": 44,
+          "confidence": 0.8544259910567503,
+          "accuracy": 0.9090909090909091
+        },
+        {
+          "lower": 90,
+          "count": 106,
+          "confidence": 0.9684344815812954,
+          "accuracy": 1.0
+        }
+      ],
+      "ece": 0.06347567085212354,
+      "model_gate": {
+        "accepted": 164,
+        "rejection": 0.3278688524590164,
+        "accuracy": 0.9329268292682927,
+        "correct_returned": 153,
+        "errors_returned": 11,
+        "unhealthy_as_healthy": 3,
+        "healthy_as_unhealthy": 0,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 31,
+            "correct": 31
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 25,
+            "correct": 24
+          },
+          "maize::fall armyworm": {
+            "accepted": 27,
+            "correct": 26
+          },
+          "maize::healthy": {
+            "accepted": 28,
+            "correct": 28
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 6,
+            "correct": 0
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 21,
+            "correct": 18
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 26,
+            "correct": 26
+          }
+        }
+      }
+    },
+    "candidate": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "loss": 0.15306893577531863,
+      "n": 244,
+      "labels": [
+        "maize::aphid",
+        "maize::curvularia leaf spot",
+        "maize::fall armyworm",
+        "maize::healthy",
+        "maize::maydis leaf blight",
+        "maize::sorghum downy mildew",
+        "maize::turcicum leaf blight"
+      ],
+      "classification": {
+        "maize::aphid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 34.0
+        },
+        "maize::curvularia leaf spot": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 35.0
+        },
+        "maize::fall armyworm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 35.0
+        },
+        "maize::healthy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 35.0
+        },
+        "maize::maydis leaf blight": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 35.0
+        },
+        "maize::sorghum downy mildew": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 35.0
+        },
+        "maize::turcicum leaf blight": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 35.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 244.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 244.0
+        }
+      },
+      "confusion": [
+        [
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 50,
+          "count": 1,
+          "confidence": 0.588971843690144,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 60,
+          "count": 1,
+          "confidence": 0.6131505596683557,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 70,
+          "count": 6,
+          "confidence": 0.7622845032269955,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 80,
+          "count": 24,
+          "confidence": 0.8612693481670868,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 90,
+          "count": 212,
+          "confidence": 0.9744615264681399,
+          "accuracy": 1.0
+        }
+      ],
+      "ece": 0.04495025659845815,
+      "model_gate": {
+        "accepted": 214,
+        "rejection": 0.12295081967213117,
+        "accuracy": 1.0,
+        "correct_returned": 214,
+        "errors_returned": 0,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 0,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 34,
+            "correct": 34
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 26,
+            "correct": 26
+          },
+          "maize::fall armyworm": {
+            "accepted": 31,
+            "correct": 31
+          },
+          "maize::healthy": {
+            "accepted": 29,
+            "correct": 29
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 34,
+            "correct": 34
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 28,
+            "correct": 28
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 32,
+            "correct": 32
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "baseline": {
+      "macro_f1": 0.7157963185274108,
+      "accuracy": 0.7142857142857143,
+      "loss": 0.6299849830494102,
+      "n": 56,
+      "labels": [
+        "maize::aphid",
+        "maize::curvularia leaf spot",
+        "maize::fall armyworm",
+        "maize::healthy",
+        "maize::maydis leaf blight",
+        "maize::sorghum downy mildew",
+        "maize::turcicum leaf blight"
+      ],
+      "classification": {
+        "maize::aphid": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1-score": 0.875,
+          "support": 8.0
+        },
+        "maize::curvularia leaf spot": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1-score": 0.6666666666666666,
+          "support": 8.0
+        },
+        "maize::fall armyworm": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 8.0
+        },
+        "maize::healthy": {
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1-score": 0.8235294117647058,
+          "support": 8.0
+        },
+        "maize::maydis leaf blight": {
+          "precision": 0.2857142857142857,
+          "recall": 0.25,
+          "f1-score": 0.26666666666666666,
+          "support": 8.0
+        },
+        "maize::sorghum downy mildew": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 8.0
+        },
+        "maize::turcicum leaf blight": {
+          "precision": 0.5555555555555556,
+          "recall": 0.625,
+          "f1-score": 0.5882352941176471,
+          "support": 8.0
+        },
+        "accuracy": 0.7142857142857143,
+        "macro avg": {
+          "precision": 0.7277210884353741,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.7157963185274108,
+          "support": 56.0
+        },
+        "weighted avg": {
+          "precision": 0.7277210884353741,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.7157963185274108,
+          "support": 56.0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          6,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          5
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 30,
+          "count": 4,
+          "confidence": 0.3451214458847899,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 40,
+          "count": 7,
+          "confidence": 0.4532898022960466,
+          "accuracy": 0.2857142857142857
+        },
+        {
+          "lower": 50,
+          "count": 5,
+          "confidence": 0.5411280043598058,
+          "accuracy": 0.4
+        },
+        {
+          "lower": 60,
+          "count": 4,
+          "confidence": 0.6625665509635119,
+          "accuracy": 0.5
+        },
+        {
+          "lower": 70,
+          "count": 5,
+          "confidence": 0.7442411476933751,
+          "accuracy": 0.8
+        },
+        {
+          "lower": 80,
+          "count": 8,
+          "confidence": 0.8483890211566856,
+          "accuracy": 0.875
+        },
+        {
+          "lower": 90,
+          "count": 23,
+          "confidence": 0.9593888290916269,
+          "accuracy": 1.0
+        }
+      ],
+      "ece": 0.09527070800779969,
+      "model_gate": {
+        "accepted": 30,
+        "rejection": 0.4642857142857143,
+        "accuracy": 0.9666666666666667,
+        "correct_returned": 29,
+        "errors_returned": 1,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 0,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 6,
+            "correct": 6
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 4,
+            "correct": 4
+          },
+          "maize::fall armyworm": {
+            "accepted": 6,
+            "correct": 6
+          },
+          "maize::healthy": {
+            "accepted": 5,
+            "correct": 5
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 1,
+            "correct": 0
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 5,
+            "correct": 5
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 3,
+            "correct": 3
+          }
+        }
+      }
+    },
+    "candidate": {
+      "macro_f1": 0.8570728291316527,
+      "accuracy": 0.8571428571428571,
+      "loss": 0.5242498466190705,
+      "n": 56,
+      "labels": [
+        "maize::aphid",
+        "maize::curvularia leaf spot",
+        "maize::fall armyworm",
+        "maize::healthy",
+        "maize::maydis leaf blight",
+        "maize::sorghum downy mildew",
+        "maize::turcicum leaf blight"
+      ],
+      "classification": {
+        "maize::aphid": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1-score": 0.9411764705882353,
+          "support": 8.0
+        },
+        "maize::curvularia leaf spot": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1-score": 0.875,
+          "support": 8.0
+        },
+        "maize::fall armyworm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "maize::healthy": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 8.0
+        },
+        "maize::maydis leaf blight": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 8.0
+        },
+        "maize::sorghum downy mildew": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "maize::turcicum leaf blight": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1-score": 0.75,
+          "support": 8.0
+        },
+        "accuracy": 0.8571428571428571,
+        "macro avg": {
+          "precision": 0.8591269841269842,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.8570728291316527,
+          "support": 56.0
+        },
+        "weighted avg": {
+          "precision": 0.8591269841269842,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.8570728291316527,
+          "support": 56.0
+        }
+      },
+      "confusion": [
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          4,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          6
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 30,
+          "count": 1,
+          "confidence": 0.3555321890898391,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 40,
+          "count": 4,
+          "confidence": 0.4547893884177409,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 50,
+          "count": 4,
+          "confidence": 0.5533245803187055,
+          "accuracy": 0.25
+        },
+        {
+          "lower": 60,
+          "count": 4,
+          "confidence": 0.6545718067275839,
+          "accuracy": 0.25
+        },
+        {
+          "lower": 70,
+          "count": 7,
+          "confidence": 0.7522455679997593,
+          "accuracy": 0.8571428571428571
+        },
+        {
+          "lower": 80,
+          "count": 6,
+          "confidence": 0.8372585121585777,
+          "accuracy": 0.8333333333333334
+        },
+        {
+          "lower": 90,
+          "count": 30,
+          "confidence": 0.9739955532251663,
+          "accuracy": 1.0
+        }
+      ],
+      "ece": 0.12847966617183065,
+      "model_gate": {
+        "accepted": 41,
+        "rejection": 0.2678571428571429,
+        "accuracy": 0.9024390243902439,
+        "correct_returned": 37,
+        "errors_returned": 4,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 1,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 6,
+            "correct": 5
+          },
+          "maize::fall armyworm": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::healthy": {
+            "accepted": 6,
+            "correct": 5
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 3,
+            "correct": 2
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 5,
+            "correct": 4
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "baseline": {
+      "macro_f1": 0.6266400266400266,
+      "accuracy": 0.6530612244897959,
+      "loss": 0.7668269324936019,
+      "n": 49,
+      "labels": [
+        "maize::aphid",
+        "maize::curvularia leaf spot",
+        "maize::fall armyworm",
+        "maize::healthy",
+        "maize::maydis leaf blight",
+        "maize::sorghum downy mildew",
+        "maize::turcicum leaf blight"
+      ],
+      "classification": {
+        "maize::aphid": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1-score": 0.9333333333333333,
+          "support": 7.0
+        },
+        "maize::curvularia leaf spot": {
+          "precision": 0.75,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.5454545454545454,
+          "support": 7.0
+        },
+        "maize::fall armyworm": {
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1-score": 0.875,
+          "support": 7.0
+        },
+        "maize::healthy": {
+          "precision": 0.5555555555555556,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.625,
+          "support": 7.0
+        },
+        "maize::maydis leaf blight": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.3076923076923077,
+          "support": 7.0
+        },
+        "maize::sorghum downy mildew": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1-score": 0.9333333333333333,
+          "support": 7.0
+        },
+        "maize::turcicum leaf blight": {
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.16666666666666666,
+          "support": 7.0
+        },
+        "accuracy": 0.6530612244897959,
+        "macro avg": {
+          "precision": 0.6238095238095237,
+          "recall": 0.653061224489796,
+          "f1-score": 0.6266400266400266,
+          "support": 49.0
+        },
+        "weighted avg": {
+          "precision": 0.6238095238095237,
+          "recall": 0.6530612244897959,
+          "f1-score": 0.6266400266400266,
+          "support": 49.0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 30,
+          "count": 2,
+          "confidence": 0.3848603569665906,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 40,
+          "count": 7,
+          "confidence": 0.43845376370157635,
+          "accuracy": 0.14285714285714285
+        },
+        {
+          "lower": 50,
+          "count": 8,
+          "confidence": 0.5479387282256765,
+          "accuracy": 0.25
+        },
+        {
+          "lower": 60,
+          "count": 1,
+          "confidence": 0.6984148550783978,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 70,
+          "count": 5,
+          "confidence": 0.7375824139280993,
+          "accuracy": 0.8
+        },
+        {
+          "lower": 80,
+          "count": 6,
+          "confidence": 0.8190128543104827,
+          "accuracy": 0.8333333333333334
+        },
+        {
+          "lower": 90,
+          "count": 20,
+          "confidence": 0.9591008315876393,
+          "accuracy": 0.95
+        }
+      ],
+      "ece": 0.12457182585348213,
+      "model_gate": {
+        "accepted": 26,
+        "rejection": 0.4693877551020408,
+        "accuracy": 0.8846153846153846,
+        "correct_returned": 23,
+        "errors_returned": 3,
+        "unhealthy_as_healthy": 1,
+        "healthy_as_unhealthy": 0,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 5,
+            "correct": 5
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 2,
+            "correct": 2
+          },
+          "maize::fall armyworm": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::healthy": {
+            "accepted": 4,
+            "correct": 4
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 2,
+            "correct": 0
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 4,
+            "correct": 4
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 2,
+            "correct": 1
+          }
+        }
+      },
+      "photo_and_model": {
+        "accepted": 23,
+        "rejection": 0.5306122448979591,
+        "accuracy": 0.8695652173913043,
+        "correct_returned": 20,
+        "errors_returned": 3,
+        "unhealthy_as_healthy": 1,
+        "healthy_as_unhealthy": 0,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 4,
+            "correct": 4
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 2,
+            "correct": 2
+          },
+          "maize::fall armyworm": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::healthy": {
+            "accepted": 3,
+            "correct": 3
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 2,
+            "correct": 0
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 4,
+            "correct": 4
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 1,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "candidate": {
+      "macro_f1": 0.7410834779255833,
+      "accuracy": 0.7346938775510204,
+      "loss": 0.7228962187508506,
+      "n": 49,
+      "labels": [
+        "maize::aphid",
+        "maize::curvularia leaf spot",
+        "maize::fall armyworm",
+        "maize::healthy",
+        "maize::maydis leaf blight",
+        "maize::sorghum downy mildew",
+        "maize::turcicum leaf blight"
+      ],
+      "classification": {
+        "maize::aphid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "maize::curvularia leaf spot": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5714285714285714,
+          "f1-score": 0.6153846153846154,
+          "support": 7.0
+        },
+        "maize::fall armyworm": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1-score": 0.9333333333333333,
+          "support": 7.0
+        },
+        "maize::healthy": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.9230769230769231,
+          "support": 7.0
+        },
+        "maize::maydis leaf blight": {
+          "precision": 0.25,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.3157894736842105,
+          "support": 7.0
+        },
+        "maize::sorghum downy mildew": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "maize::turcicum leaf blight": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.4,
+          "support": 7.0
+        },
+        "accuracy": 0.7346938775510204,
+        "macro avg": {
+          "precision": 0.7797619047619048,
+          "recall": 0.7346938775510203,
+          "f1-score": 0.7410834779255833,
+          "support": 49.0
+        },
+        "weighted avg": {
+          "precision": 0.7797619047619047,
+          "recall": 0.7346938775510204,
+          "f1-score": 0.7410834779255832,
+          "support": 49.0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          2
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 20,
+          "count": 1,
+          "confidence": 0.2831003209143937,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 30,
+          "count": 2,
+          "confidence": 0.3287853562885944,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 40,
+          "count": 3,
+          "confidence": 0.4443994381461868,
+          "accuracy": 0.6666666666666666
+        },
+        {
+          "lower": 50,
+          "count": 6,
+          "confidence": 0.5535106246382276,
+          "accuracy": 0.5
+        },
+        {
+          "lower": 60,
+          "count": 1,
+          "confidence": 0.6566726171133523,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 70,
+          "count": 4,
+          "confidence": 0.7593625689457342,
+          "accuracy": 0.75
+        },
+        {
+          "lower": 80,
+          "count": 6,
+          "confidence": 0.8364982843717178,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "lower": 90,
+          "count": 26,
+          "confidence": 0.9788459847154946,
+          "accuracy": 0.9615384615384616
+        }
+      ],
+      "ece": 0.11792447825275788,
+      "model_gate": {
+        "accepted": 35,
+        "rejection": 0.2857142857142857,
+        "accuracy": 0.8285714285714286,
+        "correct_returned": 29,
+        "errors_returned": 6,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 0,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 3,
+            "correct": 2
+          },
+          "maize::fall armyworm": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::healthy": {
+            "accepted": 4,
+            "correct": 4
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 4,
+            "correct": 2
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 6,
+            "correct": 6
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 4,
+            "correct": 1
+          }
+        }
+      },
+      "photo_and_model": {
+        "accepted": 33,
+        "rejection": 0.326530612244898,
+        "accuracy": 0.8181818181818182,
+        "correct_returned": 27,
+        "errors_returned": 6,
+        "unhealthy_as_healthy": 0,
+        "healthy_as_unhealthy": 0,
+        "per_class": {
+          "maize::aphid": {
+            "accepted": 6,
+            "correct": 6
+          },
+          "maize::curvularia leaf spot": {
+            "accepted": 3,
+            "correct": 2
+          },
+          "maize::fall armyworm": {
+            "accepted": 7,
+            "correct": 7
+          },
+          "maize::healthy": {
+            "accepted": 3,
+            "correct": 3
+          },
+          "maize::maydis leaf blight": {
+            "accepted": 4,
+            "correct": 2
+          },
+          "maize::sorghum downy mildew": {
+            "accepted": 6,
+            "correct": 6
+          },
+          "maize::turcicum leaf blight": {
+            "accepted": 4,
+            "correct": 1
+          }
+        }
+      }
+    }
+  }
+}

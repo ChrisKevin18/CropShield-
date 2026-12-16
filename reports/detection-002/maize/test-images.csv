@@ -1,0 +1,50 @@
+source,file,true,top_candidate,confidence,rejection_reasons
+Rice_and_Maize_Dataset,Maize/Insect-pests/01_aphid/Maize_Aphid 189.jpg,aphid,aphid,0.9971015679493747,
+Rice_and_Maize_Dataset,Maize/Insect-pests/01_aphid/Maize_Aphid 195.jpg,aphid,aphid,0.9938170405249377,
+Rice_and_Maize_Dataset,Maize/Insect-pests/01_aphid/Maize_Aphid 204.jpg,aphid,aphid,0.6566726171133523,photo_gate
+Rice_and_Maize_Dataset,Maize/Insect-pests/01_aphid/Maize_Aphid 218.jpg,aphid,aphid,0.9958775675213264,
+Rice_and_Maize_Dataset,Maize/Insect-pests/01_aphid/Maize_Aphid 222.jpg,aphid,aphid,0.9934611195735324,
+Rice_and_Maize_Dataset,Maize/Insect-pests/01_aphid/Maize_Aphid 233.jpg,aphid,aphid,0.7870077784798704,
+Rice_and_Maize_Dataset,Maize/Insect-pests/01_aphid/Maize_Aphid 234.jpg,aphid,aphid,0.9794601946538856,
+Rice_and_Maize_Dataset,Maize/Disease/03_curvularia_leaf_spot/2f950441-39c5-4b5b-8e43-eec8f25e45c2.Jpg,curvularia leaf spot,maydis leaf blight,0.2831003209143937,insufficient_confidence small_class_margin photo_gate
+Rice_and_Maize_Dataset,Maize/Disease/03_curvularia_leaf_spot/3a7c312c-e522-48e7-9cea-1489fe708e99.Jpg,curvularia leaf spot,curvularia leaf spot,0.9883802113624031,
+Rice_and_Maize_Dataset,Maize/Disease/03_curvularia_leaf_spot/3a86b6f4-1f91-4149-9f47-cd38c827fb38.Jpg,curvularia leaf spot,maydis leaf blight,0.8618140953119064,
+Rice_and_Maize_Dataset,Maize/Disease/03_curvularia_leaf_spot/3d0d70a3-1d94-48f2-933d-056d2dc47601.Jpg,curvularia leaf spot,curvularia leaf spot,0.5737925207225213,insufficient_confidence out_of_distribution
+Rice_and_Maize_Dataset,Maize/Disease/03_curvularia_leaf_spot/3f552511-89f8-4a99-9039-b8255cfb2db1.Jpg,curvularia leaf spot,curvularia leaf spot,0.9677256559846682,
+Rice_and_Maize_Dataset,Maize/Disease/03_curvularia_leaf_spot/3fa07a88-a0b4-4582-8125-41a07bf7a550.Jpg,curvularia leaf spot,curvularia leaf spot,0.5372279417500458,insufficient_confidence small_class_margin out_of_distribution
+Rice_and_Maize_Dataset,Maize/Disease/03_curvularia_leaf_spot/4a7a904e-6241-4103-b9b4-d7f395cc6001.Jpg,curvularia leaf spot,maydis leaf blight,0.5188929695593382,insufficient_confidence
+Rice_and_Maize_Dataset,Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom399.jpg,fall armyworm,fall armyworm,0.966047027741122,
+Rice_and_Maize_Dataset,Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom403.jpg,fall armyworm,fall armyworm,0.9691156529949511,
+Rice_and_Maize_Dataset,Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom405.jpg,fall armyworm,fall armyworm,0.9913375169872797,
+Rice_and_Maize_Dataset,Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom412.jpg,fall armyworm,fall armyworm,0.9905314092920843,
+Rice_and_Maize_Dataset,Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom417.jpg,fall armyworm,fall armyworm,0.7792701241674709,
+Rice_and_Maize_Dataset,Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom423.jpg,fall armyworm,fall armyworm,0.8480486008776842,
+Rice_and_Maize_Dataset,Maize/Insect-pests/03_FAW_symptoms/FAW_Symptom428.jpg,fall armyworm,fall armyworm,0.7073298895171897,
+Rice_and_Maize_Dataset,Maize/Healthy/4c017677-640e-4b10-83a7-6d67f41487a4.Jpg,healthy,healthy,0.983813724226365,out_of_distribution
+Rice_and_Maize_Dataset,Maize/Healthy/4ddefd93-4a79-4883-b274-66fd8268de27.Jpg,healthy,healthy,0.40608952968726986,insufficient_confidence small_class_margin out_of_distribution photo_gate
+Rice_and_Maize_Dataset,Maize/Healthy/4f1a3dc1-fc77-40e2-828e-ee81fb62c6f1.Jpg,healthy,healthy,0.9871237113111618,
+Rice_and_Maize_Dataset,Maize/Healthy/4f4ed573-1860-4221-b5b1-049d6617edfb.Jpg,healthy,healthy,0.9877031031383479,
+Rice_and_Maize_Dataset,Maize/Healthy/4ff5b207-7eaa-42be-b67e-3823cb25c929.Jpg,healthy,healthy,0.9657107001410182,
+Rice_and_Maize_Dataset,Maize/Healthy/5a5c6f0f-1ea8-4c6e-abce-6f263a0a0029.Jpg,healthy,maydis leaf blight,0.3003575329699827,insufficient_confidence small_class_margin
+Rice_and_Maize_Dataset,Maize/Healthy/5bdf8f4c-4b77-4473-869c-39ad249301d0.Jpg,healthy,healthy,0.9925463333491022,photo_gate
+Rice_and_Maize_Dataset,Maize/Disease/01_maydis_leaf_blight/01f33c15-b2ae-41fb-99a4-568e8e9ba3be.Jpg,maydis leaf blight,curvularia leaf spot,0.592491126356482,insufficient_confidence photo_gate
+Rice_and_Maize_Dataset,Maize/Disease/01_maydis_leaf_blight/0f1c015b-2bcd-4d5a-af98-df90dcf7b950.Jpg,maydis leaf blight,turcicum leaf blight,0.8341368570153058,
+Rice_and_Maize_Dataset,Maize/Disease/01_maydis_leaf_blight/0f7cbf24-3187-45ec-8910-41aad6ff1140.Jpg,maydis leaf blight,maydis leaf blight,0.5773516604685197,insufficient_confidence
+Rice_and_Maize_Dataset,Maize/Disease/01_maydis_leaf_blight/0fe36260-d56b-413c-b2e6-540ce458bf80.Jpg,maydis leaf blight,curvularia leaf spot,0.43191636545386003,insufficient_confidence small_class_margin out_of_distribution
+Rice_and_Maize_Dataset,Maize/Disease/01_maydis_leaf_blight/1a6d4676-3daf-4aaa-96e4-f0b79aa1b1c9.Jpg,maydis leaf blight,maydis leaf blight,0.9342936737131337,
+Rice_and_Maize_Dataset,Maize/Disease/01_maydis_leaf_blight/1a805b37-0e30-4447-97c8-c581dd245bf2.Jpg,maydis leaf blight,maydis leaf blight,0.9316399129959022,
+Rice_and_Maize_Dataset,Maize/Disease/01_maydis_leaf_blight/1b8ae1b6-0333-4846-9f8a-40c8c4067ddc.Jpg,maydis leaf blight,fall armyworm,0.9555240056782028,
+Rice_and_Maize_Dataset,Maize/Disease/04_sorghum_downy_mildew/10a06032-133d-435d-bd92-eae2bb640605.Jpg,sorghum downy mildew,sorghum downy mildew,0.9974990678409796,
+Rice_and_Maize_Dataset,Maize/Disease/04_sorghum_downy_mildew/14b43d22-d36b-4c97-bd62-3d14b87cac15.Jpg,sorghum downy mildew,sorghum downy mildew,0.9889336367276346,
+Rice_and_Maize_Dataset,Maize/Disease/04_sorghum_downy_mildew/17e95479-d689-431a-968c-dcc3ccc1bf6f.Jpg,sorghum downy mildew,sorghum downy mildew,0.9998683186900744,
+Rice_and_Maize_Dataset,Maize/Disease/04_sorghum_downy_mildew/31ff6da4-9aa3-42b5-962d-4efbdbfcd154.Jpg,sorghum downy mildew,sorghum downy mildew,0.9837252941752843,
+Rice_and_Maize_Dataset,Maize/Disease/04_sorghum_downy_mildew/41c60b72-230d-4be6-98ae-6c11b08a4fc8.Jpg,sorghum downy mildew,sorghum downy mildew,0.9679713032803003,
+Rice_and_Maize_Dataset,Maize/Disease/04_sorghum_downy_mildew/9f56dcb4-9120-482c-ab35-3df43be50c61.Jpg,sorghum downy mildew,sorghum downy mildew,0.8301934076002823,out_of_distribution
+Rice_and_Maize_Dataset,Maize/Disease/04_sorghum_downy_mildew/9fe17f36-5c17-45fe-9f49-62809d4e5fdc.Jpg,sorghum downy mildew,sorghum downy mildew,0.9971888589147587,
+Rice_and_Maize_Dataset,Maize/Disease/02_turcicum_leaf_blight/2dc081f7-3ebd-4f63-9fcb-1e50d103bda9.Jpg,turcicum leaf blight,maydis leaf blight,0.3572131796072061,insufficient_confidence small_class_margin
+Rice_and_Maize_Dataset,Maize/Disease/02_turcicum_leaf_blight/2e57aa47-d732-43b2-9854-d1d4503d7646.Jpg,turcicum leaf blight,maydis leaf blight,0.8265732641266451,
+Rice_and_Maize_Dataset,Maize/Disease/02_turcicum_leaf_blight/2ff7480e-f89b-4d54-a03b-b8e7a4ccb91a.Jpg,turcicum leaf blight,maydis leaf blight,0.7638424836184058,
+Rice_and_Maize_Dataset,Maize/Disease/02_turcicum_leaf_blight/2fff4e2a-3032-4cde-b6b5-b57343d6db85.Jpg,turcicum leaf blight,maydis leaf blight,0.5213075289724588,insufficient_confidence photo_gate
+Rice_and_Maize_Dataset,Maize/Disease/02_turcicum_leaf_blight/3a075e65-f059-4b1a-b6d0-028da564e26e.Jpg,turcicum leaf blight,turcicum leaf blight,0.9435989938350294,
+Rice_and_Maize_Dataset,Maize/Disease/02_turcicum_leaf_blight/3a414ce9-19c9-4013-b069-636ee6b0d3e5.Jpg,turcicum leaf blight,turcicum leaf blight,0.49519241929743063,insufficient_confidence
+Rice_and_Maize_Dataset,Maize/Disease/02_turcicum_leaf_blight/3b5ab3c1-6bd8-4cda-b260-4d6a9d492c1c.Jpg,turcicum leaf blight,maydis leaf blight,0.8182234812984828,

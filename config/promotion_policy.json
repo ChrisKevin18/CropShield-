@@ -1,0 +1,15 @@
+{
+  "min_test_macro_f1": 0.70,
+  "min_test_class_recall": 0.50,
+  "min_accepted_accuracy": 0.90,
+  "min_accepted_coverage": 0.35,
+  "min_test_class_samples": 5,
+  "min_ood_calibration_samples": 20,
+  "min_ood_test_samples": 20,
+  "max_ood_false_acceptance": 0.05,
+  "max_macro_f1_regression": 0.01,
+  "max_class_recall_regression": 0.05,
+  "max_accepted_accuracy_regression": 0.02,
+  "max_accepted_coverage_regression": 0.05,
+  "max_ood_false_acceptance_regression": 0.02
+}

@@ -1,0 +1,380 @@
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
+from src.api.speech import Speech, synthesize
+from pydantic import ValidationError
+from sqlalchemy import or_, select, text, update, func
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.datastructures import Headers
+
+from config.config import MAX_UPLOAD, RUNTIME
+from database.database import initialize, session_factory
+from database.models import (AdditionalCaseImage, Crop, DailyMonitoring, DiseasePrediction, ModelVersion,
+                             SeverityRecord, TrainingLabel, UnknownDiseaseCase, UploadedImage)
+from src.api.auth import authenticate, bearer, require_role
+from src.api.weather import Place, current_weather
+from src.recommendations.recommendation_engine import explain
+from src.api.schemas import CaptureInput, CaseInput, CaseUpdate, CropInput, ReviewInput
+from src.api.storage import MIMES, original_path, upload_content, write_transaction
+from src.monitoring.crop_monitor import compare_observations
+from src.prediction.predict import Predictor
+from src.severity.severity_estimator import analyze_severity
+from src.unknown_disease.expert_review import review_case
+from src.unknown_disease.unknown_case_handler import apply_details, case_details, record_case
+
+LIMIT = MAX_UPLOAD + 256 * 1024
+PRIVATE = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
+
+
+class LimitRequestBody:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] not in {"POST", "PATCH", "PUT"}:
+            await self.app(scope, receive, send)
+            return
+        length = Headers(scope=scope).get("content-length")
+        if length is not None and (not length.isascii() or not length.isdecimal() or len(length) > 16):
+            await JSONResponse({"detail": "Invalid Content-Length."}, 400)(scope, receive, send)
+            return
+        if length is not None and int(length) > LIMIT:
+            await JSONResponse({"detail": "Request exceeds upload limit."}, 413)(scope, receive, send)
+            return
+        received = 0
+
+        async def bounded_receive():
+            nonlocal received
+            message = await receive()
+            received += len(message.get("body", b""))
+            if received > LIMIT:
+                raise HTTPException(413, "Request exceeds upload limit.")
+            return message
+
+        await self.app(scope, bounded_receive, send)
+
+
+def form_json(schema, value):
+    if len(value) > 20000:
+        raise HTTPException(422, "Metadata exceeds the character limit.")
+    try:
+        return schema.model_validate_json(value)
+    except ValidationError as exc:
+        raise HTTPException(422, exc.errors(include_context=False, include_input=False)) from exc
+
+
+def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=False):
+    factory = factory or session_factory()
+    upload_dir = Path(upload_dir or RUNTIME / "uploads")
+    predictor = predictor or Predictor()
+
+    @asynccontextmanager
+    async def lifespan(_):
+        initialize(factory)
+        yield
+
+    app = FastAPI(title="CropShield AI", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(LimitRequestBody)
+    if local_dashboard:
+        from starlette.middleware.trustedhost import TrustedHostMiddleware
+        from src.api.auth import provision
+        from secrets import token_hex
+        app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+
+    @app.middleware("http")
+    async def private_responses(request, call_next):
+        response = await call_next(request)
+        for key, value in PRIVATE.items():
+            response.headers[key] = value
+        return response
+
+    def db_session():
+        with factory() as session:
+            yield session
+
+    def current_user(session=Depends(db_session), credentials=Depends(bearer)):
+        return authenticate(session, credentials)
+
+    def farmer(account=Depends(current_user)):
+        return require_role(account, "farmer")
+
+    def expert(account=Depends(current_user)):
+        return require_role(account, "expert")
+
+    def farmer_crop(session, crop_id, owner):
+        crop = session.get(Crop, crop_id)
+        if crop is None or crop.farmer_id != owner.id:
+            raise HTTPException(404, "Crop not found.")
+        return crop
+
+    def accessible_case(session, case_id, user):
+        case = session.get(UnknownDiseaseCase, case_id)
+        if case is None or (user.role != "expert" and case.farmer_id != user.id):
+            raise HTTPException(404, "Case not found.")
+        return case
+
+    def store_analysis(session, image, outcome, candidates, severity=None):
+        session.add(DiseasePrediction(image_id=image.id, outcome=outcome, internal_candidates=candidates))
+        if severity is not None:
+            session.add(SeverityRecord(image_id=image.id, outcome=severity))
+
+    @app.get("/", include_in_schema=False)
+    def dashboard():
+        if local_dashboard:
+            return FileResponse(Path(__file__).with_name("dashboard.html"), media_type="text/html",
+                                headers={"Content-Security-Policy": "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; script-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"})
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(url=app.docs_url)
+
+    if local_dashboard:
+        @app.get("/ui/{asset}", include_in_schema=False)
+        def ui(asset: str):
+            if asset not in {"languages.js", "dashboard.js", "field.js"}:
+                raise HTTPException(404)
+            return FileResponse(Path(__file__).with_name(asset), media_type="text/javascript")
+
+        @app.post("/local/session", include_in_schema=False)
+        def local_session(request: Request, session=Depends(db_session)):
+            if (request.client.host != "127.0.0.1"
+                    or request.headers.get("origin") not in {"http://127.0.0.1:8000", "http://localhost:8000"}
+                    or request.headers.get("origin") != "http://" + request.headers.get("host", "")
+                    or request.headers.get("x-cropshield") != "dashboard"):
+                raise HTTPException(403, "Open the local dashboard.")
+            return {"token": provision(session, "local-" + token_hex(12), "farmer")}
+
+    @app.get("/health")
+    def health(session=Depends(db_session)):
+        try:
+            session.execute(text("SELECT 1"))
+            registry = predictor.registry()
+        except (OSError, ValueError, SQLAlchemyError) as exc:
+            raise HTTPException(503, "Service resources are unavailable.") from exc
+        return {"status": "ok", "model_configured": bool(registry),
+                "model_versions": registry.get("models", {}), "local_preview": registry.get("local_preview", False)}
+
+    @app.post("/speech")
+    def speech(payload: Speech, owner=Depends(farmer)):
+        try:
+            return Response(synthesize(payload),media_type="audio/wav")
+        except (ImportError, OSError, RuntimeError) as exc:
+            raise HTTPException(503, "voice_unavailable") from exc
+
+    @app.post("/weather/current")
+    def weather(place: Place, owner=Depends(farmer)):
+        return current_weather(place)
+
+    @app.post("/scan/preview")
+    def preview(file: UploadFile = File(), crop_type: str = Form(min_length=1, max_length=80), capture: str = Form("{}"),
+                owner=Depends(farmer)):
+        """Evaluate a frame without adding a monitoring record or expert case."""
+        _, image, _ = upload_content(file)
+        outcome, _ = predictor.predict(image, crop_type)
+        outcome["analysis"] = explain(outcome, form_json(CaptureInput, capture).model_dump())
+        return {"prediction": outcome, "severity": analyze_severity(image)}
+
+    @app.post("/predict")
+    def predict(file: UploadFile = File(), crop_type: str | None = Form(None, max_length=80),
+                owner=Depends(farmer), session=Depends(db_session)):
+        data, image, fmt = upload_content(file)
+        outcome, candidates = predictor.predict(image, crop_type)
+        result = dict(outcome, analysis=explain(outcome, {}))
+        with write_transaction(session, upload_dir) as store:
+            saved = store.save(owner.id, data, fmt)
+            store_analysis(session, saved, outcome, candidates)
+            result["image_id"] = saved.id
+            if result["status"] == "unknown":
+                result["case_id"] = record_case(session, saved, crop_type).id
+        return result
+
+    @app.post("/severity")
+    def severity(file: UploadFile = File(), owner=Depends(farmer), session=Depends(db_session)):
+        data, image, fmt = upload_content(file)
+        outcome = analyze_severity(image)
+        with write_transaction(session, upload_dir) as store:
+            saved = store.save(owner.id, data, fmt)
+            session.add(SeverityRecord(image_id=saved.id, outcome=outcome))
+        return {"image_id": saved.id, **outcome}
+
+    @app.post("/crops", status_code=201)
+    def create_crop(payload: CropInput, owner=Depends(farmer), session=Depends(db_session)):
+        crop = Crop(farmer_id=owner.id, name=payload.name, crop_type=payload.crop_type)
+        session.add(crop)
+        session.commit()
+        return {"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type}
+
+    @app.get("/crops")
+    def crops(owner=Depends(farmer), session=Depends(db_session)):
+        items = session.scalars(select(Crop).where(Crop.farmer_id == owner.id).order_by(Crop.created_at))
+        return [{"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type} for crop in items]
+
+    def observations_query(crop_id):
+        return (select(DailyMonitoring, DiseasePrediction.outcome, SeverityRecord.outcome)
+                .join(DiseasePrediction, DiseasePrediction.image_id == DailyMonitoring.image_id)
+                .join(SeverityRecord, SeverityRecord.image_id == DailyMonitoring.image_id)
+                .where(DailyMonitoring.crop_id == crop_id))
+
+    def observation(row):
+        day, prediction, severity_info = row
+        return {"id": day.id, "image_id": day.image_id, "captured_at": day.captured_at,
+                "capture": day.capture, "prediction": prediction, "severity": severity_info}
+
+    @app.post("/crop-monitoring/upload", status_code=201)
+    def monitoring_upload(crop_id: str = Form(max_length=32), file: UploadFile = File(),
+                          capture: str = Form("{}"), owner=Depends(farmer), session=Depends(db_session)):
+        crop = farmer_crop(session, crop_id, owner)
+        parameters = form_json(CaptureInput, capture)
+        data, image, fmt = upload_content(file)
+        outcome, candidates = predictor.predict(image, crop.crop_type)
+        outcome["analysis"] = explain(outcome, parameters.model_dump())
+        if parameters.weather_celsius is not None:
+            outcome["reported_weather"] = {"celsius":parameters.weather_celsius,"time":parameters.weather_time}
+        severity_info = analyze_severity(image)
+        case_id = None
+        with write_transaction(session, upload_dir) as store:
+            saved = store.save(owner.id, data, fmt)
+            store_analysis(session, saved, outcome, candidates, severity_info)
+            day = DailyMonitoring(crop_id=crop.id, image_id=saved.id, captured_at=saved.uploaded_at,
+                                  capture=parameters.model_dump())
+            session.add(day)
+            session.execute(update(Crop).where(Crop.id == crop.id, Crop.baseline_image_id.is_(None))
+                            .values(baseline_image_id=saved.id))
+            if outcome["status"] == "unknown":
+                details = parameters.model_dump(include=set(CaseInput.model_fields), exclude_none=True)
+                case_id = record_case(session, saved, crop.crop_type, details).id
+        return {**observation((day, outcome, severity_info)), "case_id": case_id}
+
+    @app.get("/crop-monitoring/history/{crop_id}")
+    def history(crop_id: str, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), newest: bool = False,
+                owner=Depends(farmer), session=Depends(db_session)):
+        crop = farmer_crop(session, crop_id, owner)
+        query = observations_query(crop_id)
+        first = session.execute(query.where(DailyMonitoring.image_id == crop.baseline_image_id)).first()
+        total = session.scalar(select(func.count()).select_from(DailyMonitoring).where(DailyMonitoring.crop_id==crop.id))
+        order = [DailyMonitoring.captured_at, DailyMonitoring.id]
+        query = query.order_by(*([field.desc() for field in order] if newest else order))
+        page = session.execute(query.offset(offset).limit(limit)).all()
+        cases = {case.image_id:case for case in session.scalars(select(UnknownDiseaseCase).where(
+                 UnknownDiseaseCase.farmer_id==owner.id, UnknownDiseaseCase.image_id.in_([r[0].image_id for r in page])))}
+        return {"crop_id": crop_id, "baseline": observation(first) if first else None,
+                "total": total, "records": [dict(observation(row), case_id=getattr(cases.get(row[0].image_id),"id",None),
+                          review_status=getattr(cases.get(row[0].image_id),"status",None)) for row in page]}
+
+    @app.get("/crop-monitoring/progress/{crop_id}")
+    def progress(crop_id: str, owner=Depends(farmer), session=Depends(db_session)):
+        crop = farmer_crop(session, crop_id, owner)
+        query = observations_query(crop_id)
+        first = session.execute(query.where(DailyMonitoring.image_id == crop.baseline_image_id)).first()
+        latest = session.execute(query.order_by(DailyMonitoring.captured_at.desc(), DailyMonitoring.id.desc()).limit(2)).all()
+        if first is None or len(latest) < 2:
+            return {"crop_id": crop_id, "status": "Insufficient history"}
+        baseline, current, previous = observation(first), observation(latest[0]), observation(latest[1])
+        return {"crop_id": crop_id, "baseline_comparison": compare_observations(baseline, current),
+                "previous_comparison": compare_observations(previous, current)}
+
+    @app.get("/recommendations/{disease_name}")
+    def recommendation(disease_name: str, crop: str | None = Query(None, max_length=80)):
+        matches = predictor.recommendations.search(disease_name, crop)
+        if not matches:
+            raise HTTPException(404, "Sourced guidance unavailable for this condition.")
+        if len(matches) > 1:
+            raise HTTPException(409, "Specify the crop for this condition.")
+        return matches[0]
+
+    @app.post("/unknown-cases/submit", status_code=201)
+    def submit_case(file: UploadFile = File(), metadata: str = Form("{}"),
+                    owner=Depends(farmer), session=Depends(db_session)):
+        fields = form_json(CaseInput, metadata)
+        data, image, fmt = upload_content(file)
+        outcome, candidates = predictor.predict(image, fields.crop_type)
+        with write_transaction(session, upload_dir) as store:
+            saved = store.save(owner.id, data, fmt)
+            store_analysis(session, saved, outcome, candidates)
+            case = record_case(session, saved, fields.crop_type, fields.model_dump(exclude={"crop_type"}))
+        return case_details(session, case)
+
+    @app.get("/unknown-cases")
+    def unknown_cases(status: str | None = Query(None, max_length=32), limit: int = Query(50, ge=1, le=100),
+                      offset: int = Query(0, ge=0), reviewer=Depends(expert), session=Depends(db_session)):
+        query = select(UnknownDiseaseCase)
+        if status:
+            query = query.where(UnknownDiseaseCase.status == status)
+        query = query.order_by(UnknownDiseaseCase.uploaded_at.desc(), UnknownDiseaseCase.id).offset(offset).limit(limit)
+        return [case_details(session, case, expert=True) for case in session.scalars(query)]
+
+    @app.get("/unknown-cases/{case_id}")
+    def get_case(case_id: str, user=Depends(current_user), session=Depends(db_session)):
+        return case_details(session, accessible_case(session, case_id, user), expert=user.role == "expert")
+
+    @app.patch("/unknown-cases/{case_id}")
+    def update_case(case_id: str, payload: CaseUpdate, owner=Depends(farmer), session=Depends(db_session)):
+        case = accessible_case(session, case_id, owner)
+        if payload.revision != case.revision:
+            raise HTTPException(409, "Case changed. Reload it and retry.")
+        fields = payload.model_dump(exclude={"revision"}, exclude_unset=True)
+        if case.status in {"Verified", "Unusable Image"} and set(fields) - {"consent_for_training"}:
+            raise HTTPException(409, "The final case allows consent updates only.")
+        with write_transaction(session, upload_dir):
+            apply_details(case, fields)
+        return case_details(session, case)
+
+    @app.post("/unknown-cases/{case_id}/images", status_code=201)
+    def attach_case_image(case_id: str, file: UploadFile = File(), owner=Depends(farmer), session=Depends(db_session)):
+        case = accessible_case(session, case_id, owner)
+        if case.status in {"Verified", "Unusable Image"}:
+            raise HTTPException(409, "This case has completed review.")
+        data, _, fmt = upload_content(file)
+        with write_transaction(session, upload_dir) as store:
+            saved = store.save(owner.id, data, fmt)
+            case.revision += 1
+            session.add(AdditionalCaseImage(case_id=case_id, image_id=saved.id))
+        return {"image_id": saved.id, "revision": case.revision}
+
+    @app.post("/unknown-cases/{case_id}/verify")
+    def verify(case_id: str, payload: ReviewInput, reviewer=Depends(expert), session=Depends(db_session)):
+        case = accessible_case(session, case_id, reviewer)
+        try:
+            with write_transaction(session, upload_dir):
+                review_case(session, case, reviewer, **payload.model_dump())
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return case_details(session, case, expert=True)
+
+    @app.get("/expert/labels")
+    def labels(reviewer=Depends(expert), session=Depends(db_session)):
+        return [{"label": entry.id, **entry.details}
+                for entry in session.scalars(select(TrainingLabel).order_by(TrainingLabel.id))]
+
+    @app.get("/images/{image_id}")
+    def read_image(image_id: str, user=Depends(current_user), session=Depends(db_session)):
+        image = session.get(UploadedImage, image_id)
+        if image is None:
+            raise HTTPException(404, "Image not found.")
+        if user.role == "expert":
+            related = session.scalar(select(UnknownDiseaseCase.id)
+                                     .outerjoin(AdditionalCaseImage, AdditionalCaseImage.case_id == UnknownDiseaseCase.id)
+                                     .where(or_(UnknownDiseaseCase.image_id == image_id,
+                                                AdditionalCaseImage.image_id == image_id)).limit(1))
+            allowed = related is not None
+        else:
+            allowed = image.farmer_id == user.id
+        path = original_path(upload_dir, image.path)
+        if not allowed or not path.is_file():
+            raise HTTPException(404, "Image not found.")
+        return FileResponse(path, media_type=MIMES[image.format], headers=PRIVATE,
+                            filename=image.path, content_disposition_type="attachment")
+
+    @app.get("/model/versions")
+    def versions(user=Depends(current_user), session=Depends(db_session)):
+        active = set(predictor.registry().get("models", {}).values())
+        versions = session.scalars(select(ModelVersion).order_by(ModelVersion.registered_at.desc()))
+        return [{"version": row.id, "dataset_version": row.dataset_version, "scope": row.scope,
+                 "backbone": row.backbone, "active": row.id in active, "registered_at": row.registered_at}
+                for row in versions]
+
+    return app
+
+
+app = create_app()

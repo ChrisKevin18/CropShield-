@@ -1,0 +1,60 @@
+{
+  "metrics": {
+    "maize": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 49.0
+    },
+    "rice": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 323.0
+    },
+    "wheat": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 144.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 516.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 516.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      49,
+      0,
+      0
+    ],
+    [
+      0,
+      323,
+      0
+    ],
+    [
+      0,
+      0,
+      144
+    ]
+  ],
+  "labels": [
+    "maize",
+    "rice",
+    "wheat"
+  ],
+  "accepted": 465,
+  "coverage": 0.9011627906976745,
+  "accepted_accuracy": 1.0
+}
