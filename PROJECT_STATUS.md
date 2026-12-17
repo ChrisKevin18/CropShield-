@@ -1,5 +1,21 @@
 # CropShield AI project status
 
+## Five-photo Weekly Crop Check
+
+Weekly is the only entry point for the five-photo camera. The first frame is immediate and the other four follow at five-second intervals. The preview has a countdown, progress, a cancel control and individual retakes. Existing plants keep their ID. Choosing New plant creates a linked plant and saves the first observation in the same transaction. The single-photo Home scan remains available and saves to an already registered plant.
+
+The camera records frame times and requests GPS once at the start. If GPS fails, an available registered field location is used as an approximate fallback. The report displays location availability only. Coordinates and accuracy are stored with private observations. A weekly condition is shown only with agreement from a majority of the photos and no conflicting accepted condition. Its confidence summarizes the agreeing model outputs. Automatic frames lack verified leaf angle, lighting and distance, so the app does not use them to infer a growth or disease trend. Weekly History still lets farmers inspect those images side by side.
+
+## Conversational farming assistant
+
+The top-bar microphone opens chat. Register a plant remains in the same dialog. Speech input fills the question box for review before sending. Follow-ups use the most recent eight turns from the current browser session and language. The assistant can use a current scan and an owner-checked plant's profile, two latest scan results and latest weekly report. Recently retrieved weather can be included. OpenAI sharing requires the in-dialog checkbox and a backend OPENAI_API_KEY. With sharing disabled or the service unavailable, the assistant can give local scan guidance and clearly identifies the limits of that fallback.
+
+Web search uses the existing OpenAI Responses API integration and renders only citations from completed search output. Answers without a completed search carry a knowledge or local guidance label. The header speaker reads the latest assistant answer and stops on a second tap. A separate result speaker reads only the compact scan result. Leaf Scan remains in the source with its navigation entry removed.
+
+Set OPENAI_API_KEY in the backend process environment before launching the server. OPENAI_MODEL remains optional. No key is required for scan prediction, registration, history or local speech. No external provider call was verified with a real key in the local test environment.
+
+Verification passed 43 Python tests. Headless Edge at 320 and 1,280 pixels checked the header, short prediction, exact prediction audio request, typed and simulated voice chat, follow-up context, Tamil response and speech request, source links, registration and the notification panel. The separate weekly mobile check passed. Browser chat used simulated OpenAI answers and speech audio requests. The Python suite exercised the existing local speech engine.
+
 ## Top-bar assistant
 
 The microphone in the header opens the existing registration conversation. **Ask about scans** in the same dialog uses the selected plant and the existing owner-protected history API. It reads the latest saved prediction, the previous result for comparison, or a reviewed next step. Unrecognized questions prompt the farmer to clarify. The five requested languages share the existing speech controls and localized text. Read Aloud remains available in Help, and the header bell still opens weather alerts and weekly reminders.

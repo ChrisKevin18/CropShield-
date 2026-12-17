@@ -57,7 +57,7 @@ def test_report_requires_more_than_a_healthy_disease_classification():
     healthy = summarize_week([observation()])
     assert healthy["crop_condition"] == "Looking healthy"
     assert healthy["disease"] == "No visible symptoms"
-    assert set(healthy) == {"crop_condition", "disease", "growth", "what_to_do_next"}
+    assert set(healthy) == {"crop_condition", "disease", "growth", "what_to_do_next", "diagnosis"}
 
 
 def test_growth_only_compares_the_same_tagged_leaf_under_matching_conditions():
@@ -123,7 +123,8 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
 
     with TestClient(create_app(factory, tmp_path / "uploads", UnknownPredictor())) as client:
         crop = client.post("/crops", headers=auth,
-                           json={"name": "Bed 1", "crop_type": "rice"}).json()["crop_id"]
+                           json={"name": "Bed 1", "crop_type": "rice",
+                                 "profile":{"field_location":{"latitude":13.12345,"longitude":77.6}}}).json()["crop_id"]
         rejected = client.post(
             "/crop-monitoring/weekly",
             headers=auth,
@@ -191,3 +192,50 @@ def test_weekly_api_groups_photos_and_keeps_them_out_of_daily_history(factory, t
             files=files_for(first_buffer.getvalue(),second_buffer.getvalue())[:2])
         assert accepted.status_code == 201, accepted.text
         assert accepted.json()["photo_count"] == 2
+
+        from uuid import uuid4
+        from sqlalchemy import select
+        from database.models import DailyMonitoring
+
+        new_id = str(uuid4())
+        new_meta = json.loads(metadata_for(previous_week))
+        new_meta["new_plant_id"] = new_id
+        new_meta["gps"] = {"latitude":12.971234, "longitude":77.594321, "accuracy_m":12}
+        new_meta["captures"] = [{"leaf_tag":row["leaf_tag"], "captured_at":row["captured_at"]}
+                                for row in new_meta["captures"]]
+        created = client.post("/crop-monitoring/weekly", headers=auth,
+            data={"crop_id":crop,"metadata":json.dumps(new_meta)},
+            files=files_for(first_buffer.getvalue(),second_buffer.getvalue()))
+        assert created.status_code == 201, created.text
+        new_plant = created.json()["crop_id"]
+        assert new_plant != crop and created.json()["plant_name"].startswith("CS-PLANT-")
+        assert created.json()["report"]["location_status"] == "gps"
+        assert "12.971234" not in created.text
+        new_meta.pop("new_plant_id")
+        new_meta.pop("gps")
+        new_meta["week_start"] = current_monday.isoformat()
+        next_check = client.post("/crop-monitoring/weekly", headers=auth,
+            data={"crop_id":new_plant,"metadata":json.dumps(new_meta)},
+            files=files_for(first_buffer.getvalue(),second_buffer.getvalue()))
+        assert next_check.status_code == 201, next_check.text
+        assert next_check.json()["report"]["location_status"] == "field"
+        child_history=client.get(f"/crop-monitoring/weekly/{new_plant}",headers=auth)
+        assert len(child_history.json()["reports"]) == 2
+        assert "12.971234" not in child_history.text
+        assert "13.12345" not in child_history.text
+        assert "13.12345" not in client.get("/crops",headers=auth).text
+        with factory() as session:
+            rows=list(session.scalars(select(DailyMonitoring).where(DailyMonitoring.crop_id==new_plant)))
+            assert len(rows)==10
+            assert sum((r.capture["weekly_location"] or {}).get("accuracy_m")==12 for r in rows)==5
+
+
+def test_weekly_consensus_abstains_on_conflicting_predictions():
+    frame=observation(category="pest")
+    frame["prediction"].update(classification={"label":"maize::aphid","category":"pest"},confidence=.95,
+                               analysis={"summary":["colonies","sap","watch","protect"]})
+    other=observation(category="pest")
+    other["prediction"].update(classification={"label":"maize::fall armyworm","category":"pest"},confidence=.91)
+    assert summarize_week([frame]*4+[other])["diagnosis"] is None
+    result=summarize_week([frame]*5)["diagnosis"]
+    assert result["label"]=="maize::aphid" and result["cause"]=="sap"

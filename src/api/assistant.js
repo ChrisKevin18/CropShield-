@@ -11,7 +11,7 @@ const talkKeys=['crop','name','growth_sign','stage','field_id','variety','planti
 const talkDialog=el('talkDialog'), talkInput=el('talkAnswer')
 let talkDraft={step:0, answers:{}}, talkSpeech, talkAudio, talkRevision=0
 const talkWords=()=>talkCopy[lang]?.length ? talkCopy[lang] : talkCopy[0]
-let talkMode='register', talkQuestionId=0, talkReply=''
+let talkMode='register'
 const talkStorage=()=> 'csTalkDraft:'+token
 const talkSaveDraft=()=>localStorage.setItem(talkStorage(),JSON.stringify(talkDraft))
 function talkStop(){
@@ -122,11 +122,11 @@ el('talkOpen').onclick=()=>{
  if(!token)return
  const saved=localStorage.getItem(talkStorage())
  try{talkDraft=saved?JSON.parse(saved):{step:0,answers:{}}}catch{talkDraft={step:0,answers:{}}}
- talkDialog.showModal();setTalkMode('register',true)
+ talkDialog.showModal();setTalkMode('ask')
 }
-talkDialog.addEventListener('close',()=>{talkQuestionId++;talkStop()})
+talkDialog.addEventListener('close',()=>{talkStop();stopAudio()})
 el('talkPause').onclick=()=>talkDialog.close()
-el('talkRepeat').onclick=()=>talkMode==='ask'?talkRead(talkReply||t('talkPrompt'),askCrop):talkRead(talkKeys[talkDraft.step]?el('talkQuestion').textContent:talkSummary().join('. ')+'. '+talkWords()[11]+' '+t('talkYesNo'))
+el('talkRepeat').onclick=()=>talkMode==='ask'?(el('speakPage').classList.contains('playing')?stopAudio():latestChatAnswer()&&speak(latestChatAnswer(),true)):talkRead(talkKeys[talkDraft.step]?el('talkQuestion').textContent:talkSummary().join('. ')+'. '+talkWords()[11]+' '+t('talkYesNo'))
 el('talkBack').onclick=()=>{talkDraft.step--;if(talkKeys[talkDraft.step]==='age_days'&&talkDraft.answers.planting_date)talkDraft.step--;talkSaveDraft();talkRender(true)}
 function talkNext(){
  talkDraft.step++
@@ -137,7 +137,7 @@ function talkNext(){
  talkSaveDraft();talkRender(true)
 }
 el('talkSkip').onclick=()=>{if(talkKeys[talkDraft.step]==='planting_date')delete talkDraft.answers.age_days;delete talkDraft.answers[talkKeys[talkDraft.step]];talkNext()}
-el('talkMic').onclick=()=>talkListen(talkMode==='ask'?askCrop:talkKeys[talkDraft.step]?talkHeard:talkYes)
+el('talkMic').onclick=()=>talkListen(talkMode==='ask'?showTranscript:talkKeys[talkDraft.step]?talkHeard:talkYes)
 function talkListen(receive=talkKeys[talkDraft.step]?talkHeard:talkYes){
  const Mic=window.SpeechRecognition||window.webkitSpeechRecognition
  talkStop()
@@ -234,25 +234,28 @@ function historyIntent(text){
  return Object.keys(historyQuestions).find(intent=>historyQuestions[intent].test(text))
 }
 function setTalkMode(mode, announce=false){
- talkQuestionId++
+ stopAudio()
  talkStop()
  talkMode=mode
  const ask=mode==='ask'
  el('talkAsk').setAttribute('aria-pressed',String(ask))
  el('talkRegister').setAttribute('aria-pressed',String(!ask))
  el('talkPlantLabel').hidden=!ask
- if(!ask){talkRender(announce);return}
+ el('chatMessages').hidden=!ask
+ el('chatShareLabel').hidden=!ask
+ if(!ask){talkInput.maxLength=4000;el('talkConfirm').disabled=false;el('talkRepeat').textContent=t('replay');talkRender(announce);return}
  const select=el('talkPlant'),selected=select.value||current()?.crop_id
  select.replaceChildren(new Option(t('talkChoose'),''))
  for(const crop of plants)select.add(new Option(crop.name+' · '+t(crop.crop_type.toLowerCase()),crop.crop_id))
- select.value=plants.length===1?plants[0].crop_id:plants.some(c=>c.crop_id===selected)?selected:''
+ select.value=plants.some(c=>c.crop_id===selected)?selected:plants.length===1&&!latest?plants[0].crop_id:''
  for(const id of ['talkBack','talkSkip'])el(id).hidden=true
  el('talkProgress').textContent=''
- el('talkQuestion').textContent=t('talkPrompt')
+ el('talkQuestion').textContent=t('chatPrompt')
  el('talkReview').replaceChildren()
  el('talkChoices').replaceChildren()
  el('talkStatus').textContent=''
- el('talkConfirm').textContent=t('talkAsk')
+ el('talkConfirm').textContent=t('chatSend')
+ el('talkRepeat').textContent=t('chatListen')
  el('talkPause').textContent=t('close')
  el('talkMic').textContent='🎙 '+talkWords()[16]
  el('talkMic').hidden=false
@@ -260,8 +263,10 @@ function setTalkMode(mode, announce=false){
  talkInput.value=''
  talkInput.placeholder=talkWords()[12]
  talkInput.setAttribute('aria-label',talkWords()[12])
- talkReply=''
- if(announce)talkRead(t('talkPrompt'),askCrop)
+ renderChat()
+ el('talkConfirm').disabled=Boolean(chatBusy)
+ talkInput.maxLength=1200
+ if(announce)talkRead(t('chatPrompt'),()=>{})
 }
 function scanSentence(row){
  const date=new Date(row.captured_at)
@@ -287,40 +292,109 @@ function answerFromScans(intent,records){
  }
  return result
 }
-async function askCrop(question){
- if(talkMode!=='ask'||!talkDialog.open)return
- const text=question.trim()
- if(!text)return
- talkStop()
- const id=++talkQuestionId
- const select=el('talkPlant')
+const chatSessions=new Map()
+let chatBusy=false
+function chatHistory(){
+ const key=JSON.stringify([token,lang])
+ if(!chatSessions.has(key))chatSessions.set(key,[])
+ return chatSessions.get(key)
+}
+function latestChatAnswer(){
+ return chatHistory().findLast(message=>message.role==='assistant')?.content||''
+}
+function showTranscript(text){
  talkInput.value=text
- const intent=historyIntent(text)
- const plant=plants.find(p=>p.crop_id===select.value)
- let answer
- if(!plants.length)answer=t('talkNoScans')
- else if(!plant){answer=t('talkChoose');select.focus()}
- else if(!intent)answer=t('talkClarify')
- else{
-  el('talkStatus').textContent=t('wait')
-  try{
-   const history=await api('/crop-monitoring/history/'+encodeURIComponent(plant.crop_id)+'?newest=true&limit=2')
-   answer=plant.name+'. '+answerFromScans(intent,history.records)
-  }catch{answer=t('error')}
+ el('talkStatus').textContent=t('chatCheckTranscript')
+ talkInput.focus()
+}
+function renderChat(){
+ const log=el('chatMessages')
+ log.replaceChildren()
+ for(const item of chatHistory()){
+  const card=line(log,'div','')
+  if(item.source)line(card,'small',t(item.source==='web'?'chatWeb':item.source==='knowledge'?'chatKnowledge':'chatLocal'))
+  line(card,'p',item.content).className=item.role==='user'?'chat-user':'chat-assistant'
+  for(const citation of item.sources||[]){
+   try{
+    const url=new URL(citation.url)
+    if(url.protocol!=='https:'||url.username||url.password)continue
+    const link=line(card,'a',citation.title)
+    link.href=url.href;link.target='_blank';link.rel='noopener noreferrer'
+   }catch{}
+  }
  }
- if(id!==talkQuestionId||!talkDialog.open)return
- talkReply=answer
- el('talkStatus').textContent=''
- el('talkReview').replaceChildren()
- line(el('talkReview'),'p',answer)
- talkRead(answer,()=>{if(select.value)talkListen(askCrop)})
+ log.scrollTop=log.scrollHeight
+}
+async function localChat(question, plant, scan){
+ const intent=historyIntent(question)
+ const wantsAdvice=intent==='advice'||/aphid|fertili|water|yellow|irrigat|pest|manure|பூச்சி|உரம்|నీరు|ఎరువు|ಹುಳು|ಗೊಬ್ಬರ|കീട|വളം/iu.test(question)
+ if(scan&&wantsAdvice){
+  const p=scan.prediction
+  const summary=p.analysis?.summary||[]
+  if(p.classification&&summary.length){
+   return {answer:[label(p),...summary.slice(1).map(k=>t(k)),t('verify')].join('. '),
+           sources:(p.recommendation?.sources||[]).map(url=>({url,title:t('sources')}))}
+  }
+  return {answer:t('talkScanUnknown')+'. '+t('verify')}
+ }
+ if(plant&&intent){
+  const data=await api('/crop-monitoring/history/'+encodeURIComponent(plant.crop_id)+'?newest=true&limit=2')
+  return {answer:answerFromScans(intent,data.records)}
+ }
+ return {answer:t('chatUnavailable')}
+}
+async function askCrop(question){
+ if(talkMode!=='ask'||!talkDialog.open||chatBusy)return
+ const text=question.trim()
+ if(!text||text.length>1200)return
+ talkStop();stopAudio()
+ const messagesForSession=chatHistory()
+ const languageAtSend=lang,tokenAtSend=token
+ const turns=messagesForSession.slice(-8).map(({role,content})=>({role,content}))
+ const selected=plants.find(p=>p.crop_id===el('talkPlant').value)
+ const active=current()
+ const preview=page==='scanner'&&(!selected||selected.crop_id===active?.crop_id)?latest:null
+ const share=el('chatShare').checked
+ const localLanguage=[0,2,3,4,5].includes(lang)
+ const weatherIsCurrent=weather&&Date.now()-Date.parse(weather.retrieved)<1800000
+ const temperature=weatherIsCurrent?weather.celsius:null
+ const forecast=weatherIsCurrent&&weather.forecast?[
+  'next 24h peak wind km/h '+weather.forecast.peak_wind,
+  'peak rain probability percent '+weather.forecast.rain_chance
+ ].join(', '):null
+ messagesForSession.push({role:'user',content:text})
+ talkInput.value=''
+ renderChat()
+ chatBusy=true
+ el('talkConfirm').disabled=true
+ el('talkStatus').textContent=t('wait')
+ try{
+  let response=share&&localLanguage?await api('/assistant/chat',json({
+   language:locales[lang].split('-')[0],question:text,turns,share,crop_id:selected?.crop_id||null,
+   scan_label:preview?.prediction.classification?.label||null,temperature,forecast
+  })):{source:'local'}
+  if(!response.answer){
+   if(lang!==languageAtSend||token!==tokenAtSend){messagesForSession.pop();return}
+   response={source:'local',...await localChat(text,selected,preview)}
+  }
+  messagesForSession.push({role:'assistant',content:response.answer,source:response.source,sources:response.sources})
+ }catch{
+  if(lang===languageAtSend&&token===tokenAtSend){
+   messagesForSession.pop()
+   if(talkMode==='ask'&&talkDialog.open){talkInput.value=text;el('talkStatus').textContent=t('error')}
+  }
+ }finally{
+  chatBusy=false
+  if(talkMode==='ask'&&talkDialog.open){
+   el('talkConfirm').disabled=false
+   if(el('talkStatus').textContent===t('wait'))el('talkStatus').textContent=''
+   el('talkQuestion').textContent=''
+   renderChat()
+  }
+ }
 }
 el('talkRegister').onclick=()=>setTalkMode('register',true)
 el('talkAsk').onclick=()=>setTalkMode('ask',true)
-el('talkPlant').onchange=()=>{
- if(talkInput.value.trim())askCrop(talkInput.value)
- else{talkQuestionId++;talkReply='';el('talkReview').replaceChildren()}
-}
 talkInput.onkeydown=event=>{
  if(talkMode==='ask'&&event.key==='Enter'){event.preventDefault();askCrop(talkInput.value)}
 }

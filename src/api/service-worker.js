@@ -1,4 +1,4 @@
-const CACHE = 'cropshield-shell-v8'
+const CACHE = 'cropshield-shell-v10'
 const SHELL = [
   '/',
   '/manifest.webmanifest',

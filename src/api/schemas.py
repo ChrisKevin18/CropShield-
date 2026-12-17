@@ -1,5 +1,6 @@
 from datetime import date, datetime, timedelta, timezone
 from typing import Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -8,7 +9,14 @@ class Payload(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
 
 
+class FieldLocation(Payload):
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    accuracy_m: float | None = Field(None, ge=0, le=100000)
+
+
 class CropProfileInput(Payload):
+    field_location: FieldLocation | None = None
     field_id: str | None = Field(None, max_length=100)
     variety: str | None = Field(None, max_length=100)
     planting_date: date | None = None
@@ -111,6 +119,8 @@ class CaptureInput(Payload):
 
 class WeeklyCheckInput(Payload):
     week_start: date
+    new_plant_id: UUID | None = None
+    gps: FieldLocation | None = None
     capture_mode: Literal["fixed_burst", "manual"] = "manual"
     captures: list[CaptureInput] = Field(min_length=2, max_length=5)
 
@@ -125,7 +135,7 @@ class WeeklyCheckInput(Payload):
 
     @model_validator(mode="after")
     def comparable_photos_are_tagged(self):
-        required = ("leaf_tag", "view", "leaf_side", "lighting", "distance_cm")
+        required = ("leaf_tag",) if self.capture_mode == "fixed_burst" else ("leaf_tag", "view", "leaf_side", "lighting", "distance_cm")
         tags = []
         for capture in self.captures:
             if any(getattr(capture, field) is None for field in required):

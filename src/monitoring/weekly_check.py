@@ -1,3 +1,5 @@
+import math
+
 from src.monitoring.crop_monitor import compare_observations
 
 
@@ -65,7 +67,25 @@ def summarize_week(photos, previous_photos=()):
         condition = "Unable to assess"
         next_step = "Retake clear photos of the same tagged leaves with matching viewing conditions."
 
+    votes = {}
+    for photo in photos:
+        prediction = photo["prediction"]
+        condition_label = (prediction.get("classification") or {}).get("label")
+        score = prediction.get("confidence")
+        if (prediction.get("status") == "identified" and condition_label and isinstance(score,(int,float))
+                and math.isfinite(score) and 0 <= score <= 1 and not (prediction.get("quality") or {}).get("issues")):
+            votes.setdefault(condition_label, []).append((score, prediction))
+    diagnosis = None
+    if len(votes) == 1:
+        label, matches = next(iter(votes.items()))
+        if len(matches) > len(photos) / 2:
+            cause = next((summary[1] for _, p in matches
+                          if len(summary := (p.get("analysis") or {}).get("summary", [])) > 1), None)
+            diagnosis = {"label":label, "confidence":sum(x for x,_ in matches)/len(matches),
+                         "support":len(matches), "cause":cause}
+
     return {
+        "diagnosis": diagnosis,
         "crop_condition": condition,
         "disease": disease,
         "growth": growth,

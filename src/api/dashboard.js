@@ -2,6 +2,8 @@ const el=id=>document.getElementById(id), crop=el('crop'), plant=el('plant'), fi
 let token=localStorage.getItem('csFarmer'), plants=[], preview, revision=0;
 const weeklyForm=el('weeklyForm'), weeklyFiles=el('weeklyFiles'), weeklyPhotoFields=el('weeklyPhotoFields');
 let weeklyURLs=[],weeklyPhotos=[],weeklyCaptureMode='manual',weeklyStream,weeklyCaptureRevision=0;
+let weeklyGPS=Promise.resolve(null),weeklyNewId=null,weeklySaving=false;
+
 function line(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n}
 async function api(path,options={}){
  const headers={'X-CropShield':'dashboard',...options.headers};
@@ -46,11 +48,15 @@ function capture(){
 }
 function label(p){return t(p.classification?.label.split('::')[1]||'unknown')}
 function area(s){return s.status==='estimated'?s.affected_area_percent+'% '+(s.category==='Healthy'?'':t(s.category)):t('na')}
+let predictionSpeech=''
 function render(){
+ predictionSpeech=''
+ el('askPrediction').hidden=!latest
+ el('speech').hidden=!latest
  result.replaceChildren()
  stages()
  el('priority').textContent='';el('share').checked=false
- el('cloudAdvice').hidden=state!=='saved'||!latest?.prediction.recommendation
+ el('cloudAdvice').hidden=true
  el('analyse').hidden=!photo
  el('growth').hidden=state==='saved'
  el('plant').readOnly=state==='saved'
@@ -58,50 +64,21 @@ function render(){
  el('retake').hidden=el('photo').hidden
  el('plantInfo').hidden=!photo&&state!=='saved'
  if(!latest)return
- const {prediction:p,severity:s}=latest,a=p.analysis,rec=p.recommendation
+ const p=latest.prediction
  result.dataset.state=p.status
- const add=(k,v)=>line(result,'p',t(k)+' · '+v)
- line(result,'small',t(state))
- if(state==='saved'&&latest.captured_at)line(result,'p',t('capturedOn')+' · '+new Date(latest.captured_at).toLocaleString(locales[lang]))
+ const spoken=[]
+ const add=(key,value)=>{const text=t(key)+' · '+value;line(result,'p',text);spoken.push(text)}
  const detected=p.detected_crop||p.classification?.crop.toLowerCase()||crop.value
- if(detected!=='auto')add('crop',t(detected)+(p.crop_confidence!=null?' '+(p.crop_confidence>.999?' >99':(p.crop_confidence*100).toFixed(1))+'%':''))
- line(result,'h3',p.classification?t('ai')+' · '+label(p):t('unknown'))
- if(p.classification&&p.confidence!=null)add('confidence',(100*p.confidence).toFixed(1)+'%')
- if(!p.classification){
- const reason=p.reasons?.[0]
- line(result,'p',t(messages[reason]?reason:reason==='crop_uncertain'?'choose':'tip'))
- }
- if(s.status==='estimated')add('area',area(s))
- add('stage',stageText(latest.growth))
- if(latest.growth?.stage){
-  const stage=latest.growth.stage
-  const hint=['seedling','emergence','germination','tillering','vegetative'].includes(stage)?'youngCheck':
-   ['heading','tasseling','silking','flowering','booting'].includes(stage)?'flowerCheck':
-   ['filling','maturity'].includes(stage)?'grainCheck':'stageCheck'
-  add('action',t(hint))
- }
- if(p.classification)add('detailsMore',t('uncertainty'))
- if(rec){
- const fields=['symptoms','possible_causes','management','prevention']
- ;['check','cause','action','prevent'].forEach((key,i)=>add(key,lang===0?rec[fields[i]].join(' '):t(a?.summary?.[i])))
- const refs=line(result,'details','');line(refs,'summary',t('sources'))
- for(const url of rec.sources)if(url.startsWith('https://')){
- const link=line(refs,'a',new URL(url).hostname+' ↗ ');link.href=url;link.target='_blank';link.rel='noreferrer'
- }
- }else if(p.classification)line(result,'p',t('watch'))
- for(const hint of a?.context_checks||[])add('evidence',t(hint))
- const reading=state==='preview'?weather:p.reported_weather
- if(reading)line(result,'p',reading.celsius+' °C · '+t('temperature'))
- if(rec)line(result,'p',t('verify'))
- if(latest.capture?.symptoms)add('symptoms',latest.capture.symptoms)
- if(latest.capture){
-  const context=['planting_date','age_days','variety','field_id','duration_days','irrigation','fertilizer','soil_notes','recent_weather','previous_treatment','observations']
-    .filter(k=>latest.capture[k]!=null&&latest.capture[k]!=='')
-  if(context.length){
-   const info=line(result,'details','');line(info,'summary',t('detailsMore'))
-   for(const key of context)line(info,'p',t(key)+' · '+latest.capture[key])
-  }
- }
+ if(detected&&detected!=='auto')add('crop',t(detected))
+ const condition=p.classification?t('ai')+' · '+label(p):t('unknown')
+ line(result,'h3',condition)
+ spoken.push(condition)
+ if(p.classification){
+  const cause=p.analysis?.summary?.[1]
+  if(cause&&messages[cause])add('cause',t(cause))
+  if(Number.isFinite(p.confidence))add('confidence',new Intl.NumberFormat(locales[lang],{style:'percent',maximumFractionDigits:1}).format(p.confidence))
+ }else line(result,'p',t('verify'))
+ predictionSpeech=spoken.join('. ')
  if(photo&&crop.value==='auto'){
   line(result,'b',t('choose'))
   if(p.detected_crop){
@@ -118,7 +95,6 @@ function render(){
  btn.disabled=crop.value==='auto'||!photo
 }
 const routes={home:'scanner',pastNav:'past',weeklyNav:'weekly',skyNav:'sky',helpNav:'help'}
-el('chartNav').onclick=()=>go('scanner')
 let page='scanner',historyURLs=[]
 const growthSets={rice:'seedling tillering elongation booting heading flowering filling maturity',maize:'emergence vegetative tasseling silking filling maturity',wheat:'germination tillering elongation booting heading flowering filling maturity'}
 const signals={maize:'tassel silk softGrain',rice:'shoots swollen headOut pollen softGrain',wheat:'shoots swollen headOut pollen softGrain'}
@@ -145,7 +121,7 @@ function stageText(g){
  return t(g.origin)+' · '+(messages[g.stage]?t(g.stage):g.stage)
 }
 function go(view,openRecord=false){
- if(btn.dataset.saving)return
+ if(btn.dataset.saving||weeklySaving)return
  if(view!=='weekly')stopWeeklyCamera()
  stopAudio();recognition?.abort()
  if(stream||page!==view&&(page==='chart'||view==='chart')||page===view&&view==='scanner'&&!openRecord)reset()
@@ -189,29 +165,6 @@ el('advise').onclick=async()=>{
 function current(){
  return plants.find(p=>p.crop_type.toLowerCase()===crop.value&&p.name===plant.value.trim()
   &&(p.field_id||'')===form.elements.field_id.value.trim())
-}
-async function generatedPlantId(cropType,capturedAt){
- const date=new Date(capturedAt),datePart=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('')
- const prefix=(cropType.replace(/[^a-z0-9]/gi,'').slice(0,3)||'crop').toUpperCase()
- let locationPart='NOGPS'
- if(navigator.geolocation&&window.crypto?.subtle){
-  let position
-  try{
-   position=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{timeout:8000,maximumAge:60000}))
-  }catch{}
-  if(position){
-   const coarse=[position.coords.latitude,position.coords.longitude].map(value=>(Math.round(value*100)/100).toFixed(2)).join(',')
-   let salt=localStorage.getItem('csPlantIdSalt')
-   if(!salt){
-    salt=Array.from(crypto.getRandomValues(new Uint8Array(16)),value=>value.toString(16).padStart(2,'0')).join('')
-    localStorage.setItem('csPlantIdSalt',salt)
-   }
-   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+coarse))
-   locationPart=Array.from(new Uint8Array(digest).slice(0,4),value=>value.toString(16).padStart(2,'0')).join('').toUpperCase()
-  }
- }
- const suffix=Array.from(crypto.getRandomValues(new Uint8Array(2)),value=>value.toString(16).padStart(2,'0')).join('').toUpperCase()
- return `${prefix}-${datePart}-${locationPart}-${suffix}`
 }
 function showReview(){
  el('case').hidden=!review
@@ -305,6 +258,23 @@ async function weeklyHistoryView(cropId){
   line(card,'summary',t('plant')+' · '+(plant?.name||cropId)+' · '+captureDate.toLocaleDateString(locales[lang]))
   const detail=line(card,'div','')
   const report=item.report
+  line(detail,'p',t('crop')+' · '+t(plant?.crop_type.toLowerCase()||'na'))
+  line(detail,'p',t('weeklyLocation')+' · '+t('weeklyLocation_'+(report.location_status||'unavailable')))
+  const diagnosis=report.diagnosis
+  const condition=diagnosis?t(diagnosis.label.split('::')[1]):t('weeklyUncertain')
+  const spoken=[t(plant?.crop_type.toLowerCase()||'na'),condition]
+  line(detail,'h3',condition)
+  if(diagnosis){
+   if(diagnosis.cause){
+    line(detail,'p',t('cause')+' · '+t(diagnosis.cause))
+    spoken.push(t(diagnosis.cause))
+   }
+   const confidence=new Intl.NumberFormat(locales[lang],{style:'percent',maximumFractionDigits:1}).format(diagnosis.confidence)
+   line(detail,'p',t('confidence')+' · '+confidence)
+   spoken.push(t('confidence')+' · '+confidence)
+  }
+  const listen=line(detail,'button',t('listen'))
+  listen.type='button';listen.className='secondary';listen.onclick=()=>speak(spoken.join('. '))
   line(detail,'p',t('capturedOn')+' · '+captureDate.toLocaleString(locales[lang]))
   line(detail,'p',t('weekStart')+' · '+new Date(item.week_start+'T00:00:00').toLocaleDateString(locales[lang]))
   line(detail,'p',t('reportCreated')+' · '+new Date(item.created_at).toLocaleString(locales[lang]))
@@ -318,6 +288,21 @@ async function weeklyHistoryView(cropId){
    report.crop_condition==='Needs attention'?'weeklyNextAttention':'weeklyNextAssess'
   line(detail,'p',t(next))
   const thumbs=line(detail,'div','');thumbs.className='weekly-thumbnails'
+  if(item!==result.reports[0]){
+   const compare=line(detail,'button',t('weeklyCompare'))
+   compare.type='button';compare.className='secondary'
+   compare.onclick=()=>{
+    container.firstElementChild.open=true
+    card.open=true
+    if(compare.dataset.open)return
+    compare.dataset.open='true'
+    const latestThumbs=line(detail,'div','')
+    line(latestThumbs,'p',t('latest')+' · '+(result.reports[0].captured_at||result.reports[0].week_start).slice(0,10))
+    const strip=line(latestThumbs,'div','');strip.className='weekly-thumbnails'
+    for(const imageId of result.reports[0].photo_ids)weeklyHistoryImage(imageId,strip,id).catch(()=>{})
+    line(latestThumbs,'p',t('talkChangeCaution'))
+   }
+  }
   card.addEventListener('toggle',()=>{
    if(!card.open||card.dataset.loaded)return
    card.dataset.loaded='true'
@@ -381,6 +366,11 @@ function renderWeeklyFields(){
   legend.dataset.t='weeklyPhoto';legend.dataset.number=index+1
   const preview=document.createElement('img');preview.alt=file.name
   preview.src=URL.createObjectURL(file);weeklyURLs.push(preview.src);card.append(preview)
+  if(weeklyCaptureMode==='fixed_burst'){
+   const retake=line(card,'button',t('retake'))
+   retake.type='button';retake.className='secondary'
+   retake.onclick=()=>captureWeeklyBurst(index)
+  }
   if(weeklyCaptureMode==='manual'){
    weeklyField(card,'leaf_tag',null,'frame-'+(index+1))
    const row=line(card,'div','');row.className='row'
@@ -396,40 +386,81 @@ function stopWeeklyCamera(){
  weeklyCaptureRevision++
  weeklyStream?.getTracks().forEach(track=>track.stop());weeklyStream=null
  const weeklyVideo=el('weeklyVideo');weeklyVideo.srcObject=null;el('weeklyCamera').hidden=true
+ el('weeklyStop').hidden=true;el('weeklyProgress').hidden=true
+ el('weeklyCaptureStart').disabled=false
+
 }
 function clearWeeklyCapture(){
  stopWeeklyCamera()
- weeklyFiles.value='';weeklyPhotos=[];weeklyCaptureMode='manual'
+ el('weeklyPhotoFields').hidden=false
+ weeklyFiles.value='';weeklyPhotos=[];weeklyCaptureMode='manual';weeklyGPS=Promise.resolve(null);weeklyNewId=null
  el('weeklyPhotoFields').replaceChildren();el('weeklyCaptureStatus').textContent=''
  el('weeklyError').textContent='';el('weeklySubmit').disabled=true;el('weeklyRetake').hidden=true
 }
 function weeklyWait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
-async function captureWeeklyBurst(){
- const id=++weeklyCaptureRevision,button=el('weeklyCaptureStart'),weeklyVideo=el('weeklyVideo')
- button.disabled=true;el('weeklyError').textContent='';weeklyPhotos=[];weeklyCaptureMode='fixed_burst';weeklyFiles.value=''
- renderWeeklyFields()
+function readWeeklyGPS(){
+ return new Promise(resolve=>{
+  if(!navigator.geolocation)return resolve(null)
+  navigator.geolocation.getCurrentPosition(({coords})=>resolve({
+   latitude:coords.latitude,longitude:coords.longitude,accuracy_m:coords.accuracy
+  }),()=>resolve(null),{timeout:6500,maximumAge:0})
+ })
+}
+async function captureWeeklyBurst(retakeIndex=null){
+ if(el('weeklyCaptureStart').disabled||weeklySaving)return
+ const id=++weeklyCaptureRevision,button=el('weeklyCaptureStart'),video=el('weeklyVideo')
+ const progress=el('weeklyProgress'),status=el('weeklyCaptureStatus')
+ const retake=Number.isInteger(retakeIndex)
+ button.disabled=true
+ el('weeklyError').textContent=''
+ if(!retake){
+  weeklyPhotos=[];weeklyNewId=null;weeklyCaptureMode='fixed_burst';weeklyFiles.value=''
+  weeklyGPS=readWeeklyGPS()
+  el('weekStart').value=thisWeekMonday()
+ }
+ el('weeklySubmit').disabled=true
+ el('weeklyPhotoFields').hidden=true
+ el('weeklyStop').hidden=false
+ progress.value=0;progress.hidden=false
  try{
   const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})
   if(id!==weeklyCaptureRevision){media.getTracks().forEach(track=>track.stop());return}
-  weeklyStream=media;el('weeklyCamera').hidden=false;weeklyVideo.srcObject=media;await weeklyVideo.play()
-  const captured=[]
-  for(let index=0;index<5;index++){
-   await weeklyWait(1000)
+  weeklyStream=media;el('weeklyCamera').hidden=false;video.srcObject=media;await video.play()
+  for(let attempt=0;attempt<(retake?1:5);attempt++){
+   if(attempt||retake){
+    const deadline=performance.now()+5000
+    while(performance.now()<deadline){
+     if(id!==weeklyCaptureRevision)return
+     status.textContent=t('weeklyCaptureStep').replace('{current}',String(attempt)).replace('{total}','5')+
+      ' · '+Math.ceil((deadline-performance.now())/1000)+' s'
+     await weeklyWait(Math.min(200,Math.max(0,deadline-performance.now())))
+    }
+   }
    if(id!==weeklyCaptureRevision)return
-   const blob=await frameFrom(weeklyVideo,1600)
-   const capturedAt=new Date().toISOString()
-   captured.push({file:new File([blob],`weekly-frame-${index+1}.jpg`,{type:'image/jpeg'}),capturedAt})
-   el('weeklyCaptureStatus').textContent=t('weeklyCaptureStep').replace('{current}',String(index+1)).replace('{total}','5')
+   const blob=await frameFrom(video,1600)
+   if(id!==weeklyCaptureRevision)return
+   const index=retake?retakeIndex:attempt
+   weeklyPhotos[index]={file:new File([blob],`weekly-frame-${index+1}.jpg`,{type:'image/jpeg'}),capturedAt:new Date().toISOString()}
+   progress.value=weeklyPhotos.length
+   status.textContent=t('weeklyCaptureStep').replace('{current}',String(weeklyPhotos.length)).replace('{total}','5')
   }
-  if(id!==weeklyCaptureRevision)return
-  weeklyPhotos=captured;stopWeeklyCamera();renderWeeklyFields()
- }catch(error){
+  stopWeeklyCamera();renderWeeklyFields()
+ }catch{
   if(id===weeklyCaptureRevision){
-   stopWeeklyCamera();weeklyCaptureMode='manual'
-   el('weeklyError').textContent=error.message||t('camera')
-   el('weeklyCaptureStatus').textContent=''
+   stopWeeklyCamera();renderWeeklyFields();el('weeklyError').textContent=t('camera')
   }
- }finally{button.disabled=false}
+ }finally{if(id===weeklyCaptureRevision||!weeklyStream)el('weeklyPhotoFields').hidden=false}
+}
+function populateWeeklyPlants(){
+ const source=plants.find(p=>p.crop_id===el('weeklyCrop').value)
+ const select=el('weeklyPlant'), prior=select.value
+ select.replaceChildren()
+ if(!source)return
+ for(const item of plants.filter(p=>p.crop_type===source.crop_type&&(p.field_id||'')===(source.field_id||''))){
+  select.add(new Option(item.name,item.crop_id))
+ }
+ select.add(new Option(t('weeklyNewPlant'),'new'))
+ select.value=[...select.options].some(option=>option.value===prior)?prior:source.crop_id
 }
 function thisWeekMonday(){
  const monday=new Date();monday.setHours(0,0,0,0)
@@ -438,8 +469,7 @@ function thisWeekMonday(){
 }
 el('weeklyOpen').onclick=()=>{
  populateWeeklyCrops()
- const selected=current()
- if(selected)el('weeklyCrop').value=selected.crop_id
+ populateWeeklyPlants()
  el('weekStart').value=thisWeekMonday()
  el('weeklyError').textContent=''
  clearWeeklyCapture()
@@ -447,27 +477,39 @@ el('weeklyOpen').onclick=()=>{
  weeklyForm.scrollIntoView({behavior:'smooth',block:'start'})
 }
 el('weeklyCrop').onchange=()=>{
- if(page==='weekly')weeklyHistoryView(el('weeklyCrop').value).catch(()=>fail())
+ clearWeeklyCapture();populateWeeklyPlants()
+ if(page==='weekly')weeklyHistoryView(el('weeklyPlant').value||el('weeklyCrop').value).catch(()=>fail())
 }
 el('weeklyClose').onclick=()=>{
  weeklyForm.hidden=true;clearWeeklyCapture()
 }
-el('weeklyCaptureStart').onclick=captureWeeklyBurst
+el('weeklyPlant').onchange=()=>{
+ clearWeeklyCapture()
+ weeklyHistoryView(el('weeklyPlant').value==='new'?'':el('weeklyPlant').value).catch(()=>fail())
+}
+el('weeklyStop').onclick=()=>{
+ stopWeeklyCamera();el('weeklyPhotoFields').hidden=false
+ if(weeklyPhotos.length!==5)clearWeeklyCapture()
+ else renderWeeklyFields()
+}
+el('weeklyCaptureStart').onclick=()=>captureWeeklyBurst()
+
 el('weeklyRetake').onclick=clearWeeklyCapture
 weeklyFiles.onchange=()=>{
- stopWeeklyCamera();weeklyCaptureMode='manual'
+ stopWeeklyCamera();weeklyGPS=Promise.resolve(null);weeklyCaptureMode='manual'
  weeklyPhotos=[...weeklyFiles.files].map(file=>({file,capturedAt:new Date().toISOString()}))
  renderWeeklyFields()
 }
 weeklyForm.onsubmit=async event=>{
  event.preventDefault()
  const cards=[...weeklyPhotoFields.querySelectorAll('.weekly-photo')]
+ if(weeklySaving)return
  if(!weeklyCountValid()||cards.length!==weeklyPhotos.length)return renderWeeklyFields()
  if(!weeklyForm.reportValidity())return
  const captures=weeklyPhotos.map((item,index)=>{
   const card=cards[index]
   const capture=weeklyCaptureMode==='fixed_burst'
-   ?{leaf_tag:'frame-'+(index+1),view:'face_on',leaf_side:'upper',lighting:'indirect_daylight',distance_cm:30}
+   ?{leaf_tag:'frame-'+(index+1)}
    :Object.fromEntries([...card.querySelectorAll('[name]')].map(input=>[input.name,input.value.trim()]))
   if(weeklyCaptureMode==='manual')capture.distance_cm=Number(capture.distance_cm)
   capture.captured_at=item.capturedAt
@@ -476,26 +518,45 @@ weeklyForm.onsubmit=async event=>{
  if(new Set(captures.map(capture=>capture.leaf_tag.toLowerCase())).size!==captures.length){
   el('weeklyError').textContent=t('weeklyUniqueTags');return
  }
- const payload=new FormData()
- payload.set('crop_id',el('weeklyCrop').value)
- payload.set('metadata',JSON.stringify({week_start:el('weekStart').value,capture_mode:weeklyCaptureMode,captures}))
- weeklyPhotos.forEach((item,index)=>payload.append('files',item.file,item.file.name||`weekly-frame-${index+1}.jpg`))
- el('weeklySubmit').disabled=true;el('weeklyError').textContent=t('weeklyWorking')
+ const source=el('weeklyCrop'),plantSelect=el('weeklyPlant')
+ const isNew=plantSelect.value==='new'
+ if(isNew&&weeklyCaptureMode!=='fixed_burst'){
+  el('weeklyError').textContent=t('weeklyNewCamera');return
+ }
+ weeklySaving=true
+ const controls=[source,plantSelect,el('weeklyOpen'),el('weeklySubmit'),el('weeklyClose'),
+  el('weeklyCaptureStart'),el('weeklyRetake'),weeklyFiles,...weeklyPhotoFields.querySelectorAll('button')]
+ controls.forEach(control=>control.disabled=true)
+ el('weeklyError').textContent=t('weeklyWorking')
  try{
-  await api('/crop-monitoring/weekly',{method:'POST',body:payload})
-  const selected=plants.find(item=>item.crop_id===el('weeklyCrop').value)
-  if(selected){
-   crop.value=selected.crop_type.toLowerCase();plant.value=selected.name
-   form.elements.field_id.value=selected.field_id||''
+  const payload=new FormData()
+  payload.set('crop_id',isNew?source.value:plantSelect.value)
+  if(isNew&&!weeklyNewId)weeklyNewId=crypto.randomUUID()
+  payload.set('metadata',JSON.stringify({week_start:el('weekStart').value,capture_mode:weeklyCaptureMode,
+   captures,gps:await weeklyGPS,new_plant_id:isNew?weeklyNewId:null}))
+  weeklyPhotos.forEach((item,index)=>payload.append('files',item.file,item.file.name||`weekly-frame-${index+1}.jpg`))
+  const saved=await api('/crop-monitoring/weekly',{method:'POST',body:payload})
+  if(isNew){
+   plants=await api('/crops')
+   const created=plants.find(item=>item.crop_id===saved.crop_id)
+   if(created)el('plants').append(new Option(created.name,created.name))
   }
   clearWeeklyCapture();weeklyForm.hidden=true
-  if(page!=='weekly')go('weekly')
-  else await weeklyHistoryView(el('weeklyCrop').value)
+  populateWeeklyCrops();el('weeklyCrop').value=saved.crop_id
+  populateWeeklyPlants();el('weeklyPlant').value=saved.crop_id
+  if(page==='weekly'){
+   await weeklyHistoryView(saved.crop_id)
+   const card=el('weeklyHistory').querySelector('details')
+   if(card)card.open=true
+  }
  }catch(error){
   el('weeklyError').textContent=error.message||t('error')
  }finally{
-  el('weeklySubmit').disabled=!weeklyPhotos.length
+  weeklySaving=false
+  controls.forEach(control=>control.disabled=false)
+  el('weeklySubmit').disabled=!weeklyCountValid()
  }
+
 }
 function translate(){
  el('talkOpen').setAttribute('aria-label',messages.talk? t('talk') : 'Talk to CropShield')
@@ -515,7 +576,7 @@ function translate(){
  populateWeeklyCrops()
  chartText();render();showReview();showWeather()
  if(page==='past')historyView().catch(()=>fail())
- if(page==='weekly')weeklyHistoryView(el('weeklyCrop').value).catch(()=>fail())
+ if(page==='weekly')weeklyHistoryView(el('weeklyPlant').value||el('weeklyCrop').value).catch(()=>fail())
 }
 language.onchange=()=>{recognition?.abort();stopAudio();lang=language.selectedIndex;localStorage.csLang=lang;translate()}
 function stop(){
@@ -617,6 +678,13 @@ form.onsubmit=async e=>{
  e.preventDefault()
  if(page==='chart'||!photo||crop.value==='auto'||btn.disabled)return fail('choose')
  if(weather&&Date.now()-Date.parse(weather.retrieved)>1800000){weather=null;showWeather();render()}
+ let selected=current()
+ if(!selected){
+  const matches=plants.filter(p=>p.crop_type.toLowerCase()===crop.value&&p.name===plant.value.trim())
+  if(matches.length!==1)return fail('weeklySelectRegistered')
+  selected=matches[0]
+  form.elements.field_id.value=selected.field_id||''
+ }
  if(!photoCapturedAt)photoCapturedAt=new Date().toISOString()
  const body=new FormData()
  const details=capture()
@@ -627,14 +695,7 @@ form.onsubmit=async e=>{
  body.set('file',photo,'leaf.jpg');body.set('capture',JSON.stringify(details))
  btn.disabled=crop.disabled=plant.disabled=file.disabled=start.disabled=el('retake').disabled=true
  try{
- let p=current()
- if(!p){
- plant.value=await generatedPlantId(crop.value,photoCapturedAt)
- p=await api('/crops',json({name:plant.value,crop_type:crop.value}))
- p.field_id=details.field_id?.trim()||null
- plants.push(p);el('plants').append(new Option(p.name,p.name))
- }
- body.set('crop_id',p.crop_id)
+ body.set('crop_id',selected.crop_id)
  latest=await api('/crop-monitoring/upload',{method:'POST',body})
  state='saved';photo=null;el('store').hidden=true;render()
  if(latest.case_id){review=await api('/unknown-cases/'+latest.case_id);showReview()}
@@ -679,11 +740,14 @@ function refreshWeather(){
 }
 setInterval(refreshWeather,900000)
 document.addEventListener('visibilitychange',refreshWeather)
-function voiceError(){el('notice').textContent=t('nospeech')}
+function voiceError(){el(el('talkDialog').open?'talkStatus':'notice').textContent=t('nospeech')}
 let audio, speechId=0
 function stopAudio(){
  el('speech').classList.remove('playing')
  el('speakPage').classList.remove('playing')
+ el('speakPage').title=t('chatListen')
+ el('speakPage').setAttribute('aria-label',t('chatListen'))
+ if(el('chatMessages')&&!el('chatMessages').hidden)el('talkRepeat').textContent=t('chatListen')
  speechId++;window.speechSynthesis?.cancel()
  if(audio){audio.pause();URL.revokeObjectURL(audio.src);audio=null}
 }
@@ -697,29 +761,38 @@ async function localAudio(text,id){
  audio=new Audio(URL.createObjectURL(blob));audio.onended=()=>{if(id===speechId)stopAudio()};await audio.play()
  }catch{if(id===speechId){stopAudio();voiceError()}}
 }
-function speak(){
+function speak(text, assistant=false){
  stopAudio()
  const id=speechId
- el('speech').classList.add('playing');el('speakPage').classList.add('playing')
+ el(assistant?'speakPage':'speech').classList.add('playing')
+ if(assistant){
+  el('speakPage').title=t('stop')
+  el('speakPage').setAttribute('aria-label',t('stop'))
+  el('talkRepeat').textContent=t('stop')
+ }
  const synth=window.speechSynthesis
  synth?.resume()
  if(lang===6){stopAudio();return voiceError()}
- let pageText=el(page)?.innerText||''
- if(page==='scanner')pageText=[el('error').textContent,result.innerText,el('priority').textContent,el('review').innerText].filter(Boolean).join('. ')
- if(page==='weekly')pageText=el('weeklyHistory').querySelector('.weekly-report[open]')?.innerText||el('weeklyHistory').innerText||t('weeklyTitle')
- if(page==='past')pageText=el('history').innerText||t('history')
- const text=(pageText||t('tip')).slice(0,3000)
+ text=text.slice(0,3000)
  const voices=synth?.getVoices()||[],voice=voices.find(v=>v.lang.replace('_','-')===locales[lang])||voices.find(v=>v.lang.startsWith(locales[lang].slice(0,2)))
  if(!voice)return localAudio(text,id)
  const parts=text.split(/\n|(?<=[.।])\s+/).filter(Boolean)
  for(const [index,part] of parts.entries()){
  const u=new SpeechSynthesisUtterance(part);u.lang=locales[lang];if(voice)u.voice=voice
  if(index===parts.length-1)u.onend=()=>{if(id===speechId)stopAudio()}
- u.onerror=e=>{if(id===speechId&&!['interrupted','canceled'].includes(e.error)){stopAudio();el('speech').classList.add('playing');localAudio(text,speechId)}}
+ u.onerror=e=>{if(id===speechId&&!['interrupted','canceled'].includes(e.error)){stopAudio();el(assistant?'speakPage':'speech').classList.add('playing');localAudio(text,speechId)}}
  synth.speak(u)
  }
 }
-el('listen').onclick=el('replay').onclick=el('speakPage').onclick=speak
+el('listen').onclick=el('replay').onclick=()=>{if(predictionSpeech){talkStop();speak(predictionSpeech)}}
+el('speakPage').onclick=()=>{
+ if(el('speakPage').classList.contains('playing'))return stopAudio()
+ const answer=latestChatAnswer()
+ if(answer){talkStop();speak(answer,true)}
+ else{el('talkOpen').click();el('talkStatus').textContent=t('chatNoAnswer')}
+}
+el('askPrediction').onclick=()=>el('talkOpen').click()
+
 el('pause').onclick=()=>audio?audio.pause():window.speechSynthesis?.pause()
 el('resume').onclick=()=>audio?audio.play().catch(voiceError):window.speechSynthesis?.resume()
 el('voice').onclick=()=>{

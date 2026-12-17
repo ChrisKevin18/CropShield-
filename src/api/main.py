@@ -28,7 +28,7 @@ from src.unknown_disease.expert_review import review_case
 from src.unknown_disease.unknown_case_handler import apply_details, case_details, record_case
 
 from src.monitoring.growth import stage_of
-from src.recommendations.advice import AdviceRequest, prioritize
+from src.recommendations.advice import AdviceRequest, ChatRequest, chat_answer, prioritize
 from src.monitoring.weekly_check import summarize_week
 
 LIMIT = MAX_UPLOAD + 256 * 1024
@@ -242,7 +242,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         session.commit()
         return {"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type,
                 "created_at": crop.created_at,
-                "field_id": profile.get("field_id"), "profile": profile}
+                "field_id": profile.get("field_id"), "profile": {k:v for k,v in profile.items() if k!="field_location"}}
 
     @app.delete("/crops/{crop_id}", status_code=204)
     def remove_crop(crop_id: str, owner=Depends(farmer), session=Depends(db_session)):
@@ -265,7 +265,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         return [{"crop_id": crop.id, "name": crop.name, "crop_type": crop.crop_type,
                  "created_at": crop.created_at,
                  "field_id": (capture or {}).get("field_id") or (profile or {}).get("field_id"),
-                 "profile": profile or {}} for crop,capture,profile in rows]
+                 "profile": {k:v for k,v in (profile or {}).items() if k!="field_location"}} for crop,capture,profile in rows]
 
     def observations_query(crop_id, include_weekly=False):
         query = (select(DailyMonitoring, DiseasePrediction.outcome, SeverityRecord.outcome)
@@ -316,16 +316,40 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     @app.post("/crop-monitoring/weekly", status_code=201)
     def weekly_upload(crop_id: str = Form(max_length=32), files: list[UploadFile] = File(),
                       metadata: str = Form("{}"), owner=Depends(farmer), session=Depends(db_session)):
-        crop = farmer_crop(session, crop_id, owner)
+        source_crop = farmer_crop(session, crop_id, owner)
         request = form_json(WeeklyCheckInput, metadata)
         if len(files) != len(request.captures) or (request.capture_mode == "fixed_burst" and len(files) != 5):
-            raise HTTPException(422, "Submit matching capture details for each photo. The automatic burst requires five frames.")
+            raise HTTPException(422, "Submit matching capture details for each photo.")
+        if request.new_plant_id and request.capture_mode != "fixed_burst":
+            raise HTTPException(422, "Use the five-photo camera session for a new plant.")
+        crop = source_crop
+        new_plant = False
+        if request.new_plant_id:
+            plant_id = request.new_plant_id.hex
+            existing = session.get(Crop, plant_id)
+            if existing:
+                crop = farmer_crop(session, plant_id, owner)
+                link = session.get(CropProfile, plant_id)
+                if not link or link.details.get("weekly_parent_id") != source_crop.id:
+                    raise HTTPException(409, "That plant ID is already in use.")
+            else:
+                crop = Crop(id=plant_id, farmer_id=owner.id, crop_type=source_crop.crop_type,
+                            name=f"CS-PLANT-{plant_id[:12].upper()}")
+                new_plant = True
+        if session.get(RemovedCrop, crop.id):
+            raise HTTPException(404)
         if session.scalar(select(WeeklyCheck.id).where(
                 WeeklyCheck.crop_id == crop.id, WeeklyCheck.week_start == request.week_start.isoformat())):
-            raise HTTPException(409, "A weekly check already exists for this crop and week.")
+            raise HTTPException(409, "A weekly check already exists for this plant and week.")
 
-        profile = session.get(CropProfile, crop.id)
+        profile = session.get(CropProfile, source_crop.id if new_plant else crop.id)
         identity = {k:v for k,v in profile.details.items() if k in ("field_id","variety","planting_date")} if profile else {}
+        if not identity.get("field_id") and source_crop.baseline_image_id:
+            baseline = session.scalar(select(DailyMonitoring).where(DailyMonitoring.image_id==source_crop.baseline_image_id))
+            if baseline and baseline.capture.get("field_id"):
+                identity["field_id"] = baseline.capture["field_id"]
+        location = request.gps.model_dump() if request.gps else (profile.details.get("field_location") if profile else None)
+        location_status = ("approximate" if request.gps.accuracy_m is None or request.gps.accuracy_m>100 else "gps") if request.gps else ("field" if location else "unavailable")
         prepared, hashes = [], set()
         for upload, capture in zip(files, request.captures):
             data, image, fmt = upload_content(upload)
@@ -377,10 +401,18 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
             for index, photo in enumerate(prepared)
         ]
         report = summarize_week(current_photos, previous_photos)
+        report["location_status"] = location_status
         weekly = WeeklyCheck(crop_id=crop.id, week_start=request.week_start.isoformat(),
                              report=report, photo_ids=[], photo_hashes=[])
         try:
             with write_transaction(session, upload_dir) as store:
+                if new_plant:
+                    session.add(crop)
+                    session.flush()
+                    inherited = {**identity, "weekly_parent_id":source_crop.id}
+                    if profile and profile.details.get("field_location"):
+                        inherited["field_location"] = profile.details["field_location"]
+                    session.add(CropProfile(crop_id=crop.id, details=inherited))
                 session.add(weekly)
                 session.flush()
                 photo_ids = []
@@ -393,7 +425,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                         image_id=saved.id,
                         captured_at=photo["captured_at"] or saved.uploaded_at,
                         capture={**photo["capture"], "growth_crop": crop.crop_type,
-                                 "weekly_check_id": weekly.id},
+                                 "weekly_check_id": weekly.id, "weekly_location":location},
                     ))
                     if photo["prediction"]["status"] == "unknown":
                         details = photo["capture"]
@@ -407,7 +439,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         except IntegrityError as exc:
             raise HTTPException(409, "A weekly check already exists for this crop and week.") from exc
 
-        return {"id": weekly.id, "crop_id": crop.id, "week_start": weekly.week_start,
+        return {"id": weekly.id, "crop_id": crop.id, "plant_name":crop.name, "week_start": weekly.week_start,
                 "captured_at": min((photo["captured_at"] for photo in prepared if photo["captured_at"]),
                                    default=now),
                 "created_at": weekly.created_at, "photo_count": len(weekly.photo_ids), "report": report}
@@ -446,6 +478,41 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         prior=session.execute(query.where(DailyMonitoring.captured_at<row[0].captured_at)
                               .order_by(DailyMonitoring.captured_at.desc()).limit(1)).first()
         return prioritize(observation(row),prior[1] if prior else None,payload)
+
+    @app.post("/assistant/chat")
+    def assistant_chat(payload: ChatRequest, owner=Depends(farmer), session=Depends(db_session)):
+        context = {}
+        if payload.crop_id:
+            crop = farmer_crop(session, payload.crop_id, owner)
+            context["crop"] = crop.crop_type
+            profile = session.get(CropProfile, crop.id)
+            for key in ("variety", "planting_date", "stage"):
+                if profile and profile.details.get(key):
+                    context[key] = profile.details[key]
+            rows = session.execute(observations_query(crop.id)
+                .order_by(DailyMonitoring.captured_at.desc(), DailyMonitoring.id.desc()).limit(2))
+            context["previous_predictions"] = []
+            for row in rows:
+                scan = observation(row)
+                prediction = scan["prediction"]
+                if not context["previous_predictions"] and scan["growth"].get("stage"):
+                    context["stage"] = scan["growth"]["stage"]
+                context["previous_predictions"].append({
+                    "date": scan["captured_at"][:10],
+                    "condition": (prediction.get("classification") or {}).get("label"),
+                    "confidence": prediction.get("confidence") if prediction.get("classification") else None,
+                })
+            weekly = session.scalar(select(WeeklyCheck).where(WeeklyCheck.crop_id==crop.id)
+                                    .order_by(WeeklyCheck.week_start.desc()).limit(1))
+            if weekly:
+                context["weekly"] = {"week":weekly.week_start, **weekly.report}
+        if payload.scan_label:
+            context["current_preview"] = payload.scan_label
+        if payload.temperature is not None:
+            context["forecast_context"] = {"temperature_c":payload.temperature,"summary":payload.forecast}
+        # Avoid holding a database connection while the external request runs.
+        session.rollback()
+        return chat_answer(payload, context)
 
     @app.get("/crop-monitoring/history/{crop_id}")
     def history(crop_id: str, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), newest: bool = False,
