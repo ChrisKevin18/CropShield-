@@ -1,32 +1,85 @@
-# CropShield AI
+CropShield AI 
+1. Project Overview
 
-CropShield helps farmers check rice, maize, and wheat leaves from a photo. It gives a likely condition and confidence, or asks for a clearer photo when it is unsure.
+CropShield AI is a crop disease detection and monitoring system that helps farmers identify possible diseases in their crops using leaf images.
+It supports three crops: Rice, Maize, and Wheat. Farmers can upload or capture a leaf image, and the AI model predicts its possible condition along with a confidence score.It also helps farmers track plant health weekly, check previous scan results, receive weather alerts, and ask agricultural questions using voice or text.
 
-- Scan one leaf or take five photos in **Weekly** to track the same plant over time.
-- Review plant history, weather alerts, and uncertain scans that need expert review.
-- Ask questions by voice or text and listen in English, Tamil, Telugu, Kannada, or Malayalam. General AI chat needs an optional backend OpenAI key.
+2. Key Features
 
-## Run locally
+* Disease Detection: Identifies possible crop diseases using leaf images.
+* Plant Registration: Allows farmers to register and save individual plants.
+* Weekly Monitoring: Captures five photos of the same plant for regular tracking.
+* Plant History: Stores previous scan results for comparison.
+* Weather Alerts: Provides weather-related updates.
+* AI Assistant: Allows farmers to ask questions in English, Tamil, Telugu, Kannada, and Malayalam.
+* Uncertain Results: Requests a clearer image or suggests expert review when the prediction is uncertain.
 
-From PowerShell in this folder:
+3. Project Workflow
+1. Collect leaf image datasets for Rice, Maize, and Wheat.
+2. Check the images and remove duplicates or unwanted files.
+3. Divide the dataset into training, validation, and testing sets.
+4. Train the deep learning model using the prepared images.
+5. Test the model and check its performance.
+6. Export the trained models into Keras and TensorFlow Lite formats.
+7. Connect the models with the CropShield AI application.
+8. Allow farmers to upload images and view the results.
 
-```powershell
+4. Setup and Installation
+
+Requirements:
+
+* Python 3
+* pip
+* Git
+
+Step 1: Clone the repository
+
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd CropShield-AI
+
+Step 2: Create a virtual environment
+
+For Mac/Linux:
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+For Windows:
+
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt -r requirements-test.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe local_dashboard.py
-```
 
-Copy the evaluated Keras and TensorFlow Lite bundles into `models/versions/` and `models/tensorflow_lite/` before starting the dashboard. Model weights and datasets are kept outside Git. If you only want to inspect the API, run `python -m uvicorn src.api.main:app` in the installed environment and open [API docs](http://127.0.0.1:8000/docs).
+Step 3: Install the required packages
 
-## Try it
+python -m pip install -r requirements-ml.txt -r requirements-test.txt
 
-1. Open [CropShield](http://127.0.0.1:8000/) and register a plant through **Talk to CropShield**.
-2. Capture or upload a clear leaf photo. Review the estimate, then save it to your plant.
-3. Use **Weekly** to capture five photos five seconds apart. Choose the same Plant ID each week and compare results in Weekly History.
+Step 4: Add the trained models
 
-The model workflow is **extract → inspect and deduplicate → split → train → evaluate → export**. See the [project audit](reports/CROPSHIELD_COMPLETE_PROJECT_AUDIT.md) for the commands and architecture references, the [dataset report](reports/dataset-analysis.md) for inputs, and the [model benchmark](reports/model-benchmark.md) for results and limitations.
+Copy the evaluated model files into:
 
-## Deploy to Vercel
+* models/versions/
+* models/tensorflow_lite/
 
-See the [Vercel deployment guide](DEPLOY_VERCEL.md) for PostgreSQL, private storage, model publishing and setup. Vercel runs both the dashboard and prediction API.
+Note: Model weights and datasets are maintained separately and are not included in GitHub.
+
+Step 5: Run the tests
+
+python -m pytest -q
+
+Step 6: Start the application
+
+python local_dashboard.py
+
+5. How to Use
+
+1. Open CropShield AI.
+2. Register a plant using Talk to CropShield.
+3. Capture or upload a clear leaf image.
+4. Check the predicted condition and confidence score.
+5. Save the result to the registered plant.
+6. Use Weekly mode to capture five photos of the same plant.
+7. Check previous results in Weekly History.
+8. Use the AI assistant to ask agricultural questions through voice or text.
+
+6. Conclusion
+
+CropShield AI helps farmers identify possible crop diseases and monitor plant health regularly. By combining image-based disease detection, weekly tracking, weather alerts, and a multilingual AI assistant, the project aims to make crop monitoring easier and more useful for farmers.
