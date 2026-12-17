@@ -1,2 +1,5 @@
 -r requirements.txt
 tensorflow>=2.20,<2.23
+pandas>=2.2,<4
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4

@@ -1,18 +1,19 @@
 from contextlib import asynccontextmanager
 from hashlib import sha256
 import os
+from urllib.parse import urlsplit
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile, Request
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response, RedirectResponse
 from src.api.speech import Speech, synthesize
 from pydantic import ValidationError
 from sqlalchemy import or_, select, text, update, func
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.datastructures import Headers
 
-from config.config import MAX_UPLOAD, RUNTIME
+from config.config import DATABASE_URL, HOSTED, MAX_UPLOAD, RUNTIME
 from database.database import initialize, session_factory
 from database.models import (AdditionalCaseImage, Crop, CropProfile, RemovedCrop, DailyMonitoring, DiseasePrediction, ModelVersion,
                              SeverityRecord, TrainingLabel, UnknownDiseaseCase, UploadedImage, WeeklyCheck, utc_now)
@@ -37,14 +38,15 @@ PRIVATE = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
 
 
 class LimitRequestBody:
-    def __init__(self, app):
+    def __init__(self, app, hosted=False):
         self.app = app
+        self.hosted = hosted
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] not in {"POST", "PATCH", "PUT"}:
             await self.app(scope, receive, send)
             return
-        limit = WEEKLY_LIMIT if scope["path"] == "/crop-monitoring/weekly" else LIMIT
+        limit = 4_000_000 if self.hosted else WEEKLY_LIMIT if scope["path"] == "/crop-monitoring/weekly" else LIMIT
         length = Headers(scope=scope).get("content-length")
         if length is not None and (not length.isascii() or not length.isdecimal() or len(length) > 16):
             await JSONResponse({"detail": "Invalid Content-Length."}, 400)(scope, receive, send)
@@ -74,8 +76,22 @@ def form_json(schema, value):
         raise HTTPException(422, exc.errors(include_context=False, include_input=False)) from exc
 
 
-def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=False, dashboard_enabled=None):
-    factory = factory or session_factory()
+def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=False, dashboard_enabled=None,
+               hosted=False, objects=None):
+    if hosted:
+        from sqlalchemy.engine import make_url
+        from src.prediction.hosted import HostedPredictor
+
+        if factory is None and make_url(DATABASE_URL).get_backend_name() in ("postgres", "postgresql"):
+            factory = session_factory()
+        if objects is None:
+            from src.api.object_storage import PrivateObjects
+            objects = PrivateObjects()
+        predictor = predictor or HostedPredictor(objects, os.getenv("CROPSHIELD_RELEASE_SHA256"))
+        dashboard_enabled = True
+        local_dashboard = False
+    else:
+        factory = factory or session_factory()
     upload_dir = Path(upload_dir or RUNTIME / "uploads")
     predictor = predictor or Predictor()
     if dashboard_enabled is None:
@@ -84,11 +100,12 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
 
     @asynccontextmanager
     async def lifespan(_):
-        initialize(factory)
+        if not hosted:
+            initialize(factory)
         yield
 
     app = FastAPI(title="CropShield AI", version="0.1.0", lifespan=lifespan)
-    app.add_middleware(LimitRequestBody)
+    app.add_middleware(LimitRequestBody, hosted=hosted)
     if local_dashboard:
         from starlette.middleware.trustedhost import TrustedHostMiddleware
         from src.api.auth import provision
@@ -103,8 +120,14 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         return response
 
     def db_session():
+        if factory is None:
+            raise HTTPException(503, "PostgreSQL is not configured.")
         with factory() as session:
-            yield session
+            try:
+                yield session
+            except SQLAlchemyError as exc:
+                session.rollback()
+                raise HTTPException(503, "Database operation unavailable.") from exc
 
     def current_user(session=Depends(db_session), credentials=Depends(bearer)):
         return authenticate(session, credentials)
@@ -127,6 +150,12 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
             raise HTTPException(404, "Case not found.")
         return case
 
+    def run_prediction(image, crop):
+        result, candidates = predictor.predict(image,crop)
+        if hosted and "model_not_available" in result.get("reasons",()):
+            raise HTTPException(503, "The verified disease model is unavailable.")
+        return result,candidates
+
     def store_analysis(session, image, outcome, candidates, severity=None):
         session.add(DiseasePrediction(image_id=image.id, outcome=outcome, internal_candidates=candidates))
         if severity is not None:
@@ -135,8 +164,12 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     @app.get("/", include_in_schema=False)
     def dashboard():
         if dashboard_enabled:
-            return FileResponse(Path(__file__).with_name("dashboard.html"), media_type="text/html",
-                                headers={"Content-Security-Policy": "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; script-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"})
+            endpoint = urlsplit(getattr(objects,"endpoint",None) or "")
+            storage_origin = ("https://" + endpoint.netloc) if endpoint.scheme=="https" and endpoint.netloc else ""
+            csp = ("default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; script-src 'self'; "
+                   f"connect-src 'self' {storage_origin}; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+            return FileResponse(Path(__file__).with_name("dashboard.html"),media_type="text/html",
+                                headers={"Content-Security-Policy":csp})
         from fastapi.responses import RedirectResponse
         return RedirectResponse(url=app.docs_url)
 
@@ -173,12 +206,17 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     def health(session=Depends(db_session)):
         try:
             session.execute(text("SELECT 1"))
-            registry = predictor.registry()
-        except (OSError, ValueError, SQLAlchemyError) as exc:
-            raise HTTPException(503, "Service resources are unavailable.") from exc
+            if hosted:
+                session.execute(text("SELECT 1 FROM farmers LIMIT 1"))
+        except SQLAlchemyError as exc:
+            raise HTTPException(503, "Database unavailable or not initialized.") from exc
+        try:
+            registry = predictor.check_assets() if hosted else predictor.registry()
+        except (OSError, ValueError, KeyError) as exc:
+            raise HTTPException(503, "Verified model assets or object storage unavailable.") from exc
         return {"status": "ok", "model_configured": bool(registry),
                 "model_versions": registry.get("models", {}), "local_preview": registry.get("local_preview", False),
-                "dashboard_auth": "local" if local_dashboard else "token"}
+                "dashboard_auth": "local" if local_dashboard else "token", "hosted_uploads": hosted}
 
     @app.post("/speech")
     def speech(payload: Speech, owner=Depends(farmer)):
@@ -196,7 +234,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                 owner=Depends(farmer)):
         """Evaluate a frame without adding a monitoring record or expert case."""
         _, image, _ = upload_content(file)
-        outcome, _ = predictor.predict(image, crop_type)
+        outcome, _ = run_prediction(image, crop_type)
         details = form_json(CaptureInput, capture).model_dump(mode="json")
         outcome["analysis"] = explain(outcome, details)
         return {"prediction": outcome, "severity": analyze_severity(image), "capture":details,
@@ -206,9 +244,9 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     def predict(file: UploadFile = File(), crop_type: str | None = Form(None, max_length=80),
                 owner=Depends(farmer), session=Depends(db_session)):
         data, image, fmt = upload_content(file)
-        outcome, candidates = predictor.predict(image, crop_type)
+        outcome, candidates = run_prediction(image, crop_type)
         result = dict(outcome, analysis=explain(outcome, {}))
-        with write_transaction(session, upload_dir) as store:
+        with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)) as store:
             saved = store.save(owner.id, data, fmt)
             store_analysis(session, saved, outcome, candidates)
             result["image_id"] = saved.id
@@ -220,7 +258,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     def severity(file: UploadFile = File(), owner=Depends(farmer), session=Depends(db_session)):
         data, image, fmt = upload_content(file)
         outcome = analyze_severity(image)
-        with write_transaction(session, upload_dir) as store:
+        with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)) as store:
             saved = store.save(owner.id, data, fmt)
             session.add(SeverityRecord(image_id=saved.id, outcome=outcome))
         return {"image_id": saved.id, **outcome}
@@ -292,14 +330,14 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
             identity = {k:v for k,v in profile.details.items() if k in ("field_id","variety","planting_date")}
             parameters = CaptureInput.model_validate({**identity, **parameters.model_dump(exclude_none=True)})
         data, image, fmt = upload_content(file)
-        outcome, candidates = predictor.predict(image, crop.crop_type)
+        outcome, candidates = run_prediction(image, crop.crop_type)
         details = parameters.model_dump(mode="json")
         outcome["analysis"] = explain(outcome, details)
         if parameters.weather_celsius is not None:
             outcome["reported_weather"] = {"celsius":parameters.weather_celsius,"time":parameters.weather_time}
         severity_info = analyze_severity(image)
         case_id = None
-        with write_transaction(session, upload_dir) as store:
+        with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)) as store:
             saved = store.save(owner.id, data, fmt)
             store_analysis(session, saved, outcome, candidates, severity_info)
             day = DailyMonitoring(crop_id=crop.id, image_id=saved.id,
@@ -357,7 +395,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
             if digest in hashes and request.capture_mode != "fixed_burst":
                 raise HTTPException(422, "Each weekly photo must be different.")
             hashes.add(digest)
-            outcome, candidates = predictor.predict(image, crop.crop_type)
+            outcome, candidates = run_prediction(image, crop.crop_type)
             details = {**identity, **capture.model_dump(exclude_none=True, mode="json")}
             outcome["analysis"] = explain(outcome, details)
             severity_info = analyze_severity(image)
@@ -405,7 +443,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         weekly = WeeklyCheck(crop_id=crop.id, week_start=request.week_start.isoformat(),
                              report=report, photo_ids=[], photo_hashes=[])
         try:
-            with write_transaction(session, upload_dir) as store:
+            with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)) as store:
                 if new_plant:
                     session.add(crop)
                     session.flush()
@@ -558,8 +596,8 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
                     owner=Depends(farmer), session=Depends(db_session)):
         fields = form_json(CaseInput, metadata)
         data, image, fmt = upload_content(file)
-        outcome, candidates = predictor.predict(image, fields.crop_type)
-        with write_transaction(session, upload_dir) as store:
+        outcome, candidates = run_prediction(image, fields.crop_type)
+        with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)) as store:
             saved = store.save(owner.id, data, fmt)
             store_analysis(session, saved, outcome, candidates)
             case = record_case(session, saved, fields.crop_type, fields.model_dump(exclude={"crop_type"}))
@@ -586,7 +624,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         fields = payload.model_dump(exclude={"revision"}, exclude_unset=True)
         if case.status in {"Verified", "Unusable Image"} and set(fields) - {"consent_for_training"}:
             raise HTTPException(409, "The final case allows consent updates only.")
-        with write_transaction(session, upload_dir):
+        with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)):
             apply_details(case, fields)
         return case_details(session, case)
 
@@ -596,7 +634,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
         if case.status in {"Verified", "Unusable Image"}:
             raise HTTPException(409, "This case has completed review.")
         data, _, fmt = upload_content(file)
-        with write_transaction(session, upload_dir) as store:
+        with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)) as store:
             saved = store.save(owner.id, data, fmt)
             case.revision += 1
             session.add(AdditionalCaseImage(case_id=case_id, image_id=saved.id))
@@ -606,7 +644,7 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     def verify(case_id: str, payload: ReviewInput, reviewer=Depends(expert), session=Depends(db_session)):
         case = accessible_case(session, case_id, reviewer)
         try:
-            with write_transaction(session, upload_dir):
+            with (write_transaction(session, upload_dir, objects) if hosted else write_transaction(session, upload_dir)):
                 review_case(session, case, reviewer, **payload.model_dump())
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
@@ -630,8 +668,23 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
             allowed = related is not None
         else:
             allowed = image.farmer_id == user.id
+        if not allowed:
+            raise HTTPException(404, "Image not found.")
+        if hosted:
+            key = "images/" + original_path(upload_dir, image.path).name
+            try:
+                if objects.size(key) > 4_000_000:
+                    return RedirectResponse(objects.download(key), status_code=307, headers=PRIVATE)
+                data = objects.get(key, 4_000_000)
+                if sha256(data).hexdigest() != image.sha256:
+                    raise ValueError("Image checksum mismatch.")
+                return Response(data,media_type=MIMES[image.format],headers=PRIVATE)
+            except FileNotFoundError as exc:
+                raise HTTPException(404, "Image not found.") from exc
+            except (OSError, ValueError) as exc:
+                raise HTTPException(503, "Image storage unavailable.") from exc
         path = original_path(upload_dir, image.path)
-        if not allowed or not path.is_file():
+        if not path.is_file():
             raise HTTPException(404, "Image not found.")
         return FileResponse(path, media_type=MIMES[image.format], headers=PRIVATE,
                             filename=image.path, content_disposition_type="attachment")
@@ -647,4 +700,4 @@ def create_app(factory=None, upload_dir=None, predictor=None, local_dashboard=Fa
     return app
 
 
-app = create_app()
+app = create_app(hosted=HOSTED)

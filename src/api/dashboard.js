@@ -1,3 +1,4 @@
+let hostedUploads=false
 const el=id=>document.getElementById(id), crop=el('crop'), plant=el('plant'), file=el('file'), result=el('result'), btn=el('submit');
 let token=localStorage.getItem('csFarmer'), plants=[], preview, revision=0;
 const weeklyForm=el('weeklyForm'), weeklyFiles=el('weeklyFiles'), weeklyPhotoFields=el('weeklyPhotoFields');
@@ -437,7 +438,7 @@ async function captureWeeklyBurst(retakeIndex=null){
     }
    }
    if(id!==weeklyCaptureRevision)return
-   const blob=await frameFrom(video,1600)
+   const blob=await fitUpload(await frameFrom(video,1600))
    if(id!==weeklyCaptureRevision)return
    const index=retake?retakeIndex:attempt
    weeklyPhotos[index]={file:new File([blob],`weekly-frame-${index+1}.jpg`,{type:'image/jpeg'}),capturedAt:new Date().toISOString()}
@@ -495,10 +496,15 @@ el('weeklyStop').onclick=()=>{
 el('weeklyCaptureStart').onclick=()=>captureWeeklyBurst()
 
 el('weeklyRetake').onclick=clearWeeklyCapture
-weeklyFiles.onchange=()=>{
+weeklyFiles.onchange=async()=>{
  stopWeeklyCamera();weeklyGPS=Promise.resolve(null);weeklyCaptureMode='manual'
- weeklyPhotos=[...weeklyFiles.files].map(file=>({file,capturedAt:new Date().toISOString()}))
- renderWeeklyFields()
+ const id=weeklyCaptureRevision
+ try{
+  const photos=await Promise.all([...weeklyFiles.files].slice(0,5).map(async file=>({file:await fitUpload(file),capturedAt:new Date().toISOString()})))
+  if(id!==weeklyCaptureRevision)return
+  weeklyPhotos=photos
+  renderWeeklyFields()
+ }catch{if(id===weeklyCaptureRevision){clearWeeklyCapture();el('weeklyError').textContent=t('weeklyCountError')}}
 }
 weeklyForm.onsubmit=async event=>{
  event.preventDefault()
@@ -603,6 +609,24 @@ function frameFrom(source,width){
  c.getContext('2d').drawImage(source,0,0,c.width,c.height)
  return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error()),'image/jpeg',.93))
 }
+async function fitUpload(blob){
+ if(!hostedUploads||blob.size<=700000)return blob
+ const image=await createImageBitmap(blob)
+ try{
+  const canvas=document.createElement('canvas')
+  for(const maxSide of [1600,1280,960,720]){
+   const scale=Math.min(1,maxSide/Math.max(image.width,image.height))
+   canvas.width=Math.max(1,Math.round(image.width*scale))
+   canvas.height=Math.max(1,Math.round(image.height*scale))
+   const context=canvas.getContext('2d')
+   context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height)
+   context.drawImage(image,0,0,canvas.width,canvas.height)
+   const data=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.83))
+   if(data?.size<=700000)return new File([data],'scan.jpg',{type:'image/jpeg'})
+  }
+  throw Error('Image exceeds upload budget')
+ }finally{image.close()}
+}
 const frame=width=>frameFrom(video,width)
 async function analyze(blob,id,live=false){
  const body=new FormData();body.set('file',blob,'scan.jpg');body.set('crop_type',crop.value);body.set('capture',JSON.stringify(capture()))
@@ -647,6 +671,8 @@ async function select(blob,capturedAt=photoCapturedAt||new Date().toISOString())
  const stamp=generation+1
  reset()
  if(!blob||blob.size>12582912)return fail()
+ try{blob=await fitUpload(blob)}catch{if(stamp===generation)fail();return}
+ if(stamp!==generation)return
  photoCapturedAt=capturedAt
  display(blob)
  if(page==='chart')return
@@ -815,6 +841,7 @@ go('scanner')
 translate()
 ;(async()=>{
  const health=await api('/health')
+ hostedUploads=Boolean(health.hosted_uploads)
  modelVersions=health.model_versions||{}
  if(!health.model_configured)throw Error()
  for(const k of ['auto',...Object.keys(health.model_versions)]){

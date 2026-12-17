@@ -1,0 +1,12 @@
+.dev-deps
+.test-deps
+.install-temp
+.pip-cache
+.venv
+.pytest_cache
+.git
+var
+datasets
+models
+reports
+tests

@@ -11,7 +11,8 @@ MODELS = Path(os.getenv("CROPSHIELD_MODELS", ROOT / "models")).resolve()
 VERSIONS = MODELS / "versions"
 ACTIVE = Path(os.getenv("CROPSHIELD_ACTIVE_REGISTRY", MODELS / "active.json")).resolve()
 REPORTS = ROOT / "reports"
-RUNTIME = Path(os.getenv("CROPSHIELD_RUNTIME", ROOT / "var")).resolve()
+HOSTED = os.getenv("VERCEL") == "1" or os.getenv("CROPSHIELD_HOSTED") == "1"
+RUNTIME = Path(os.getenv("CROPSHIELD_RUNTIME", "/tmp/cropshield" if HOSTED else ROOT / "var")).resolve()
 DATABASE_URL = os.getenv("CROPSHIELD_DATABASE_URL", f"sqlite:///{(RUNTIME / 'cropshield.db').as_posix()}")
 RECOMMENDATIONS = ROOT / "recommendations" / "disease_recommendations.json"
 EXPECTED_ARCHIVES = (

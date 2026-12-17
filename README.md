@@ -26,3 +26,7 @@ Copy the evaluated Keras and TensorFlow Lite bundles into `models/versions/` and
 3. Use **Weekly** to capture five photos five seconds apart. Choose the same Plant ID each week and compare results in Weekly History.
 
 The model workflow is **extract → inspect and deduplicate → split → train → evaluate → export**. See the [project audit](reports/CROPSHIELD_COMPLETE_PROJECT_AUDIT.md) for the commands and architecture references, the [dataset report](reports/dataset-analysis.md) for inputs, and the [model benchmark](reports/model-benchmark.md) for results and limitations.
+
+## Deploy to Vercel
+
+See the [Vercel deployment guide](DEPLOY_VERCEL.md) for PostgreSQL, private storage, model publishing and setup. Vercel runs both the dashboard and prediction API.
